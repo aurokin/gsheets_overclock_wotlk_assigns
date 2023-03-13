@@ -1,5 +1,124 @@
 // Three Scenarios: Spell + CD / Concurrent Spell + CD / Consecutive Spell + CD
 
+const discordUrl =
+    "https://discord.com/api/webhooks/1078949454499024946/ChI3lh-dFDx7T_LoPAAoTVQKIiuevjiTTOO1UC4EXa3RCvDQl1hLblriIEhAGxbHYzbe";
+
+const ranges = {
+    // Flame Leviathan
+    [744]: {},
+    // Ignis
+    [745]: {
+        bossTank: "D16",
+        addTank: "G16",
+        flameJets: "B18:G21",
+    },
+    // Razorscale
+    [746]: {
+        tanks: "D25:D26",
+    },
+    // XT
+    [747]: {
+        tanks: "D29",
+        tantrum: "B32:G33",
+    },
+    // Iron Council
+    [748]: {
+        labels: "D53:G54",
+        staticDisruptionHealing: "D55:G55",
+        staticDisruptionSoakers: "D56:G56",
+        soulstones: "B52:G52",
+        runeOfDeath: "B58:G58",
+        runeOfPower: "B60:G61",
+    },
+    // Kologarn
+    [749]: {
+        tanks: "D36",
+        shockwave: "B38:G39",
+        leftArm: "G36",
+    },
+    // Auriaya
+    [750]: {
+        labels: "L9",
+        pull: "J11:O11",
+        screech: "J13:O13",
+    },
+    // Hodir
+    [751]: {
+        labels: "L16",
+        fireRefresh: "O23",
+        leftSide: "J25:L27",
+        rightSide: "M25:O27",
+        skullDooms: "J29:L31",
+        crossDooms: "M29:O31",
+        markers: "J21:O23",
+        frozenBlows: "J18:O19",
+    },
+    // Thorim
+    [752]: {
+        labels: "L35:O35",
+        hallway: "J37:L41",
+        arena: "M37:O41",
+        circle: "K43:O43",
+        diamond: "K44:O44",
+        square: "K45:O45",
+        moon: "K46:O46",
+        triangle: "K47:O47",
+        leftLeg: "J49:K50",
+        middle: "L49:M50",
+        rightLeg: "N49:O50",
+        soulstones: "J34:O34",
+        markers: "J43:K47",
+        lightningCharge: "J55:O58",
+    },
+    // Freya
+    [753]: {
+        labels: "L61:O61",
+        tidalWave: "L62:O62",
+        lightningLash: "L63:O63",
+        groundTremor: "J65:O67",
+    },
+    // Mimiron
+    [754]: {
+        labels: "T10",
+        magneticCore: "W10",
+        leftSide: "R20:T22",
+        rightSide: "U20:W22",
+        soulstones: "R9:W9",
+        markers: "R19:W20",
+        plasmaBlast: "R12:W13",
+        heatWave: "R15:W18",
+    },
+    // Vezax
+    [755]: {
+        labels: "T26",
+        leftSide: "R30:T32",
+        rightSide: "U30:W32",
+        markers: "R29:W30",
+        searingFlames: "R28:W28",
+    },
+    // Yogg
+    [756]: {
+        labels: "T38:T40",
+        portals: "R49:W53",
+        p3Taunt: "R63:W65",
+        soulstones: "R36:W36",
+        markers: "R40:W47",
+        guardians: "R42:W45",
+        deafeningRoar: "R61:W61",
+    },
+    // Algalon
+    [757]: {
+        labels: "D43:G44",
+        soulstones: "B42:G42",
+        blackHole: "B46:G48",
+    },
+    // Soulstones
+    ["soulstones"]: {
+        tank: "AA9:AB16",
+        healer: "AA19:AB26",
+    },
+};
+
 async function exportUlduarAssigns() {
     const data = {};
     const sheet = SpreadsheetApp.getActiveSheet();
@@ -53,7 +172,7 @@ async function exportUlduarAssigns() {
 async function postToPastebin(message) {
     message = message || "Hello World!";
 
-    var discordUrl = "https://paste.c-net.org/";
+    var pastebinUrl = "https://paste.c-net.org/";
 
     var params = {
         headers: {},
@@ -62,7 +181,7 @@ async function postToPastebin(message) {
         muteHttpExceptions: true,
     };
 
-    var response = await UrlFetchApp.fetch(discordUrl, params);
+    var response = await UrlFetchApp.fetch(pastebinUrl, params);
 
     if (response.getResponseCode() == 200) {
         const text = response.getContentText();
@@ -77,9 +196,6 @@ async function postToPastebin(message) {
 
 function postMessageToDiscord(message) {
     message = message || "Hello World!";
-
-    var discordUrl =
-        "https://discord.com/api/webhooks/1078949454499024946/ChI3lh-dFDx7T_LoPAAoTVQKIiuevjiTTOO1UC4EXa3RCvDQl1hLblriIEhAGxbHYzbe";
     var params = {
         method: "POST",
         payload: { content: message },
@@ -231,9 +347,9 @@ function parseSoulstones(sheet, id) {
         let range = "";
 
         if (id.includes("Tank")) {
-            range = "AA9:AB16";
+            range = ranges.soulstones.tank;
         } else if (id.includes("Healer")) {
-            range = "AA19:AB26";
+            range = ranges.soulstones.healer;
         }
 
         if (range != "") {
@@ -255,19 +371,22 @@ function parseSoulstones(sheet, id) {
 }
 
 function ignis(sheet) {
+    const encounterId = 745;
+    const ignisRange = ranges[encounterId];
+
     const labels = [];
-    const bossTankRange = sheet.getRange("D16");
+    const bossTankRange = sheet.getRange(ignisRange.bossTank);
     const bossTank = bossTankRange.getCell(1, 1).getValue();
     labels.push({ label: "Boss Tank", value: [bossTank] });
 
-    const addTankRange = sheet.getRange("G16");
+    const addTankRange = sheet.getRange(ignisRange.addTank);
     const addTank = addTankRange.getCell(1, 1).getValue();
     labels.push({ label: "Add Tank", value: [addTank] });
 
     const soulstones = parseSoulstones(sheet);
 
     const flameJetsId = 63472;
-    const flameJetsRange = sheet.getRange("B18:G21");
+    const flameJetsRange = sheet.getRange(ignisRange.flameJets);
     const flameJetsIndex = [
         { row: 1, column: 1 },
         { row: 2, column: 1 },
@@ -291,8 +410,11 @@ function ignis(sheet) {
 }
 
 function razorscale(sheet) {
+    const encounterId = 746;
+    const razorscaleRange = ranges[encounterId];
+
     const labels = [];
-    const tankRange = sheet.getRange("D25:D26");
+    const tankRange = sheet.getRange(razorscaleRange.tanks);
 
     const bossTank = tankRange.getCell(1, 1).getValue();
     labels.push({ label: "Boss Tank", value: [bossTank] });
@@ -306,8 +428,11 @@ function razorscale(sheet) {
 }
 
 function xt(sheet) {
+    const encounterId = 747;
+    const xtRange = ranges[encounterId];
+
     const labels = [];
-    const tankRange = sheet.getRange("D29");
+    const tankRange = sheet.getRange(xtRange.tanks);
 
     const bossTank = tankRange.getCell(1, 1).getValue();
     labels.push({ label: "Boss Tank", value: [bossTank] });
@@ -315,7 +440,7 @@ function xt(sheet) {
     const soulstones = parseSoulstones(sheet);
 
     const tantrumId = 62776;
-    const tantrumRange = sheet.getRange("B32:G33");
+    const tantrumRange = sheet.getRange(xtRange.tantrum);
     const tantrumIndex = [
         { row: 1, column: 1 },
         { row: 2, column: 1 },
@@ -335,8 +460,11 @@ function xt(sheet) {
 }
 
 function kologarn(sheet) {
+    const encounterId = 749;
+    const kologarnRange = ranges[encounterId];
+
     const labels = [];
-    const tankRange = sheet.getRange("D36");
+    const tankRange = sheet.getRange(kologarnRange.tanks);
 
     const bossTank = tankRange.getCell(1, 1).getValue();
     labels.push({ label: "Boss Tank", value: [bossTank] });
@@ -344,7 +472,7 @@ function kologarn(sheet) {
     const soulstones = parseSoulstones(sheet);
 
     const shockwaveId = 63982;
-    const shockwaveRange = sheet.getRange("B38:G39");
+    const shockwaveRange = sheet.getRange(kologarnRange.shockwave);
     const shockwaveIndex = [
         { row: 1, column: 1 },
         { row: 2, column: 1 },
@@ -354,7 +482,7 @@ function kologarn(sheet) {
     const shockwaveArr = parseAbility(shockwaveRange, shockwaveIndex);
 
     const leftArmId = 32933;
-    const leftArmRange = sheet.getRange("G36");
+    const leftArmRange = sheet.getRange(kologarnRange.leftArm);
     const leftArmArr = [
         {
             number: 1,
@@ -382,8 +510,11 @@ function kologarn(sheet) {
 }
 
 function algalon(sheet) {
+    const encounterId = 757;
+    const algalonRange = ranges[encounterId];
+
     const labels = [];
-    const labelsRange = sheet.getRange("D43:G44");
+    const labelsRange = sheet.getRange(algalonRange.labels);
 
     const firstTank = labelsRange.getCell(1, 1).getValue();
     labels.push({ label: "1st Tank", value: [firstTank] });
@@ -400,11 +531,14 @@ function algalon(sheet) {
         value: [collapsingStarKiller],
     });
 
-    const ssLabel = sheet.getRange("B42:G42").getCell(1, 1).getValue();
+    const ssLabel = sheet
+        .getRange(algalonRange.soulstones)
+        .getCell(1, 1)
+        .getValue();
     const soulstones = parseSoulstones(sheet, ssLabel);
 
     const blackHoleId = 65108;
-    const blackHoleRange = sheet.getRange("B46:G48");
+    const blackHoleRange = sheet.getRange(algalonRange.blackHole);
     const blackHoleIndex = [
         { row: 1, column: 1 },
         { row: 2, column: 1 },
@@ -426,8 +560,11 @@ function algalon(sheet) {
 }
 
 function ironCouncil(sheet) {
+    const encounterId = 748;
+    const icRange = ranges[encounterId];
+
     const labels = [];
-    const labelsRange = sheet.getRange("D53:G54");
+    const labelsRange = sheet.getRange(icRange.labels);
 
     const stormRuneTank = labelsRange.getCell(1, 1).getValue();
     labels.push({ label: "Storm/Rune Tank", value: [stormRuneTank] });
@@ -444,7 +581,9 @@ function ironCouncil(sheet) {
     const mortalStrike = labelsRange.getCell(2, 4).getValue();
     labels.push({ label: "P3 Mortal Strike", value: [mortalStrike] });
 
-    const staticDisruptionHealingRange = sheet.getRange("D55:G55");
+    const staticDisruptionHealingRange = sheet.getRange(
+        icRange.staticDisruptionHealing
+    );
     const staticDisruptionHealingValues = getValuesFromRange(
         staticDisruptionHealingRange
     );
@@ -453,7 +592,9 @@ function ironCouncil(sheet) {
         value: staticDisruptionHealingValues,
     });
 
-    const staticDisruptionSoakingRange = sheet.getRange("D56:G56");
+    const staticDisruptionSoakingRange = sheet.getRange(
+        icRange.staticDisruptionSoakers
+    );
     const staticDisruptionSoakingValues = getValuesFromRange(
         staticDisruptionSoakingRange
     );
@@ -462,11 +603,11 @@ function ironCouncil(sheet) {
         value: staticDisruptionSoakingValues,
     });
 
-    const ssLabel = sheet.getRange("B52:G52").getCell(1, 1).getValue();
+    const ssLabel = sheet.getRange(icRange.soulstones).getCell(1, 1).getValue();
     const soulstones = parseSoulstones(sheet, ssLabel);
 
     const runeOfDeathId = 63490;
-    const runeOfDeathRange = sheet.getRange("B58:G58");
+    const runeOfDeathRange = sheet.getRange(icRange.runeOfDeath);
     const runeOfDeathIndex = [
         { row: 1, column: 1 },
         { row: 1, column: 4 },
@@ -474,7 +615,7 @@ function ironCouncil(sheet) {
     const runeOfDeathArr = parseAbility(runeOfDeathRange, runeOfDeathIndex);
 
     const runeOfPowerId = 61973;
-    const runeOfPowerRange = sheet.getRange("B60:G61");
+    const runeOfPowerRange = sheet.getRange(icRange.runeOfPower);
     const runeOfPowerIndex = [
         { row: 1, column: 1 },
         { row: 2, column: 1 },
@@ -495,8 +636,11 @@ function ironCouncil(sheet) {
 }
 
 function auriaya(sheet) {
+    const encounterId = 750;
+    const auriayaRange = ranges[encounterId];
+
     const labels = [];
-    const labelsRange = sheet.getRange("L9");
+    const labelsRange = sheet.getRange(auriayaRange.labels);
 
     const bossTank = labelsRange.getCell(1, 1).getValue();
     labels.push({ label: "Boss Tank", value: [bossTank] });
@@ -504,7 +648,7 @@ function auriaya(sheet) {
     const soulstones = parseSoulstones(sheet);
 
     const pullId = 750;
-    const pullRange = sheet.getRange("J11:O11");
+    const pullRange = sheet.getRange(auriayaRange.pull);
     const pullIndex = [
         { row: 1, column: 1 },
         { row: 1, column: 4 },
@@ -512,7 +656,7 @@ function auriaya(sheet) {
     const pullArr = parseAbility(pullRange, pullIndex);
 
     const screechId = 64688;
-    const screechRange = sheet.getRange("J13:O13");
+    const screechRange = sheet.getRange(auriayaRange.screech);
     const screechIndex = [
         { row: 1, column: 1 },
         { row: 1, column: 4 },
@@ -531,35 +675,38 @@ function auriaya(sheet) {
 }
 
 function hodir(sheet) {
+    const encounterId = 751;
+    const hodirRange = ranges[encounterId];
+
     const labels = [];
-    const labelsRange = sheet.getRange("L16");
+    const labelsRange = sheet.getRange(hodirRange.labels);
 
     const bossTank = labelsRange.getCell(1, 1).getValue();
     labels.push({ label: "Boss Tank", value: [bossTank] });
 
-    const fireRefreshRange = sheet.getRange("O23");
+    const fireRefreshRange = sheet.getRange(hodirRange.fireRefresh);
     const fireRefreshPlayer = fireRefreshRange.getCell(1, 1).getValue();
     labels.push({ label: "Fire Refresh", value: [fireRefreshPlayer] });
 
-    const leftSideRange = sheet.getRange("J25:L27");
+    const leftSideRange = sheet.getRange(hodirRange.leftSide);
     const leftSideValues = getValuesFromRange(leftSideRange);
     labels.push({ label: "Left Side", value: leftSideValues });
 
-    const rightSideRange = sheet.getRange("M25:O27");
+    const rightSideRange = sheet.getRange(hodirRange.rightSide);
     const rightSideValues = getValuesFromRange(rightSideRange);
     labels.push({ label: "Right Side", value: rightSideValues });
 
-    const skullDoomsRange = sheet.getRange("J29:L31");
+    const skullDoomsRange = sheet.getRange(hodirRange.skullDooms);
     const skullDoomsValues = getValuesFromRange(skullDoomsRange);
     labels.push({ label: "{rt8}Dooms", value: skullDoomsValues });
 
-    const crossDoomsRange = sheet.getRange("M29:O31");
+    const crossDoomsRange = sheet.getRange(hodirRange.crossDooms);
     const crossDoomsValues = getValuesFromRange(crossDoomsRange);
     labels.push({ label: "{rt7}Dooms", value: crossDoomsValues });
 
     const soulstones = parseSoulstones(sheet);
 
-    const markersRange = sheet.getRange("J21:O23");
+    const markersRange = sheet.getRange(hodirRange.markers);
     const markersIndex = [
         { marker: { row: 1, column: 1 }, player: { row: 1, column: 2 } },
         { marker: { row: 2, column: 1 }, player: { row: 2, column: 2 } },
@@ -580,7 +727,7 @@ function hodir(sheet) {
     labels.push({ label: "Storm Power", value: stormPowerValues });
 
     const frozenBlowsId = 63512;
-    const frozenBlowsRange = sheet.getRange("J18:O19");
+    const frozenBlowsRange = sheet.getRange(hodirRange.frozenBlows);
     const frozenBlowsIndex = [
         { row: 1, column: 1 },
         { row: 2, column: 1 },
@@ -600,8 +747,11 @@ function hodir(sheet) {
 }
 
 function thorim(sheet) {
+    const encounterId = 752;
+    const thorimRange = ranges[encounterId];
+
     const labels = [];
-    const labelsRange = sheet.getRange("L35:O35");
+    const labelsRange = sheet.getRange(thorimRange.labels);
 
     const startingTank = labelsRange.getCell(1, 1).getValue();
     labels.push({ label: "Starting Tank", value: [startingTank] });
@@ -609,62 +759,53 @@ function thorim(sheet) {
     const mcSPriest = labelsRange.getCell(1, 4).getValue();
     labels.push({ label: "Mind Control SPriest", value: [mcSPriest] });
 
-    const hallwayRange = sheet.getRange("J37:L41");
+    const hallwayRange = sheet.getRange(thorimRange.hallway);
     const hallwayValues = getValuesFromRange(hallwayRange);
     labels.push({ label: "Hallway", value: ["Ranged", ...hallwayValues] });
 
-    const arenaRange = sheet.getRange("M37:O41");
+    const arenaRange = sheet.getRange(thorimRange.arena);
     const arenaValues = getValuesFromRange(arenaRange);
     labels.push({ label: "Arena", value: ["Melee", ...arenaValues] });
 
-    const p2CircleRange = sheet.getRange("K43:O43");
+    const p2CircleRange = sheet.getRange(thorimRange.circle);
     const p2CircleValues = getValuesFromRange(p2CircleRange);
     labels.push({ label: "P2 {rt2}", value: p2CircleValues });
 
-    const p2DiamondRange = sheet.getRange("K44:O44");
+    const p2DiamondRange = sheet.getRange(thorimRange.diamond);
     const p2DiamondValues = getValuesFromRange(p2DiamondRange);
     labels.push({ label: "P2 {rt3}", value: p2DiamondValues });
 
-    const p2SquareRange = sheet.getRange("K45:O45");
+    const p2SquareRange = sheet.getRange(thorimRange.square);
     const p2SquareValues = getValuesFromRange(p2SquareRange);
     labels.push({ label: "P2 {rt6}", value: p2SquareValues });
 
-    const p2MoonRange = sheet.getRange("K46:O46");
+    const p2MoonRange = sheet.getRange(thorimRange.moon);
     const p2MoonValues = getValuesFromRange(p2MoonRange);
     labels.push({ label: "P2 {rt5}", value: p2MoonValues });
 
-    const p2TriangleRange = sheet.getRange("K47:O47");
+    const p2TriangleRange = sheet.getRange(thorimRange.triangle);
     const p2TriangleValues = getValuesFromRange(p2TriangleRange);
     labels.push({ label: "P2 {rt4}", value: p2TriangleValues });
 
-    const leftLegRange = sheet.getRange("J49:K50");
+    const leftLegRange = sheet.getRange(thorimRange.leftLeg);
     const leftLegValues = getValuesFromRange(leftLegRange);
     labels.push({ label: "Left Leg", value: leftLegValues });
 
-    const middleRange = sheet.getRange("L49:M50");
+    const middleRange = sheet.getRange(thorimRange.middle);
     const middleValues = getValuesFromRange(middleRange);
     labels.push({ label: "Middle", value: middleValues });
 
-    const rightRange = sheet.getRange("N49:O50");
+    const rightRange = sheet.getRange(thorimRange.rightLeg);
     const rightValues = getValuesFromRange(rightRange);
     labels.push({ label: "Right", value: rightValues });
 
-    const mc100Range = sheet.getRange("J52:K53");
-    const mc100Values = getValuesFromRange(mc100Range);
-    // labels.push({ label: "MC Buff 100% - 66%", value: mc100Values });
-
-    const mc66Range = sheet.getRange("L52:M53");
-    const mc66Values = getValuesFromRange(mc66Range);
-    // labels.push({ label: "MC Buff 66% - 33%", value: mc66Values });
-
-    const mc33Range = sheet.getRange("N52:O53");
-    const mc33Values = getValuesFromRange(mc33Range);
-    // labels.push({ label: "MC Buff 33% - 0%", value: mc33Values });
-
-    const ssLabel = sheet.getRange("J34:O34").getCell(1, 1).getValue();
+    const ssLabel = sheet
+        .getRange(thorimRange.soulstones)
+        .getCell(1, 1)
+        .getValue();
     const soulstones = parseSoulstones(sheet, ssLabel);
 
-    const markersRange = sheet.getRange("J43:K47");
+    const markersRange = sheet.getRange(thorimRange.markers);
     const markersIndex = [
         { marker: { row: 1, column: 1 }, player: { row: 1, column: 2 } },
         { marker: { row: 2, column: 1 }, player: { row: 2, column: 2 } },
@@ -675,7 +816,7 @@ function thorim(sheet) {
     const markers = parseMarkers(markersRange, markersIndex);
 
     const lightningChargeId = 62466;
-    const lightningChargeRange = sheet.getRange("J55:O58");
+    const lightningChargeRange = sheet.getRange(thorimRange.lightningCharge);
     const lightningChargeIndex = [
         { row: 1, column: 1 },
         { row: 2, column: 1 },
@@ -702,8 +843,11 @@ function thorim(sheet) {
 }
 
 function freya(sheet) {
+    const encounterId = 753;
+    const freyaRange = ranges[encounterId];
+
     const labels = [];
-    const labelsRange = sheet.getRange("L61:O61");
+    const labelsRange = sheet.getRange(freyaRange.labels);
 
     const freyaTank = labelsRange.getCell(1, 1).getValue();
     labels.push({ label: "Freya Tank", value: [freyaTank] });
@@ -711,11 +855,11 @@ function freya(sheet) {
     const addsTank = labelsRange.getCell(1, 4).getValue();
     labels.push({ label: "Adds Tank", value: [addsTank] });
 
-    const tidalWaveRange = sheet.getRange("L62:O62");
+    const tidalWaveRange = sheet.getRange(freyaRange.tidalWave);
     const tidalWaveValues = getValuesFromRange(tidalWaveRange);
     labels.push({ label: "Tidal Wave Kicks", value: tidalWaveValues });
 
-    const lightningLashRange = sheet.getRange("L63:O63");
+    const lightningLashRange = sheet.getRange(freyaRange.lightningLash);
     const lightningLashValues = getValuesFromRange(lightningLashRange);
     labels.push({ label: "Lightning Lash Kicks", value: lightningLashValues });
 
@@ -723,7 +867,7 @@ function freya(sheet) {
     const markers = {};
 
     const groundTremorId = 62859;
-    const groundTremorRange = sheet.getRange("J65:O67");
+    const groundTremorRange = sheet.getRange(freyaRange.groundTremor);
     const groundTremorIndex = [
         { row: 1, column: 1 },
         { row: 2, column: 1 },
@@ -745,28 +889,34 @@ function freya(sheet) {
 }
 
 function mimiron(sheet) {
+    const encounterId = 754;
+    const mimironRange = ranges[encounterId];
+
     const labels = [];
-    const labelsRange = sheet.getRange("T10");
+    const labelsRange = sheet.getRange(mimironRange.labels);
 
     const bossTank = labelsRange.getCell(1, 1).getValue();
     labels.push({ label: "Boss Tank", value: [bossTank] });
 
-    const magneticCoreRange = sheet.getRange("W10");
+    const magneticCoreRange = sheet.getRange(mimironRange.magneticCore);
     const magneticCoreValue = magneticCoreRange.getCell(1, 1).getValue();
     labels.push({ label: "Magnetic Core", value: [magneticCoreValue] });
 
-    const leftSideRange = sheet.getRange("R20:T22");
+    const leftSideRange = sheet.getRange(mimironRange.leftSide);
     const leftSideValues = getValuesFromRange(leftSideRange);
     labels.push({ label: "Left Side", value: leftSideValues });
 
-    const rightSideRange = sheet.getRange("U20:W22");
+    const rightSideRange = sheet.getRange(mimironRange.rightSide);
     const rightSideValues = getValuesFromRange(rightSideRange);
     labels.push({ label: "Right Side", value: rightSideValues });
 
-    const ssLabel = sheet.getRange("R9:W9").getCell(1, 1).getValue();
+    const ssLabel = sheet
+        .getRange(mimironRange.soulstones)
+        .getCell(1, 1)
+        .getValue();
     const soulstones = parseSoulstones(sheet, ssLabel);
 
-    const markersRange = sheet.getRange("R19:W20");
+    const markersRange = sheet.getRange(mimironRange.markers);
     const markersIndex = [
         { marker: { row: 1, column: 1 }, player: { row: 2, column: 1 } },
         { marker: { row: 1, column: 4 }, player: { row: 2, column: 4 } },
@@ -774,7 +924,7 @@ function mimiron(sheet) {
     const markers = parseMarkers(markersRange, markersIndex);
 
     const plasmaBlastId = 64529;
-    const plasmaBlastRange = sheet.getRange("R12:W13");
+    const plasmaBlastRange = sheet.getRange(mimironRange.plasmaBlast);
     const plasmaBlastIndex = [
         { row: 1, column: 1 },
         { row: 2, column: 1 },
@@ -784,7 +934,7 @@ function mimiron(sheet) {
     const plasmaBlastArr = parseAbility(plasmaBlastRange, plasmaBlastIndex);
 
     const heatWaveId = 64533;
-    const heatWaveRange = sheet.getRange("R15:W18");
+    const heatWaveRange = sheet.getRange(mimironRange.heatWave);
     const heatWaveIndex = [
         { row: 1, column: 1 },
         { row: 2, column: 1 },
@@ -809,23 +959,26 @@ function mimiron(sheet) {
 }
 
 function vezax(sheet) {
+    const encounterId = 755;
+    const vezaxRange = ranges[encounterId];
+
     const labels = [];
-    const labelsRange = sheet.getRange("T26");
+    const labelsRange = sheet.getRange(vezaxRange.labels);
 
     const bossTank = labelsRange.getCell(1, 1).getValue();
     labels.push({ label: "Boss Tank", value: [bossTank] });
 
-    const leftSideRange = sheet.getRange("R30:T32");
+    const leftSideRange = sheet.getRange(vezaxRange.leftSide);
     const leftSideValues = getValuesFromRange(leftSideRange);
     labels.push({ label: "Left Side", value: leftSideValues });
 
-    const rightSideRange = sheet.getRange("U30:W32");
+    const rightSideRange = sheet.getRange(vezaxRange.rightSide);
     const rightSideValues = getValuesFromRange(rightSideRange);
     labels.push({ label: "Right Side", value: rightSideValues });
 
     const soulstones = parseSoulstones(sheet);
 
-    const markersRange = sheet.getRange("R29:W30");
+    const markersRange = sheet.getRange(vezaxRange.markers);
     const markersIndex = [
         { marker: { row: 1, column: 1 }, player: { row: 2, column: 1 } },
         { marker: { row: 1, column: 4 }, player: { row: 2, column: 4 } },
@@ -833,7 +986,7 @@ function vezax(sheet) {
     const markers = parseMarkers(markersRange, markersIndex);
 
     const searingFlamesId = 62661;
-    const searingFlamesRange = sheet.getRange("R28:W28");
+    const searingFlamesRange = sheet.getRange(vezaxRange.searingFlames);
     const searingFlamesArr = [
         {
             number: 1,
@@ -884,8 +1037,11 @@ function vezax(sheet) {
 }
 
 function yogg(sheet) {
+    const encounterId = 756;
+    const yoggRange = ranges[encounterId];
+
     const labels = [];
-    const labelsRange = sheet.getRange("T38:T40");
+    const labelsRange = sheet.getRange(yoggRange.labels);
 
     const addTank = labelsRange.getCell(1, 1).getValue();
     labels.push({ label: "Add Tank", value: [addTank] });
@@ -896,11 +1052,7 @@ function yogg(sheet) {
     const p1Leader = labelsRange.getCell(3, 1).getValue();
     labels.push({ label: "P1 Leader {rt3}", value: [p1Leader] });
 
-    const p2Range = sheet.getRange("T47");
-    const p2Leader = p2Range.getCell(1, 1).getValue();
-    labels.push({ label: "P2 Leader {rt6}", value: [p2Leader] });
-
-    const portalsRange = sheet.getRange("R49:W53");
+    const portalsRange = sheet.getRange(yoggRange.portals);
     const portals1Value = [
         portalsRange.getCell(1, 3).getValue(),
         portalsRange.getCell(2, 3).getValue(),
@@ -918,23 +1070,7 @@ function yogg(sheet) {
     labels.push({ label: "Portals #1-#5", value: portals1Value });
     labels.push({ label: "Portals #6-#10", value: portals2Value });
 
-    const groupARange = sheet.getRange("R57:T57");
-    const groupAValues = getValuesFromRange(groupARange);
-    // labels.push({ label: "Brain Group A", value: groupAValues });
-
-    const groupBRange = sheet.getRange("U57:W57");
-    const groupBValues = getValuesFromRange(groupBRange);
-    // labels.push({ label: "Brain Group B", value: groupBValues });
-
-    const groupCRange = sheet.getRange("R59:T59");
-    const groupCValues = getValuesFromRange(groupCRange);
-    // labels.push({ label: "Brain Group C", value: groupCValues });
-
-    const groupDRange = sheet.getRange("U59:W59");
-    const groupDValues = getValuesFromRange(groupDRange);
-    // labels.push({ label: "Brain Group D", value: groupDValues });
-
-    const p3TauntRange = sheet.getRange("R63:W65");
+    const p3TauntRange = sheet.getRange(yoggRange.p3Taunt);
 
     const p3Star = p3TauntRange.getCell(1, 3).getValue();
     const p3StarFormat = `{rt1}${p3Star}`;
@@ -962,10 +1098,13 @@ function yogg(sheet) {
         ],
     });
 
-    const ssLabel = sheet.getRange("R36:W36").getCell(1, 1).getValue();
+    const ssLabel = sheet
+        .getRange(yoggRange.soulstones)
+        .getCell(1, 1)
+        .getValue();
     const soulstones = parseSoulstones(sheet, ssLabel);
 
-    const markersRange = sheet.getRange("R40:W47");
+    const markersRange = sheet.getRange(yoggRange.markers);
     const markersIndex = [
         { marker: { row: 1, column: 1 }, player: { row: 1, column: 3 } },
         { marker: { row: 8, column: 1 }, player: { row: 8, column: 3 } },
@@ -973,7 +1112,7 @@ function yogg(sheet) {
     const markers = parseMarkers(markersRange, markersIndex);
 
     const guardiansId = 65719;
-    const guardiansRange = sheet.getRange("R42:W45");
+    const guardiansRange = sheet.getRange(yoggRange.guardians);
     const guardiansIndex = [
         { row: 1, column: 1 },
         { row: 2, column: 1 },
@@ -987,7 +1126,7 @@ function yogg(sheet) {
     const guardiansArr = parseAbility(guardiansRange, guardiansIndex);
 
     const deafeningRoarId = 64189;
-    const deafeningRoarRange = sheet.getRange("R61:W61");
+    const deafeningRoarRange = sheet.getRange(yoggRange.deafeningRoar);
     const deafeningRoarIndex = [
         { row: 1, column: 1 },
         { row: 1, column: 4 },
