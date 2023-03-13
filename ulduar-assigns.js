@@ -5,112 +5,504 @@ const discordUrl =
 
 const ranges = {
     // Flame Leviathan
-    [744]: {},
+    [744]: {
+        base: {
+            letter: "B",
+            number: 8,
+        },
+    },
     // Ignis
     [745]: {
-        bossTank: "D16",
-        addTank: "G16",
-        flameJets: "B18:G21",
+        base: {
+            letter: "B",
+            number: 15,
+        },
+        bossTank: {
+            startLetter: 2,
+            startNumber: 1,
+            endLetter: null,
+            endNumber: null,
+        },
+        addTank: {
+            startLetter: 5,
+            startNumber: 1,
+            endLetter: null,
+            endNumber: null,
+        },
+        flameJets: {
+            startLetter: 0,
+            startNumber: 3,
+            endLetter: 5,
+            endNumber: 6,
+        },
     },
     // Razorscale
     [746]: {
-        tanks: "D25:D26",
+        base: {
+            letter: "B",
+            number: 23,
+        },
+        tanks: {
+            startLetter: 2,
+            startNumber: 2,
+            endLetter: 2,
+            endNumber: 3,
+        },
     },
     // XT
     [747]: {
-        tanks: "D29",
-        tantrum: "B32:G33",
+        base: {
+            letter: "B",
+            number: 28,
+        },
+        tanks: {
+            startLetter: 2,
+            startNumber: 1,
+            endLetter: null,
+            endNumber: null,
+        },
+        tantrum: {
+            startLetter: 0,
+            startNumber: 4,
+            endLetter: 5,
+            endNumber: 5,
+        },
     },
     // Iron Council
     [748]: {
-        labels: "D53:G54",
-        staticDisruptionHealing: "D55:G55",
-        staticDisruptionSoakers: "D56:G56",
-        soulstones: "B52:G52",
-        runeOfDeath: "B58:G58",
-        runeOfPower: "B60:G61",
+        base: {
+            letter: "B",
+            number: 50,
+        },
+        labels: {
+            startLetter: 2,
+            startNumber: 3,
+            endLetter: 5,
+            endNumber: 4,
+        },
+        staticDisruptionHealing: {
+            startLetter: 2,
+            startNumber: 5,
+            endLetter: 5,
+            endNumber: 5,
+        },
+        staticDisruptionSoakers: {
+            startLetter: 2,
+            startNumber: 6,
+            endLetter: 5,
+            endNumber: 6,
+        },
+        soulstones: {
+            startLetter: 0,
+            startNumber: 2,
+            endLetter: 5,
+            endNumber: 2,
+        },
+        runeOfDeath: {
+            startLetter: 0,
+            startNumber: 8,
+            endLetter: 5,
+            endNumber: 8,
+        },
+        runeOfPower: {
+            startLetter: 0,
+            startNumber: 10,
+            endLetter: 5,
+            endNumber: 11,
+        },
     },
     // Kologarn
     [749]: {
-        tanks: "D36",
-        shockwave: "B38:G39",
-        leftArm: "G36",
+        base: {
+            letter: "B",
+            number: 35,
+        },
+        tanks: {
+            startLetter: 2,
+            startNumber: 1,
+            endLetter: null,
+            endNumber: null,
+        },
+        shockwave: {
+            startLetter: 0,
+            startNumber: 3,
+            endLetter: 5,
+            endNumber: 4,
+        },
+        leftArm: {
+            startLetter: 5,
+            startNumber: 1,
+            endLetter: null,
+            endNumber: null,
+        },
     },
     // Auriaya
     [750]: {
-        labels: "L9",
-        pull: "J11:O11",
-        screech: "J13:O13",
+        base: {
+            letter: "J",
+            number: 8,
+        },
+        labels: {
+            startLetter: 2,
+            startNumber: 1,
+            endLetter: null,
+            endNumber: null,
+        },
+        pull: {
+            startLetter: 0,
+            startNumber: 3,
+            endLetter: 5,
+            endNumber: 3,
+        },
+        screech: {
+            startLetter: 0,
+            startNumber: 5,
+            endLetter: 5,
+            endNumber: 5,
+        },
     },
     // Hodir
     [751]: {
-        labels: "L16",
-        fireRefresh: "O23",
-        leftSide: "J25:L27",
-        rightSide: "M25:O27",
-        skullDooms: "J29:L31",
-        crossDooms: "M29:O31",
-        markers: "J21:O23",
-        frozenBlows: "J18:O19",
+        base: {
+            letter: "J",
+            number: 15,
+        },
+        labels: {
+            startLetter: 2,
+            startNumber: 1,
+            endLetter: null,
+            endNumber: null,
+        },
+        fireRefresh: {
+            startLetter: 5,
+            startNumber: 8,
+            endLetter: null,
+            endNumber: null,
+        },
+        leftSide: {
+            startLetter: 0,
+            startNumber: 10,
+            endLetter: 2,
+            endNumber: 12,
+        },
+        rightSide: {
+            startLetter: 3,
+            startNumber: 10,
+            endLetter: 5,
+            endNumber: 12,
+        },
+        skullDooms: {
+            startLetter: 0,
+            startNumber: 14,
+            endLetter: 2,
+            endNumber: 16,
+        },
+        crossDooms: {
+            startLetter: 3,
+            startNumber: 14,
+            endLetter: 5,
+            endNumber: 16,
+        },
+        markers: {
+            startLetter: 0,
+            startNumber: 6,
+            endLetter: 5,
+            endNumber: 8,
+        },
+        frozenBlows: {
+            startLetter: 0,
+            startNumber: 3,
+            endLetter: 5,
+            endNumber: 4,
+        },
     },
     // Thorim
     [752]: {
-        labels: "L35:O35",
-        hallway: "J37:L41",
-        arena: "M37:O41",
-        circle: "K43:O43",
-        diamond: "K44:O44",
-        square: "K45:O45",
-        moon: "K46:O46",
-        triangle: "K47:O47",
-        leftLeg: "J49:K50",
-        middle: "L49:M50",
-        rightLeg: "N49:O50",
-        soulstones: "J34:O34",
-        markers: "J43:K47",
-        lightningCharge: "J55:O58",
+        base: {
+            letter: "J",
+            number: 33,
+        },
+        labels: {
+            startLetter: 2,
+            startNumber: 2,
+            endLetter: 5,
+            endNumber: 2,
+        },
+        hallway: {
+            startLetter: 0,
+            startNumber: 4,
+            endLetter: 2,
+            endNumber: 8,
+        },
+        arena: {
+            startLetter: 3,
+            startNumber: 4,
+            endLetter: 5,
+            endNumber: 8,
+        },
+        circle: {
+            startLetter: 1,
+            startNumber: 10,
+            endLetter: 5,
+            endNumber: 10,
+        },
+        diamond: {
+            startLetter: 1,
+            startNumber: 11,
+            endLetter: 5,
+            endNumber: 11,
+        },
+        square: {
+            startLetter: 1,
+            startNumber: 12,
+            endLetter: 5,
+            endNumber: 12,
+        },
+        moon: {
+            startLetter: 1,
+            startNumber: 13,
+            endLetter: 5,
+            endNumber: 13,
+        },
+        triangle: {
+            startLetter: 1,
+            startNumber: 14,
+            endLetter: 5,
+            endNumber: 14,
+        },
+        leftLeg: {
+            startLetter: 0,
+            startNumber: 16,
+            endLetter: 1,
+            endNumber: 17,
+        },
+        middle: {
+            startLetter: 2,
+            startNumber: 16,
+            endLetter: 3,
+            endNumber: 17,
+        },
+        rightLeg: {
+            startLetter: 4,
+            startNumber: 16,
+            endLetter: 5,
+            endNumber: 17,
+        },
+        soulstones: {
+            startLetter: 0,
+            startNumber: 1,
+            endLetter: 5,
+            endNumber: 1,
+        },
+        markers: {
+            startLetter: 0,
+            startNumber: 10,
+            endLetter: 1,
+            endNumber: 14,
+        },
+        lightningCharge: {
+            startLetter: 0,
+            startNumber: 22,
+            endLetter: 5,
+            endNumber: 25,
+        },
     },
     // Freya
     [753]: {
-        labels: "L61:O61",
-        tidalWave: "L62:O62",
-        lightningLash: "L63:O63",
-        groundTremor: "J65:O67",
+        base: {
+            letter: "J",
+            number: 60,
+        },
+        labels: {
+            startLetter: 2,
+            startNumber: 1,
+            endLetter: 5,
+            endNumber: 1,
+        },
+        tidalWave: {
+            startLetter: 1,
+            startNumber: 2,
+            endLetter: 5,
+            endNumber: 2,
+        },
+        lightningLash: {
+            startLetter: 1,
+            startNumber: 3,
+            endLetter: 5,
+            endNumber: 3,
+        },
+        groundTremor: {
+            startLetter: 0,
+            startNumber: 5,
+            endLetter: 5,
+            endNumber: 7,
+        },
     },
     // Mimiron
     [754]: {
-        labels: "T10",
-        magneticCore: "W10",
-        leftSide: "R20:T22",
-        rightSide: "U20:W22",
-        soulstones: "R9:W9",
-        markers: "R19:W20",
-        plasmaBlast: "R12:W13",
-        heatWave: "R15:W18",
+        base: {
+            letter: "R",
+            number: 8,
+        },
+        labels: {
+            startLetter: 2,
+            startNumber: 2,
+            endLetter: null,
+            endNumber: null,
+        },
+        magneticCore: {
+            startLetter: 5,
+            startNumber: 2,
+            endLetter: null,
+            endNumber: null,
+        },
+        leftSide: {
+            startLetter: 0,
+            startNumber: 12,
+            endLetter: 2,
+            endNumber: 14,
+        },
+        rightSide: {
+            startLetter: 3,
+            startNumber: 12,
+            endLetter: 5,
+            endNumber: 14,
+        },
+        soulstones: {
+            startLetter: 0,
+            startNumber: 1,
+            endLetter: 5,
+            endNumber: 1,
+        },
+        markers: {
+            startLetter: 0,
+            startNumber: 11,
+            endLetter: 5,
+            endNumber: 12,
+        },
+        plasmaBlast: {
+            startLetter: 0,
+            startNumber: 4,
+            endLetter: 5,
+            endNumber: 5,
+        },
+        heatWave: {
+            startLetter: 0,
+            startNumber: 7,
+            endLetter: 5,
+            endNumber: 10,
+        },
     },
     // Vezax
     [755]: {
-        labels: "T26",
-        leftSide: "R30:T32",
-        rightSide: "U30:W32",
-        markers: "R29:W30",
-        searingFlames: "R28:W28",
+        base: {
+            letter: "R",
+            number: 24,
+        },
+        labels: {
+            startLetter: 2,
+            startNumber: 2,
+            endLetter: null,
+            endNumber: null,
+        },
+        leftSide: {
+            startLetter: 0,
+            startNumber: 6,
+            endLetter: 2,
+            endNumber: 8,
+        },
+        rightSide: {
+            startLetter: 3,
+            startNumber: 6,
+            endLetter: 5,
+            endNumber: 8,
+        },
+        markers: {
+            startLetter: 0,
+            startNumber: 5,
+            endLetter: 5,
+            endNumber: 6,
+        },
+        searingFlames: {
+            startLetter: 0,
+            startNumber: 4,
+            endLetter: 5,
+            endNumber: 4,
+        },
     },
     // Yogg
     [756]: {
-        labels: "T38:T40",
-        portals: "R49:W53",
-        p3Taunt: "R63:W65",
-        soulstones: "R36:W36",
-        markers: "R40:W47",
-        guardians: "R42:W45",
-        deafeningRoar: "R61:W61",
+        base: {
+            letter: "R",
+            number: 34,
+        },
+        labels: {
+            startLetter: 2,
+            startNumber: 4,
+            endLetter: 2,
+            endNumber: 6,
+        },
+        portals: {
+            startLetter: 0,
+            startNumber: 15,
+            endLetter: 5,
+            endNumber: 19,
+        },
+        p3Taunt: {
+            startLetter: 0,
+            startNumber: 29,
+            endLetter: 5,
+            endNumber: 32,
+        },
+        soulstones: {
+            startLetter: 0,
+            startNumber: 2,
+            endLetter: 5,
+            endNumber: 2,
+        },
+        markers: {
+            startLetter: 0,
+            startNumber: 6,
+            endLetter: 5,
+            endNumber: 13,
+        },
+        guardians: {
+            startLetter: 0,
+            startNumber: 8,
+            endLetter: 5,
+            endNumber: 11,
+        },
+        deafeningRoar: {
+            startLetter: 0,
+            startNumber: 27,
+            endLetter: 5,
+            endNumber: 27,
+        },
     },
     // Algalon
     [757]: {
-        labels: "D43:G44",
-        soulstones: "B42:G42",
-        blackHole: "B46:G48",
+        base: {
+            letter: "B",
+            number: 41,
+        },
+        labels: {
+            startLetter: 2,
+            startNumber: 2,
+            endLetter: 5,
+            endNumber: 3,
+        },
+        soulstones: {
+            startLetter: 0,
+            startNumber: 1,
+            endLetter: 5,
+            endNumber: 1,
+        },
+        blackHole: {
+            startLetter: 0,
+            startNumber: 5,
+            endLetter: 5,
+            endNumber: 7,
+        },
     },
     // Soulstones
     ["soulstones"]: {
@@ -119,48 +511,111 @@ const ranges = {
     },
 };
 
+function addLetter(baseLetter, offset) {
+    const baseCode = baseLetter.charCodeAt(0);
+    const newCode = baseCode + offset;
+    return String.fromCharCode(newCode);
+}
+
+function parseRange(data) {
+    const base = data.base;
+    const range = {};
+    for (const property in data) {
+        if (property !== "base") {
+            const currentData = data[property];
+            const startRange = `${addLetter(
+                base.letter,
+                currentData.startLetter
+            )}${base.number + currentData.startNumber}`;
+            let endRange = null;
+
+            if (
+                currentData.endLetter !== null &&
+                currentData.endNumber !== null
+            ) {
+                endRange = `${addLetter(base.letter, currentData.endLetter)}${
+                    base.number + currentData.endNumber
+                }`;
+            }
+
+            if (endRange !== null) {
+                range[property] = `${startRange}:${endRange}`;
+            } else {
+                range[property] = startRange;
+            }
+        }
+    }
+    return range;
+}
+
 async function exportUlduarAssigns() {
     const data = {};
     const sheet = SpreadsheetApp.getActiveSheet();
 
-    const ignisData = ignis(sheet);
-    data[745] = ignisData;
+    const ignisEId = 745;
+    const ignisRange = parseRange(ranges[ignisEId]);
+    const ignisData = ignis(sheet, ignisRange);
+    data[ignisEId] = ignisData;
 
-    const razorscaleData = razorscale(sheet);
-    data[746] = razorscaleData;
+    const razorscaleEId = 746;
+    const razorscaleRange = parseRange(ranges[razorscaleEId]);
+    const razorscaleData = razorscale(sheet, razorscaleRange);
+    data[razorscaleEId] = razorscaleData;
 
-    const xtData = xt(sheet);
-    data[747] = xtData;
+    const xtEId = 747;
+    const xtRange = parseRange(ranges[xtEId]);
+    const xtData = xt(sheet, xtRange);
+    data[xtEId] = xtData;
 
-    const koloData = kologarn(sheet);
-    data[749] = koloData;
+    const koloEId = 749;
+    const kologarnRange = parseRange(ranges[koloEId]);
+    const koloData = kologarn(sheet, kologarnRange);
+    data[koloEId] = koloData;
 
-    const algalonData = algalon(sheet);
-    data[757] = algalonData;
+    const algalonEId = 757;
+    const algalonRange = parseRange(ranges[algalonEId]);
+    const algalonData = algalon(sheet, algalonRange);
+    data[algalonEId] = algalonData;
 
-    const ironCouncilData = ironCouncil(sheet);
-    data[748] = ironCouncilData;
+    const ironCouncilEId = 748;
+    const icRange = parseRange(ranges[ironCouncilEId]);
+    const ironCouncilData = ironCouncil(sheet, icRange);
+    data[ironCouncilEId] = ironCouncilData;
 
-    const auriayaData = auriaya(sheet);
-    data[750] = auriayaData;
+    const auriayaEId = 750;
+    const auriayaRange = parseRange(ranges[auriayaEId]);
+    const auriayaData = auriaya(sheet, auriayaRange);
+    data[auriayaEId] = auriayaData;
 
-    const hodirData = hodir(sheet);
-    data[751] = hodirData;
+    const hodirEId = 751;
+    const hodirRange = parseRange(ranges[hodirEId]);
+    const hodirData = hodir(sheet, hodirRange);
+    data[hodirEId] = hodirData;
 
-    const thorimData = thorim(sheet);
-    data[752] = thorimData;
+    const thorimEId = 752;
+    const thorimRange = parseRange(ranges[thorimEId]);
+    const thorimData = thorim(sheet, thorimRange);
+    data[thorimEId] = thorimData;
 
-    const freyaData = freya(sheet);
-    data[753] = freyaData;
+    const freyaEId = 753;
+    const freyaRange = parseRange(ranges[freyaEId]);
+    const freyaData = freya(sheet, freyaRange);
+    data[freyaEId] = freyaData;
 
-    const mimironData = mimiron(sheet);
-    data[754] = mimironData;
+    const mimironEId = 754;
+    const mimironRange = parseRange(ranges[mimironEId]);
+    const mimironData = mimiron(sheet, mimironRange);
+    data[mimironEId] = mimironData;
 
-    const vezaxData = vezax(sheet);
-    data[755] = vezaxData;
+    const vezaxEId = 755;
+    const vezaxRange = parseRange(ranges[vezaxEId]);
+    const vezaxData = vezax(sheet, vezaxRange);
+    data[vezaxEId] = vezaxData;
 
-    const yoggData = yogg(sheet);
-    data[756] = yoggData;
+    const yoggEId = 756;
+    const yoggRange = parseRange(ranges[yoggEId]);
+    const yoggData = yogg(sheet, yoggRange);
+    data[yoggEId] = yoggData;
 
     const dataStr = JSON.stringify(data);
     const response = await postToPastebin(dataStr);
@@ -370,10 +825,7 @@ function parseSoulstones(sheet, id) {
     return soulstones;
 }
 
-function ignis(sheet) {
-    const encounterId = 745;
-    const ignisRange = ranges[encounterId];
-
+function ignis(sheet, ignisRange) {
     const labels = [];
     const bossTankRange = sheet.getRange(ignisRange.bossTank);
     const bossTank = bossTankRange.getCell(1, 1).getValue();
@@ -409,10 +861,7 @@ function ignis(sheet) {
     };
 }
 
-function razorscale(sheet) {
-    const encounterId = 746;
-    const razorscaleRange = ranges[encounterId];
-
+function razorscale(sheet, razorscaleRange) {
     const labels = [];
     const tankRange = sheet.getRange(razorscaleRange.tanks);
 
@@ -427,10 +876,7 @@ function razorscale(sheet) {
     return { labels, soulstones, markers: {}, abilities: {} };
 }
 
-function xt(sheet) {
-    const encounterId = 747;
-    const xtRange = ranges[encounterId];
-
+function xt(sheet, xtRange) {
     const labels = [];
     const tankRange = sheet.getRange(xtRange.tanks);
 
@@ -459,10 +905,7 @@ function xt(sheet) {
     };
 }
 
-function kologarn(sheet) {
-    const encounterId = 749;
-    const kologarnRange = ranges[encounterId];
-
+function kologarn(sheet, kologarnRange) {
     const labels = [];
     const tankRange = sheet.getRange(kologarnRange.tanks);
 
@@ -509,10 +952,7 @@ function kologarn(sheet) {
     };
 }
 
-function algalon(sheet) {
-    const encounterId = 757;
-    const algalonRange = ranges[encounterId];
-
+function algalon(sheet, algalonRange) {
     const labels = [];
     const labelsRange = sheet.getRange(algalonRange.labels);
 
@@ -559,10 +999,7 @@ function algalon(sheet) {
     };
 }
 
-function ironCouncil(sheet) {
-    const encounterId = 748;
-    const icRange = ranges[encounterId];
-
+function ironCouncil(sheet, icRange) {
     const labels = [];
     const labelsRange = sheet.getRange(icRange.labels);
 
@@ -635,10 +1072,7 @@ function ironCouncil(sheet) {
     };
 }
 
-function auriaya(sheet) {
-    const encounterId = 750;
-    const auriayaRange = ranges[encounterId];
-
+function auriaya(sheet, auriayaRange) {
     const labels = [];
     const labelsRange = sheet.getRange(auriayaRange.labels);
 
@@ -674,10 +1108,7 @@ function auriaya(sheet) {
     };
 }
 
-function hodir(sheet) {
-    const encounterId = 751;
-    const hodirRange = ranges[encounterId];
-
+function hodir(sheet, hodirRange) {
     const labels = [];
     const labelsRange = sheet.getRange(hodirRange.labels);
 
@@ -746,10 +1177,7 @@ function hodir(sheet) {
     };
 }
 
-function thorim(sheet) {
-    const encounterId = 752;
-    const thorimRange = ranges[encounterId];
-
+function thorim(sheet, thorimRange) {
     const labels = [];
     const labelsRange = sheet.getRange(thorimRange.labels);
 
@@ -842,10 +1270,7 @@ function thorim(sheet) {
     };
 }
 
-function freya(sheet) {
-    const encounterId = 753;
-    const freyaRange = ranges[encounterId];
-
+function freya(sheet, freyaRange) {
     const labels = [];
     const labelsRange = sheet.getRange(freyaRange.labels);
 
@@ -888,10 +1313,7 @@ function freya(sheet) {
     };
 }
 
-function mimiron(sheet) {
-    const encounterId = 754;
-    const mimironRange = ranges[encounterId];
-
+function mimiron(sheet, mimironRange) {
     const labels = [];
     const labelsRange = sheet.getRange(mimironRange.labels);
 
@@ -958,10 +1380,7 @@ function mimiron(sheet) {
     };
 }
 
-function vezax(sheet) {
-    const encounterId = 755;
-    const vezaxRange = ranges[encounterId];
-
+function vezax(sheet, vezaxRange) {
     const labels = [];
     const labelsRange = sheet.getRange(vezaxRange.labels);
 
@@ -1036,10 +1455,7 @@ function vezax(sheet) {
     };
 }
 
-function yogg(sheet) {
-    const encounterId = 756;
-    const yoggRange = ranges[encounterId];
-
+function yogg(sheet, yoggRange) {
     const labels = [];
     const labelsRange = sheet.getRange(yoggRange.labels);
 
