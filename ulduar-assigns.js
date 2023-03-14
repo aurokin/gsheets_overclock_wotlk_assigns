@@ -505,19 +505,19 @@ const ranges = {
             startLetter: 0,
             startNumber: 12,
             endLetter: 5,
-            endNumber: 16,
+            endNumber: 15,
         },
         leftSide: {
             startLetter: 0,
-            startNumber: 18,
+            startNumber: 17,
             endLetter: 2,
-            endNumber: 20,
+            endNumber: 19,
         },
         rightSide: {
             startLetter: 3,
-            startNumber: 18,
+            startNumber: 17,
             endLetter: 5,
-            endNumber: 20,
+            endNumber: 19,
         },
         soulstones: {
             startLetter: 0,
@@ -527,15 +527,15 @@ const ranges = {
         },
         markers: {
             startLetter: 0,
-            startNumber: 22,
+            startNumber: 21,
             endLetter: 5,
-            endNumber: 23,
+            endNumber: 22,
         },
         endingMsgs: {
             startLetter: 0,
-            startNumber: 25,
+            startNumber: 24,
             endLetter: 5,
-            endNumber: 27,
+            endNumber: 26,
         },
     },
     // Vezax
@@ -546,39 +546,39 @@ const ranges = {
         },
         labels: {
             startLetter: 2,
-            startNumber: 2,
+            startNumber: 1,
             endLetter: 5,
-            endNumber: 3,
+            endNumber: 2,
         },
         searingFlames: {
             startLetter: 0,
-            startNumber: 5,
+            startNumber: 4,
             endLetter: 5,
-            endNumber: 5,
+            endNumber: 4,
         },
         leftSide: {
             startLetter: 0,
-            startNumber: 7,
+            startNumber: 6,
             endLetter: 2,
-            endNumber: 9,
+            endNumber: 8,
         },
         rightSide: {
             startLetter: 3,
-            startNumber: 7,
+            startNumber: 6,
             endLetter: 5,
-            endNumber: 9,
+            endNumber: 8,
         },
         markers: {
             startLetter: 0,
-            startNumber: 11,
+            startNumber: 10,
             endLetter: 5,
-            endNumber: 12,
+            endNumber: 11,
         },
         endingMsgs: {
             startLetter: 0,
-            startNumber: 14,
+            startNumber: 13,
             endLetter: 5,
-            endNumber: 16,
+            endNumber: 15,
         },
     },
     // Yogg
@@ -797,6 +797,10 @@ async function exportUlduarAssigns() {
     const algalonData = algalon(sheet, algalonRange);
     data[algalonEId] = algalonData;
 
+    for (const property in data) {
+        data[property] = { ...data[property], general: generalData };
+    }
+
     const dataStr = JSON.stringify(data);
     const response = await postToPastebin(dataStr);
     if (response !== null) {
@@ -959,7 +963,16 @@ function parseAbility(range, index) {
 }
 
 function parseMarkers(range, indexs) {
-    const markers = {};
+    const markers = {
+        ["1"]: "",
+        ["2"]: "",
+        ["3"]: "",
+        ["4"]: "",
+        ["5"]: "",
+        ["6"]: "",
+        ["7"]: "",
+        ["8"]: "",
+    };
 
     indexs.forEach((ind) => {
         const markerIndex = ind.marker;
