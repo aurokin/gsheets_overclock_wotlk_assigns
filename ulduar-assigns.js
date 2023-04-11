@@ -122,11 +122,11 @@ const ranges = {
             letter: "B",
             number: 69,
         },
-        tanks: {
+        labels: {
             startLetter: 2,
             startNumber: 1,
-            endLetter: null,
-            endNumber: null,
+            endLetter: 5,
+            endNumber: 2,
         },
         tantrum: {
             startLetter: 0,
@@ -216,21 +216,21 @@ const ranges = {
         },
         shockwave: {
             startLetter: 0,
-            startNumber: 3,
-            endLetter: 5,
-            endNumber: 4,
-        },
-        markers: {
-            startLetter: 0,
             startNumber: 6,
             endLetter: 5,
             endNumber: 7,
         },
-        endingMsgs: {
+        markers: {
             startLetter: 0,
             startNumber: 9,
             endLetter: 5,
-            endNumber: 11,
+            endNumber: 10,
+        },
+        endingMsgs: {
+            startLetter: 0,
+            startNumber: 12,
+            endLetter: 5,
+            endNumber: 14,
         },
     },
     // Auriaya
@@ -411,9 +411,9 @@ const ranges = {
         },
         lightningCharge: {
             startLetter: 0,
-            startNumber: 22,
+            startNumber: 19,
             endLetter: 5,
-            endNumber: 25,
+            endNumber: 22,
         },
         soulstones: {
             startLetter: 0,
@@ -429,9 +429,9 @@ const ranges = {
         },
         endingMsgs: {
             startLetter: 0,
-            startNumber: 27,
+            startNumber: 24,
             endLetter: 5,
-            endNumber: 29,
+            endNumber: 26,
         },
     },
     // Freya
@@ -464,30 +464,36 @@ const ranges = {
             endLetter: 5,
             endNumber: 5,
         },
+        lasherCcTwo: {
+            startLetter: 1,
+            startNumber: 6,
+            endLetter: 5,
+            endNumber: 6,
+        },
         groundTremor: {
             startLetter: 0,
-            startNumber: 7,
+            startNumber: 8,
             endLetter: 5,
-            endNumber: 9,
+            endNumber: 10,
         },
         markers: {
             startLetter: 0,
-            startNumber: 11,
+            startNumber: 12,
             endLetter: 5,
-            endNumber: 12,
+            endNumber: 13,
         },
         endingMsgs: {
             startLetter: 0,
-            startNumber: 14,
+            startNumber: 15,
             endLetter: 5,
-            endNumber: 16,
+            endNumber: 17,
         },
     },
     // Mimiron
     [754]: {
         base: {
             letter: "R",
-            number: 26,
+            number: 27,
         },
         labels: {
             startLetter: 2,
@@ -542,7 +548,7 @@ const ranges = {
     [755]: {
         base: {
             letter: "R",
-            number: 54,
+            number: 55,
         },
         labels: {
             startLetter: 2,
@@ -585,7 +591,7 @@ const ranges = {
     [756]: {
         base: {
             letter: "R",
-            number: 71,
+            number: 72,
         },
         labels: {
             startLetter: 2,
@@ -844,16 +850,18 @@ function postMessageToDiscord(message) {
 }
 
 const cooldownsMap = {
-    ["Fire AM"]: 135824,
-    ["Shad AM"]: 136192,
-    ["Conc AM"]: 135933,
+    ["Fire AM"]: 48947,
+    ["Shad AM"]: 48943,
+    ["Conc AM"]: 19746,
+    ["Devo AM"]: 48942,
     ["DSac"]: 64205,
     ["PSupp"]: 33206,
     ["Wall"]: 498,
     ["Kick"]: 1766,
-    ["Fear Ward"]: 135902,
-    ["LStand"]: 135871,
-    ["SWall"]: 132362,
+    ["Fear Ward"]: 6346,
+    ["LStand"]: 12975,
+    ["SWall"]: 871,
+    ["HymnHope"]: 64901,
 };
 
 const markersMap = {
@@ -1095,7 +1103,7 @@ function trash(sheet, trashRange) {
         );
 
         if (filteredLabelValues.length > 0) {
-            labels.push({ label: labelName, values: filteredLabelValues });
+            labels.push({ label: labelName, value: filteredLabelValues });
         }
     }
 
@@ -1141,24 +1149,48 @@ function flameLeviathan(sheet, flRange) {
     };
 
     labels.push({
-        label: "Sieges",
+        label: "Siege #1",
         value: [
             buildSiegeString(
                 siegeRange.getCell(1, 1).getValue(),
                 siegeRange.getCell(2, 1).getValue()
             ),
+        ],
+    });
+
+    labels.push({
+        label: "Siege #2",
+        value: [
             buildSiegeString(
                 siegeRange.getCell(1, 2).getValue(),
                 siegeRange.getCell(2, 2).getValue()
             ),
+        ],
+    });
+
+    labels.push({
+        label: "Siege #3",
+        value: [
             buildSiegeString(
                 siegeRange.getCell(1, 3).getValue(),
                 siegeRange.getCell(2, 3).getValue()
             ),
+        ],
+    });
+
+    labels.push({
+        label: "Siege #4",
+        value: [
             buildSiegeString(
                 siegeRange.getCell(1, 4).getValue(),
                 siegeRange.getCell(2, 4).getValue()
             ),
+        ],
+    });
+
+    labels.push({
+        label: "Siege #5",
+        value: [
             buildSiegeString(
                 siegeRange.getCell(1, 5).getValue(),
                 siegeRange.getCell(2, 5).getValue()
@@ -1183,7 +1215,7 @@ function flameLeviathan(sheet, flRange) {
     };
 
     labels.push({
-        label: "demos",
+        label: "Demo #1",
         value: [
             buildDemoString(
                 demoRange.getCell(1, 1).getValue(),
@@ -1191,24 +1223,44 @@ function flameLeviathan(sheet, flRange) {
                 demoRange.getCell(3, 1).getValue(),
                 demoRange.getCell(4, 1).getValue()
             ),
+        ],
+    });
+    labels.push({
+        label: "Demo #2",
+        value: [
             buildDemoString(
                 demoRange.getCell(1, 2).getValue(),
                 demoRange.getCell(2, 2).getValue(),
                 demoRange.getCell(3, 2).getValue(),
                 demoRange.getCell(4, 2).getValue()
             ),
+        ],
+    });
+    labels.push({
+        label: "Demo #3",
+        value: [
             buildDemoString(
                 demoRange.getCell(1, 3).getValue(),
                 demoRange.getCell(2, 3).getValue(),
                 demoRange.getCell(3, 3).getValue(),
                 demoRange.getCell(4, 3).getValue()
             ),
+        ],
+    });
+    labels.push({
+        label: "Demo #4",
+        value: [
             buildDemoString(
                 demoRange.getCell(1, 4).getValue(),
                 demoRange.getCell(2, 4).getValue(),
                 demoRange.getCell(3, 4).getValue(),
                 demoRange.getCell(4, 4).getValue()
             ),
+        ],
+    });
+    labels.push({
+        label: "Demo #5",
+        value: [
             buildDemoString(
                 demoRange.getCell(1, 5).getValue(),
                 demoRange.getCell(2, 5).getValue(),
@@ -1348,13 +1400,20 @@ function razorscale(sheet, razorscaleRange) {
 
 function xt(sheet, xtRange) {
     const labels = [];
-    const tankRange = sheet.getRange(xtRange.tanks);
+    const labelsRange = sheet.getRange(xtRange.labels);
     const tantrumRange = sheet.getRange(xtRange.tantrum);
     const markersRange = sheet.getRange(xtRange.markers);
     const endingMsgsRange = sheet.getRange(xtRange.endingMsgs);
 
-    const bossTank = tankRange.getCell(1, 1).getValue();
+    const bossTank = labelsRange.getCell(1, 1).getValue();
     labels.push({ label: "Boss Tank", value: [bossTank] });
+
+    const sparkDpsValues = [1, 2, 3, 4]
+        .map((i) => labelsRange.getCell(2, i).getValue())
+        .filter((name) => name !== "" && name !== null);
+    if (sparkDpsValues.length > 0) {
+        labels.push({ label: "Spark DPS", value: sparkDpsValues });
+    }
 
     const soulstones = parseSoulstones(sheet);
 
@@ -1615,7 +1674,10 @@ function auriaya(sheet, auriayaRange) {
             ],
             phrase: "",
         },
-    ];
+    ].filter(
+        (ts) =>
+            ts.cooldowns[0].player !== "" && ts.cooldowns[0].player !== "SKIP"
+    );
 
     const pullId = 750;
     const pullIndex = [
@@ -1829,12 +1891,16 @@ function freya(sheet, freyaRange) {
     const tidalWaveRange = sheet.getRange(freyaRange.tidalWave);
     const lightningLashRange = sheet.getRange(freyaRange.lightningLash);
     const lasherCcRange = sheet.getRange(freyaRange.lasherCc);
+    const lasherCcTwoRange = sheet.getRange(freyaRange.lasherCcTwo);
     const groundTremorRange = sheet.getRange(freyaRange.groundTremor);
     const markersRange = sheet.getRange(freyaRange.markers);
     const endingMsgsRange = sheet.getRange(freyaRange.endingMsgs);
 
     const freyaTank = labelsRange.getCell(1, 1).getValue();
     labels.push({ label: "Tank", value: [freyaTank] });
+
+    const mortalStrike = labelsRange.getCell(2, 1).getValue();
+    labels.push({ label: "Mortal Strike", value: [mortalStrike] });
 
     const tidalWaveValues = getValuesFromRange(tidalWaveRange);
     labels.push({ label: "Tidal Wave Kicks", value: tidalWaveValues });
@@ -1843,7 +1909,10 @@ function freya(sheet, freyaRange) {
     labels.push({ label: "Lightning Lash Kicks", value: lightningLashValues });
 
     const lasherCcValues = getValuesFromRange(lasherCcRange);
-    labels.push({ label: "Lasher CC", value: lasherCcValues });
+    labels.push({ label: "Lasher CC #1", value: lasherCcValues });
+
+    const lasherCcTwoValues = getValuesFromRange(lasherCcTwoRange);
+    labels.push({ label: "Lasher CC #2", value: lasherCcTwoValues });
 
     const soulstones = parseSoulstones(sheet);
 
@@ -2189,6 +2258,8 @@ function yogg(sheet, yoggRange) {
 function algalon(sheet, algalonRange) {
     const labels = [];
     const labelsRange = sheet.getRange(algalonRange.labels);
+    const markersRange = sheet.getRange(algalonRange.markers);
+    const endingMsgsRange = sheet.getRange(algalonRange.endingMsgs);
 
     const firstTank = labelsRange.getCell(1, 1).getValue();
     labels.push({ label: "1st Tank", value: [firstTank] });
@@ -2223,12 +2294,25 @@ function algalon(sheet, algalonRange) {
     ];
     const blackHoleArr = parseAbility(blackHoleRange, blackHoleIndex);
 
+    const markersIndex = [
+        { marker: { row: 1, column: 1 }, player: { row: 1, column: 2 } },
+        { marker: { row: 2, column: 1 }, player: { row: 2, column: 2 } },
+        { marker: { row: 1, column: 3 }, player: { row: 1, column: 4 } },
+        { marker: { row: 2, column: 3 }, player: { row: 2, column: 4 } },
+        { marker: { row: 1, column: 5 }, player: { row: 1, column: 6 } },
+        { marker: { row: 2, column: 5 }, player: { row: 2, column: 6 } },
+    ];
+    const markers = parseMarkers(markersRange, markersIndex);
+
+    const endingMsgs = parseEndingMsgs(endingMsgsRange);
+
     return {
         labels,
         soulstones,
-        markers: {},
+        markers,
         abilities: {
             [blackHoleId]: blackHoleArr,
         },
+        endingMsgs,
     };
 }
