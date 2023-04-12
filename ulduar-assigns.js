@@ -212,32 +212,32 @@ const ranges = {
             startLetter: 2,
             startNumber: 1,
             endLetter: 5,
-            endNumber: 4,
+            endNumber: 6,
         },
         shockwave: {
             startLetter: 0,
-            startNumber: 6,
+            startNumber: 8,
             endLetter: 5,
-            endNumber: 7,
+            endNumber: 9,
         },
         markers: {
             startLetter: 0,
-            startNumber: 9,
+            startNumber: 11,
             endLetter: 5,
-            endNumber: 10,
+            endNumber: 12,
         },
         endingMsgs: {
             startLetter: 0,
-            startNumber: 12,
+            startNumber: 14,
             endLetter: 5,
-            endNumber: 14,
+            endNumber: 16,
         },
     },
     // Auriaya
     [750]: {
         base: {
             letter: "J",
-            number: 40,
+            number: 42,
         },
         labels: {
             startLetter: 2,
@@ -263,24 +263,30 @@ const ranges = {
             endLetter: 5,
             endNumber: 7,
         },
-        markers: {
+        feralDefender: {
             startLetter: 0,
             startNumber: 9,
             endLetter: 5,
             endNumber: 10,
         },
-        endingMsgs: {
+        markers: {
             startLetter: 0,
             startNumber: 12,
             endLetter: 5,
-            endNumber: 14,
+            endNumber: 13,
+        },
+        endingMsgs: {
+            startLetter: 0,
+            startNumber: 15,
+            endLetter: 5,
+            endNumber: 17,
         },
     },
     // Hodir
     [751]: {
         base: {
             letter: "J",
-            number: 56,
+            number: 61,
         },
         labels: {
             startLetter: 2,
@@ -341,79 +347,79 @@ const ranges = {
     [752]: {
         base: {
             letter: "J",
-            number: 77,
+            number: 82,
         },
         labels: {
             startLetter: 2,
             startNumber: 2,
             endLetter: 5,
-            endNumber: 2,
+            endNumber: 4,
         },
         hallway: {
             startLetter: 0,
-            startNumber: 4,
+            startNumber: 6,
             endLetter: 2,
-            endNumber: 8,
+            endNumber: 10,
         },
         arena: {
             startLetter: 3,
-            startNumber: 4,
-            endLetter: 5,
-            endNumber: 8,
-        },
-        circle: {
-            startLetter: 1,
-            startNumber: 10,
+            startNumber: 6,
             endLetter: 5,
             endNumber: 10,
         },
-        diamond: {
-            startLetter: 1,
-            startNumber: 11,
-            endLetter: 5,
-            endNumber: 11,
-        },
-        square: {
+        circle: {
             startLetter: 1,
             startNumber: 12,
             endLetter: 5,
             endNumber: 12,
         },
-        moon: {
+        diamond: {
             startLetter: 1,
             startNumber: 13,
             endLetter: 5,
             endNumber: 13,
         },
-        triangle: {
+        square: {
             startLetter: 1,
             startNumber: 14,
             endLetter: 5,
             endNumber: 14,
         },
+        moon: {
+            startLetter: 1,
+            startNumber: 15,
+            endLetter: 5,
+            endNumber: 15,
+        },
+        triangle: {
+            startLetter: 1,
+            startNumber: 16,
+            endLetter: 5,
+            endNumber: 16,
+        },
         leftLeg: {
             startLetter: 0,
-            startNumber: 16,
+            startNumber: 18,
             endLetter: 1,
-            endNumber: 17,
+            endNumber: 19,
         },
         middle: {
             startLetter: 2,
-            startNumber: 16,
+            startNumber: 18,
             endLetter: 3,
-            endNumber: 17,
+            endNumber: 19,
         },
         rightLeg: {
             startLetter: 4,
-            startNumber: 16,
+            startNumber: 18,
             endLetter: 5,
-            endNumber: 17,
+            endNumber: 19,
         },
         lightningCharge: {
             startLetter: 0,
-            startNumber: 19,
+            startNumber: 21,
             endLetter: 5,
-            endNumber: 22,
+            endNumber: 24,
         },
         soulstones: {
             startLetter: 0,
@@ -423,15 +429,15 @@ const ranges = {
         },
         markers: {
             startLetter: 0,
-            startNumber: 10,
+            startNumber: 12,
             endLetter: 1,
-            endNumber: 14,
+            endNumber: 16,
         },
         endingMsgs: {
             startLetter: 0,
-            startNumber: 24,
+            startNumber: 26,
             endLetter: 5,
-            endNumber: 26,
+            endNumber: 28,
         },
     },
     // Freya
@@ -474,56 +480,62 @@ const ranges = {
             startLetter: 0,
             startNumber: 8,
             endLetter: 5,
-            endNumber: 10,
+            endNumber: 9,
+        },
+        groundTremorAMs: {
+            startLetter: 0,
+            startNumber: 11,
+            endLetter: 5,
+            endNumber: 11,
         },
         markers: {
             startLetter: 0,
-            startNumber: 12,
+            startNumber: 13,
             endLetter: 5,
-            endNumber: 13,
+            endNumber: 14,
         },
         endingMsgs: {
             startLetter: 0,
-            startNumber: 15,
+            startNumber: 16,
             endLetter: 5,
-            endNumber: 17,
+            endNumber: 18,
         },
     },
     // Mimiron
     [754]: {
         base: {
             letter: "R",
-            number: 27,
+            number: 28,
         },
         labels: {
             startLetter: 2,
             startNumber: 2,
             endLetter: 5,
-            endNumber: 7,
+            endNumber: 6,
         },
         plasmaBlast: {
             startLetter: 0,
-            startNumber: 9,
+            startNumber: 8,
             endLetter: 5,
-            endNumber: 10,
+            endNumber: 9,
         },
         heatWave: {
             startLetter: 0,
-            startNumber: 12,
+            startNumber: 11,
             endLetter: 5,
-            endNumber: 15,
+            endNumber: 14,
         },
         leftSide: {
             startLetter: 0,
-            startNumber: 17,
+            startNumber: 16,
             endLetter: 2,
-            endNumber: 19,
+            endNumber: 18,
         },
         rightSide: {
             startLetter: 3,
-            startNumber: 17,
+            startNumber: 16,
             endLetter: 5,
-            endNumber: 19,
+            endNumber: 18,
         },
         soulstones: {
             startLetter: 0,
@@ -533,15 +545,15 @@ const ranges = {
         },
         markers: {
             startLetter: 0,
-            startNumber: 21,
+            startNumber: 20,
             endLetter: 5,
-            endNumber: 22,
+            endNumber: 21,
         },
         endingMsgs: {
             startLetter: 0,
-            startNumber: 24,
+            startNumber: 23,
             endLetter: 5,
-            endNumber: 26,
+            endNumber: 25,
         },
     },
     // Vezax
@@ -611,11 +623,17 @@ const ranges = {
             endLetter: 5,
             endNumber: 16,
         },
-        deafeningRoar: {
+        bops: {
             startLetter: 0,
             startNumber: 18,
             endLetter: 5,
             endNumber: 18,
+        },
+        deafeningRoar: {
+            startLetter: 0,
+            startNumber: 20,
+            endLetter: 5,
+            endNumber: 20,
         },
         soulstones: {
             startLetter: 0,
@@ -625,15 +643,15 @@ const ranges = {
         },
         markers: {
             startLetter: 0,
-            startNumber: 20,
+            startNumber: 22,
             endLetter: 5,
-            endNumber: 21,
+            endNumber: 23,
         },
         endingMsgs: {
             startLetter: 0,
-            startNumber: 23,
+            startNumber: 25,
             endLetter: 5,
-            endNumber: 25,
+            endNumber: 27,
         },
     },
     // Algalon
@@ -862,6 +880,7 @@ const cooldownsMap = {
     ["LStand"]: 12975,
     ["SWall"]: 871,
     ["HymnHope"]: 64901,
+    ["HOJ"]: 10308,
 };
 
 const markersMap = {
@@ -1547,11 +1566,34 @@ function kologarn(sheet, kologarnRange) {
     const bossTank = labelsRange.getCell(1, 1).getValue();
     labels.push({ label: "Boss Tank", value: [bossTank] });
 
+    const addTaunt = labelsRange.getCell(1, 4).getValue();
+    labels.push({ label: "Adds AOE Taunt (EOF)", value: [addTaunt] });
+
+    const addTankBop = labelsRange.getCell(2, 4).getValue();
+    labels.push({ label: "Add Tank BOP (EOF)", value: [addTankBop] });
+
+    const csHealer = labelsRange.getCell(3, 4).getValue();
+    labels.push({ label: "AOE Taunt Healer (EOF)", value: [csHealer] });
+
+    const leftArmsBolt = [labelsRange.getCell(2, 1)]
+        .map((cell) => cell.getValue())
+        .filter((v) => v !== null && v !== "");
+    if (leftArmsBolt.length > 0) {
+        labels.push({ label: "Left Arm Shadow Bolt", value: leftArmsBolt });
+    }
+
+    const rightArmsBolt = [labelsRange.getCell(3, 1)]
+        .map((cell) => cell.getValue())
+        .filter((v) => v !== null && v !== "");
+    if (rightArmsBolt.length > 0) {
+        labels.push({ label: "Right Arm Shadow Bolt", value: rightArmsBolt });
+    }
+
     const leftArmTargeters = [
-        labelsRange.getCell(2, 1),
-        labelsRange.getCell(2, 2),
-        labelsRange.getCell(2, 3),
-        labelsRange.getCell(2, 4),
+        labelsRange.getCell(4, 1),
+        labelsRange.getCell(4, 2),
+        labelsRange.getCell(4, 3),
+        labelsRange.getCell(4, 4),
     ]
         .map((cell) => cell.getValue())
         .filter((v) => v !== null && v !== "");
@@ -1560,10 +1602,10 @@ function kologarn(sheet, kologarnRange) {
     }
 
     const rightArmTargeters = [
-        labelsRange.getCell(3, 1),
-        labelsRange.getCell(3, 2),
-        labelsRange.getCell(3, 3),
-        labelsRange.getCell(3, 4),
+        labelsRange.getCell(5, 1),
+        labelsRange.getCell(5, 2),
+        labelsRange.getCell(5, 3),
+        labelsRange.getCell(5, 4),
     ]
         .map((cell) => cell.getValue())
         .filter((v) => v !== null && v !== "");
@@ -1590,7 +1632,7 @@ function kologarn(sheet, kologarnRange) {
             type: "SINGLE",
             cooldowns: [
                 {
-                    player: labelsRange.getCell(4, 1).getValue(),
+                    player: labelsRange.getCell(6, 1).getValue(),
                     cooldown: getCooldownId("DSac"),
                 },
             ],
@@ -1627,6 +1669,7 @@ function auriaya(sheet, auriayaRange) {
     const labelsRange = sheet.getRange(auriayaRange.labels);
     const pullRange = sheet.getRange(auriayaRange.pull);
     const screechRange = sheet.getRange(auriayaRange.screech);
+    const feralDefenderRange = sheet.getRange(auriayaRange.feralDefender);
     const markersRange = sheet.getRange(auriayaRange.markers);
     const endingMsgsRange = sheet.getRange(auriayaRange.endingMsgs);
 
@@ -1693,6 +1736,18 @@ function auriaya(sheet, auriayaRange) {
     ];
     const screechArr = parseAbility(screechRange, screechIndex);
 
+    const feralDefenderId = 64449;
+    const feralDefenderIndex = [
+        { row: 1, column: 1 },
+        { row: 2, column: 1 },
+        { row: 1, column: 4 },
+        { row: 2, column: 4 },
+    ];
+    const feralDefenderArr = parseAbility(
+        feralDefenderRange,
+        feralDefenderIndex
+    );
+
     const markersIndex = [
         { marker: { row: 1, column: 1 }, player: { row: 1, column: 2 } },
         { marker: { row: 2, column: 1 }, player: { row: 2, column: 2 } },
@@ -1713,6 +1768,7 @@ function auriaya(sheet, auriayaRange) {
             [terrifyingScreechId]: terrifyingScreechArr,
             [pullId]: pullArr,
             [screechId]: screechArr,
+            [feralDefenderId]: feralDefenderArr,
         },
         endingMsgs,
     };
@@ -1811,6 +1867,16 @@ function thorim(sheet, thorimRange) {
     const startingTank = labelsRange.getCell(1, 1).getValue();
     labels.push({ label: "Starting Tank", value: [startingTank] });
 
+    const frontHallwayMD = labelsRange.getCell(2, 1).getValue();
+    if (frontHallwayMD.length > 0) {
+        labels.push({ label: "Front Hallway MD", value: [frontHallwayMD] });
+    }
+
+    const backHallwayMD = labelsRange.getCell(3, 1).getValue();
+    if (backHallwayMD.length > 0) {
+        labels.push({ label: "Back Hallway MD", value: [backHallwayMD] });
+    }
+
     const hallwayValues = getValuesFromRange(hallwayRange);
     labels.push({ label: "Hallway", value: ["Ranged", ...hallwayValues] });
 
@@ -1893,6 +1959,7 @@ function freya(sheet, freyaRange) {
     const lasherCcRange = sheet.getRange(freyaRange.lasherCc);
     const lasherCcTwoRange = sheet.getRange(freyaRange.lasherCcTwo);
     const groundTremorRange = sheet.getRange(freyaRange.groundTremor);
+    const groundTremorAMRange = sheet.getRange(freyaRange.groundTremorAMs);
     const markersRange = sheet.getRange(freyaRange.markers);
     const endingMsgsRange = sheet.getRange(freyaRange.endingMsgs);
 
@@ -1920,12 +1987,20 @@ function freya(sheet, freyaRange) {
     const groundTremorIndex = [
         { row: 1, column: 1 },
         { row: 2, column: 1 },
-        { row: 3, column: 1 },
         { row: 1, column: 4 },
         { row: 2, column: 4 },
-        { row: 3, column: 4 },
     ];
     const groundTremorArr = parseAbility(groundTremorRange, groundTremorIndex);
+
+    const groundTremorAMId = 62437;
+    const groundTremorAMIndex = [
+        { row: 1, column: 1 },
+        { row: 1, column: 4 },
+    ];
+    const groundTremorAMArr = parseAbility(
+        groundTremorAMRange,
+        groundTremorAMIndex
+    );
 
     const markersIndex = [
         { marker: { row: 1, column: 1 }, player: { row: 1, column: 2 } },
@@ -1945,6 +2020,7 @@ function freya(sheet, freyaRange) {
         markers,
         abilities: {
             [groundTremorId]: groundTremorArr,
+            [groundTremorAMId]: groundTremorAMArr,
         },
         endingMsgs,
     };
@@ -1967,10 +2043,10 @@ function mimiron(sheet, mimironRange) {
     labels.push({ label: "P3 Head Tank", value: [headTank] });
 
     const topTargeters = [
-        labelsRange.getCell(4, 1),
-        labelsRange.getCell(4, 2),
-        labelsRange.getCell(4, 3),
-        labelsRange.getCell(4, 4),
+        labelsRange.getCell(3, 1),
+        labelsRange.getCell(3, 2),
+        labelsRange.getCell(3, 3),
+        labelsRange.getCell(3, 4),
     ]
         .map((cell) => cell.getValue())
         .filter((v) => v !== null && v !== "");
@@ -1979,10 +2055,10 @@ function mimiron(sheet, mimironRange) {
     }
 
     const centerTargeters = [
-        labelsRange.getCell(5, 1),
-        labelsRange.getCell(5, 2),
-        labelsRange.getCell(5, 3),
-        labelsRange.getCell(5, 4),
+        labelsRange.getCell(4, 1),
+        labelsRange.getCell(4, 2),
+        labelsRange.getCell(4, 3),
+        labelsRange.getCell(4, 4),
     ]
         .map((cell) => cell.getValue())
         .filter((v) => v !== null && v !== "");
@@ -1991,10 +2067,10 @@ function mimiron(sheet, mimironRange) {
     }
 
     const bottomTargeters = [
-        labelsRange.getCell(6, 1),
-        labelsRange.getCell(6, 2),
-        labelsRange.getCell(6, 3),
-        labelsRange.getCell(6, 4),
+        labelsRange.getCell(5, 1),
+        labelsRange.getCell(5, 2),
+        labelsRange.getCell(5, 3),
+        labelsRange.getCell(5, 4),
     ]
         .map((cell) => cell.getValue())
         .filter((v) => v !== null && v !== "");
@@ -2002,7 +2078,10 @@ function mimiron(sheet, mimironRange) {
         labels.push({ label: "Bottom Targeters", value: bottomTargeters });
     }
 
-    const magneticCoreValue = labelsRange.getCell(3, 1).getValue();
+    const p1FireKiterValue = labelsRange.getCell(1, 4).getValue();
+    labels.push({ label: "P1 Fire Kiter", value: [p1FireKiterValue] });
+
+    const magneticCoreValue = labelsRange.getCell(2, 4).getValue();
     labels.push({ label: "Magnetic Core", value: [magneticCoreValue] });
 
     const leftSideValues = getValuesFromRange(leftSideRange);
@@ -2162,6 +2241,7 @@ function yogg(sheet, yoggRange) {
     const labels = [];
     const labelsRange = sheet.getRange(yoggRange.labels);
     const portalsRange = sheet.getRange(yoggRange.portals);
+    const bopsRange = sheet.getRange(yoggRange.bops);
     const guardiansRange = sheet.getRange(yoggRange.guardians);
     const markersRange = sheet.getRange(yoggRange.markers);
     const deafeningRoarRange = sheet.getRange(yoggRange.deafeningRoar);
@@ -2201,6 +2281,24 @@ function yogg(sheet, yoggRange) {
     ];
     labels.push({ label: "Portals #1-#5", value: portals1Value });
     labels.push({ label: "Portals #6-#10", value: portals2Value });
+
+    const p2LeftBOPs = [
+        bopsRange.getCell(1, 2).getValue(),
+        bopsRange.getCell(1, 3).getValue(),
+    ].filter((v) => v !== null && v !== "");
+
+    if (p2LeftBOPs.length > 0) {
+        labels.push({ label: "P2 Left Side BOPs", value: p2LeftBOPs });
+    }
+
+    const p2RightBOPs = [
+        bopsRange.getCell(1, 5).getValue(),
+        bopsRange.getCell(1, 6).getValue(),
+    ].filter((v) => v !== null && v !== "");
+
+    if (p2RightBOPs.length > 0) {
+        labels.push({ label: "P2 Right Side BOPs", value: p2RightBOPs });
+    }
 
     const ssLabel = sheet
         .getRange(yoggRange.soulstones)
