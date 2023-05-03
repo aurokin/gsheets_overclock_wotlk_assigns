@@ -29,6 +29,12 @@ const ranges = {
             letter: "B",
             number: 22,
         },
+        teleport: {
+            startLetter: 3,
+            startNumber: 0,
+            endLetter: 6,
+            endNumber: 0,
+        },
         sieges: {
             startLetter: 1,
             startNumber: 1,
@@ -59,6 +65,12 @@ const ranges = {
         base: {
             letter: "B",
             number: 38,
+        },
+        teleport: {
+            startLetter: 3,
+            startNumber: 0,
+            endLetter: 6,
+            endNumber: 0,
         },
         bossTank: {
             startLetter: 2,
@@ -91,6 +103,12 @@ const ranges = {
             letter: "B",
             number: 53,
         },
+        teleport: {
+            startLetter: 3,
+            startNumber: 0,
+            endLetter: 6,
+            endNumber: 0,
+        },
         tanks: {
             startLetter: 2,
             startNumber: 2,
@@ -122,6 +140,12 @@ const ranges = {
             letter: "B",
             number: 69,
         },
+        teleport: {
+            startLetter: 3,
+            startNumber: 0,
+            endLetter: 6,
+            endNumber: 0,
+        },
         labels: {
             startLetter: 2,
             startNumber: 1,
@@ -152,6 +176,12 @@ const ranges = {
         base: {
             letter: "B",
             number: 83,
+        },
+        teleport: {
+            startLetter: 3,
+            startNumber: 0,
+            endLetter: 6,
+            endNumber: 0,
         },
         labels: {
             startLetter: 2,
@@ -208,6 +238,12 @@ const ranges = {
             letter: "J",
             number: 24,
         },
+        teleport: {
+            startLetter: 3,
+            startNumber: 0,
+            endLetter: 6,
+            endNumber: 0,
+        },
         labels: {
             startLetter: 2,
             startNumber: 1,
@@ -238,6 +274,13 @@ const ranges = {
         base: {
             letter: "J",
             number: 42,
+        },
+
+        teleport: {
+            startLetter: 3,
+            startNumber: 0,
+            endLetter: 6,
+            endNumber: 0,
         },
         labels: {
             startLetter: 2,
@@ -287,6 +330,12 @@ const ranges = {
         base: {
             letter: "J",
             number: 61,
+        },
+        teleport: {
+            startLetter: 3,
+            startNumber: 0,
+            endLetter: 6,
+            endNumber: 0,
         },
         labels: {
             startLetter: 2,
@@ -348,6 +397,12 @@ const ranges = {
         base: {
             letter: "J",
             number: 82,
+        },
+        teleport: {
+            startLetter: 3,
+            startNumber: 0,
+            endLetter: 6,
+            endNumber: 0,
         },
         labels: {
             startLetter: 2,
@@ -446,6 +501,12 @@ const ranges = {
             letter: "R",
             number: 8,
         },
+        teleport: {
+            startLetter: 3,
+            startNumber: 0,
+            endLetter: 6,
+            endNumber: 0,
+        },
         labels: {
             startLetter: 2,
             startNumber: 1,
@@ -476,36 +537,48 @@ const ranges = {
             endLetter: 5,
             endNumber: 6,
         },
+        eonars: {
+            startLetter: 1,
+            startNumber: 7,
+            endLetter: 5,
+            endNumber: 7,
+        },
         groundTremor: {
             startLetter: 0,
-            startNumber: 8,
+            startNumber: 9,
             endLetter: 5,
-            endNumber: 9,
+            endNumber: 10,
         },
         groundTremorAMs: {
             startLetter: 0,
-            startNumber: 11,
+            startNumber: 12,
             endLetter: 5,
-            endNumber: 11,
+            endNumber: 12,
         },
         markers: {
             startLetter: 0,
-            startNumber: 13,
+            startNumber: 14,
             endLetter: 5,
-            endNumber: 14,
+            endNumber: 15,
         },
         endingMsgs: {
             startLetter: 0,
-            startNumber: 16,
+            startNumber: 17,
             endLetter: 5,
-            endNumber: 18,
+            endNumber: 19,
         },
     },
     // Mimiron
     [754]: {
         base: {
             letter: "R",
-            number: 28,
+            number: 29,
+        },
+        teleport: {
+            startLetter: 3,
+            startNumber: 0,
+            endLetter: 6,
+            endNumber: 0,
         },
         labels: {
             startLetter: 2,
@@ -560,7 +633,13 @@ const ranges = {
     [755]: {
         base: {
             letter: "R",
-            number: 55,
+            number: 56,
+        },
+        teleport: {
+            startLetter: 3,
+            startNumber: 0,
+            endLetter: 6,
+            endNumber: 0,
         },
         labels: {
             startLetter: 2,
@@ -603,7 +682,13 @@ const ranges = {
     [756]: {
         base: {
             letter: "R",
-            number: 72,
+            number: 73,
+        },
+        teleport: {
+            startLetter: 3,
+            startNumber: 0,
+            endLetter: 6,
+            endNumber: 0,
         },
         labels: {
             startLetter: 2,
@@ -659,6 +744,12 @@ const ranges = {
         base: {
             letter: "J",
             number: 8,
+        },
+        teleport: {
+            startLetter: 3,
+            startNumber: 0,
+            endLetter: 6,
+            endNumber: 0,
         },
         labels: {
             startLetter: 2,
@@ -894,6 +985,18 @@ const markersMap = {
     ["Skull"]: 8,
 };
 
+const teleportMap = {
+    ["Teleport to the Prison of Yogg-Saron."]: 94190,
+    ["Teleport to the Spark of Imagination."]: 94192,
+    ["Teleport to the Conservatory of Life."]: 94194,
+    ["Teleport to the Shattered Walkway."]: 94196,
+    ["Teleport to the Antechamber of Ulduar."]: 94197,
+    ["Teleport to the Scrapyard."]: 94198,
+    ["Teleport to the Colossal Forge."]: 94199,
+    ["Teleport to the Formation Grounds."]: 94200,
+    ["Teleport to the Expedition Base Camp."]: 94201,
+};
+
 function getCooldownId(id) {
     const cd = cooldownsMap[id];
     if (typeof cd === "undefined") {
@@ -911,6 +1014,15 @@ function getMarkerId(id) {
     }
 
     return 0;
+}
+
+function getTeleportId(id) {
+    const tele = teleportMap[id];
+    if (typeof tele === "undefined") {
+        return 0;
+    }
+
+    return tele;
 }
 
 function getValuesFromRange(range) {
@@ -1144,6 +1256,7 @@ function trash(sheet, trashRange) {
         soulstones,
         markers,
         abilities: {},
+        teleport: 0,
         endingMsgs,
     };
 }
@@ -1151,10 +1264,13 @@ function trash(sheet, trashRange) {
 function flameLeviathan(sheet, flRange) {
     const labels = [];
 
+    const teleportRange = sheet.getRange(flRange.teleport);
     const siegeRange = sheet.getRange(flRange.sieges);
     const demoRange = sheet.getRange(flRange.demos);
     const markersRange = sheet.getRange(flRange.markers);
     const endingMsgsRange = sheet.getRange(flRange.endingMsgs);
+
+    const teleport = getTeleportId(teleportRange.getCell(1, 1).getValue());
 
     const buildSiegeString = function (siege, turret) {
         if (siege !== "") {
@@ -1306,6 +1422,7 @@ function flameLeviathan(sheet, flRange) {
     const endingMsgs = parseEndingMsgs(endingMsgsRange);
 
     return {
+        teleport,
         labels,
         soulstones,
         markers,
@@ -1316,10 +1433,13 @@ function flameLeviathan(sheet, flRange) {
 
 function ignis(sheet, ignisRange) {
     const labels = [];
+    const teleportRange = sheet.getRange(ignisRange.teleport);
     const bossTankRange = sheet.getRange(ignisRange.bossTank);
     const flameJetsRange = sheet.getRange(ignisRange.flameJets);
     const markersRange = sheet.getRange(ignisRange.markers);
     const endingMsgsRange = sheet.getRange(ignisRange.endingMsgs);
+
+    const teleport = getTeleportId(teleportRange.getCell(1, 1).getValue());
 
     const bossTank = bossTankRange.getCell(1, 1).getValue();
     labels.push({ label: "Tank", value: [bossTank] });
@@ -1352,6 +1472,7 @@ function ignis(sheet, ignisRange) {
     const endingMsgs = parseEndingMsgs(endingMsgsRange);
 
     return {
+        teleport,
         labels,
         soulstones,
         markers,
@@ -1364,10 +1485,13 @@ function ignis(sheet, ignisRange) {
 
 function razorscale(sheet, razorscaleRange) {
     const labels = [];
+    const teleportRange = sheet.getRange(razorscaleRange.teleport);
     const tankRange = sheet.getRange(razorscaleRange.tanks);
     const wingBuffetRange = sheet.getRange(razorscaleRange.bops);
     const markersRange = sheet.getRange(razorscaleRange.markers);
     const endingMsgsRange = sheet.getRange(razorscaleRange.endingMsgs);
+
+    const teleport = getTeleportId(teleportRange.getCell(1, 1).getValue());
 
     const bossTank = tankRange.getCell(1, 1).getValue();
     labels.push({ label: "Boss Tank", value: [bossTank] });
@@ -1414,15 +1538,18 @@ function razorscale(sheet, razorscaleRange) {
     const markers = parseMarkers(markersRange, markersIndex);
     const endingMsgs = parseEndingMsgs(endingMsgsRange);
 
-    return { labels, soulstones, markers, abilities: {}, endingMsgs };
+    return { teleport, labels, soulstones, markers, abilities: {}, endingMsgs };
 }
 
 function xt(sheet, xtRange) {
     const labels = [];
+    const teleportRange = sheet.getRange(xtRange.teleport);
     const labelsRange = sheet.getRange(xtRange.labels);
     const tantrumRange = sheet.getRange(xtRange.tantrum);
     const markersRange = sheet.getRange(xtRange.markers);
     const endingMsgsRange = sheet.getRange(xtRange.endingMsgs);
+
+    const teleport = getTeleportId(teleportRange.getCell(1, 1).getValue());
 
     const bossTank = labelsRange.getCell(1, 1).getValue();
     labels.push({ label: "Boss Tank", value: [bossTank] });
@@ -1458,6 +1585,7 @@ function xt(sheet, xtRange) {
     const endingMsgs = parseEndingMsgs(endingMsgsRange);
 
     return {
+        teleport,
         labels,
         soulstones,
         markers,
@@ -1470,11 +1598,14 @@ function xt(sheet, xtRange) {
 
 function ironCouncil(sheet, icRange) {
     const labels = [];
+    const teleportRange = sheet.getRange(icRange.teleport);
     const labelsRange = sheet.getRange(icRange.labels);
     const runeOfDeathRange = sheet.getRange(icRange.runeOfDeath);
     const runeOfPowerRange = sheet.getRange(icRange.runeOfPower);
     const markersRange = sheet.getRange(icRange.markers);
     const endingMsgsRange = sheet.getRange(icRange.endingMsgs);
+
+    const teleport = getTeleportId(teleportRange.getCell(1, 1).getValue());
 
     const stormRuneTank = labelsRange.getCell(1, 1).getValue();
     labels.push({ label: "Storm/Rune Tank", value: [stormRuneTank] });
@@ -1545,6 +1676,7 @@ function ironCouncil(sheet, icRange) {
     const endingMsgs = parseEndingMsgs(endingMsgsRange);
 
     return {
+        teleport,
         labels,
         soulstones,
         markers,
@@ -1558,10 +1690,13 @@ function ironCouncil(sheet, icRange) {
 
 function kologarn(sheet, kologarnRange) {
     const labels = [];
+    const teleportRange = sheet.getRange(kologarnRange.teleport);
     const labelsRange = sheet.getRange(kologarnRange.labels);
     const shockwaveRange = sheet.getRange(kologarnRange.shockwave);
     const markersRange = sheet.getRange(kologarnRange.markers);
     const endingMsgsRange = sheet.getRange(kologarnRange.endingMsgs);
+
+    const teleport = getTeleportId(teleportRange.getCell(1, 1).getValue());
 
     const bossTank = labelsRange.getCell(1, 1).getValue();
     labels.push({ label: "Boss Tank", value: [bossTank] });
@@ -1653,6 +1788,7 @@ function kologarn(sheet, kologarnRange) {
     const endingMsgs = parseEndingMsgs(endingMsgsRange);
 
     return {
+        teleport,
         labels,
         soulstones,
         markers,
@@ -1666,12 +1802,15 @@ function kologarn(sheet, kologarnRange) {
 
 function auriaya(sheet, auriayaRange) {
     const labels = [];
+    const teleportRange = sheet.getRange(auriayaRange.teleport);
     const labelsRange = sheet.getRange(auriayaRange.labels);
     const pullRange = sheet.getRange(auriayaRange.pull);
     const screechRange = sheet.getRange(auriayaRange.screech);
     const feralDefenderRange = sheet.getRange(auriayaRange.feralDefender);
     const markersRange = sheet.getRange(auriayaRange.markers);
     const endingMsgsRange = sheet.getRange(auriayaRange.endingMsgs);
+
+    const teleport = getTeleportId(teleportRange.getCell(1, 1).getValue());
 
     const bossTank = labelsRange.getCell(1, 1).getValue();
     labels.push({ label: "Boss Tank", value: [bossTank] });
@@ -1761,6 +1900,7 @@ function auriaya(sheet, auriayaRange) {
     const endingMsgs = parseEndingMsgs(endingMsgsRange);
 
     return {
+        teleport,
         labels,
         soulstones,
         markers,
@@ -1776,6 +1916,7 @@ function auriaya(sheet, auriayaRange) {
 
 function hodir(sheet, hodirRange) {
     const labels = [];
+    const teleportRange = sheet.getRange(hodirRange.teleport);
     const labelsRange = sheet.getRange(hodirRange.labels);
     const fireRefreshRange = sheet.getRange(hodirRange.fireRefresh);
     const leftSideRange = sheet.getRange(hodirRange.leftSide);
@@ -1784,6 +1925,8 @@ function hodir(sheet, hodirRange) {
     const crossDoomsRange = sheet.getRange(hodirRange.crossDooms);
     const markersRange = sheet.getRange(hodirRange.markers);
     const endingMsgsRange = sheet.getRange(hodirRange.endingMsgs);
+
+    const teleport = getTeleportId(teleportRange.getCell(1, 1).getValue());
 
     const bossTank = labelsRange.getCell(1, 1).getValue();
     labels.push({ label: "Boss Tank", value: [bossTank] });
@@ -1837,6 +1980,7 @@ function hodir(sheet, hodirRange) {
     const endingMsgs = parseEndingMsgs(endingMsgsRange);
 
     return {
+        teleport,
         labels,
         soulstones,
         markers,
@@ -1849,6 +1993,7 @@ function hodir(sheet, hodirRange) {
 
 function thorim(sheet, thorimRange) {
     const labels = [];
+    const teleportRange = sheet.getRange(thorimRange.teleport);
     const labelsRange = sheet.getRange(thorimRange.labels);
     const hallwayRange = sheet.getRange(thorimRange.hallway);
     const arenaRange = sheet.getRange(thorimRange.arena);
@@ -1863,6 +2008,8 @@ function thorim(sheet, thorimRange) {
     const lightningChargeRange = sheet.getRange(thorimRange.lightningCharge);
     const markersRange = sheet.getRange(thorimRange.markers);
     const endingMsgsRange = sheet.getRange(thorimRange.endingMsgs);
+
+    const teleport = getTeleportId(teleportRange.getCell(1, 1).getValue());
 
     const startingTank = labelsRange.getCell(1, 1).getValue();
     labels.push({ label: "Starting Tank", value: [startingTank] });
@@ -1941,6 +2088,7 @@ function thorim(sheet, thorimRange) {
     const endingMsgs = parseEndingMsgs(endingMsgsRange);
 
     return {
+        teleport,
         labels,
         soulstones,
         markers,
@@ -1953,15 +2101,19 @@ function thorim(sheet, thorimRange) {
 
 function freya(sheet, freyaRange) {
     const labels = [];
+    const teleportRange = sheet.getRange(freyaRange.teleport);
     const labelsRange = sheet.getRange(freyaRange.labels);
     const tidalWaveRange = sheet.getRange(freyaRange.tidalWave);
     const lightningLashRange = sheet.getRange(freyaRange.lightningLash);
     const lasherCcRange = sheet.getRange(freyaRange.lasherCc);
     const lasherCcTwoRange = sheet.getRange(freyaRange.lasherCcTwo);
+    const eonarsRange = sheet.getRange(freyaRange.eonars);
     const groundTremorRange = sheet.getRange(freyaRange.groundTremor);
     const groundTremorAMRange = sheet.getRange(freyaRange.groundTremorAMs);
     const markersRange = sheet.getRange(freyaRange.markers);
     const endingMsgsRange = sheet.getRange(freyaRange.endingMsgs);
+
+    const teleport = getTeleportId(teleportRange.getCell(1, 1).getValue());
 
     const freyaTank = labelsRange.getCell(1, 1).getValue();
     labels.push({ label: "Tank", value: [freyaTank] });
@@ -1980,6 +2132,9 @@ function freya(sheet, freyaRange) {
 
     const lasherCcTwoValues = getValuesFromRange(lasherCcTwoRange);
     labels.push({ label: "Lasher CC #2", value: lasherCcTwoValues });
+
+    const eonarsValues = getValuesFromRange(eonarsRange);
+    labels.push({ label: "Eonar's Gift Killers", value: eonarsValues });
 
     const soulstones = parseSoulstones(sheet);
 
@@ -2015,6 +2170,7 @@ function freya(sheet, freyaRange) {
     const endingMsgs = parseEndingMsgs(endingMsgsRange);
 
     return {
+        teleport,
         labels,
         soulstones,
         markers,
@@ -2028,6 +2184,7 @@ function freya(sheet, freyaRange) {
 
 function mimiron(sheet, mimironRange) {
     const labels = [];
+    const teleportRange = sheet.getRange(mimironRange.teleport);
     const labelsRange = sheet.getRange(mimironRange.labels);
     const leftSideRange = sheet.getRange(mimironRange.leftSide);
     const rightSideRange = sheet.getRange(mimironRange.rightSide);
@@ -2035,6 +2192,8 @@ function mimiron(sheet, mimironRange) {
     const heatWaveRange = sheet.getRange(mimironRange.heatWave);
     const markersRange = sheet.getRange(mimironRange.markers);
     const endingMsgsRange = sheet.getRange(mimironRange.endingMsgs);
+
+    const teleport = getTeleportId(teleportRange.getCell(1, 1).getValue());
 
     const bossTank = labelsRange.getCell(1, 1).getValue();
     labels.push({ label: "Boss Tank", value: [bossTank] });
@@ -2131,6 +2290,7 @@ function mimiron(sheet, mimironRange) {
     const endingMsgs = parseEndingMsgs(endingMsgsRange);
 
     return {
+        teleport,
         labels,
         soulstones,
         markers,
@@ -2144,11 +2304,14 @@ function mimiron(sheet, mimironRange) {
 
 function vezax(sheet, vezaxRange) {
     const labels = [];
+    const teleportRange = sheet.getRange(vezaxRange.teleport);
     const labelsRange = sheet.getRange(vezaxRange.labels);
     const leftSideRange = sheet.getRange(vezaxRange.leftSide);
     const rightSideRange = sheet.getRange(vezaxRange.rightSide);
     const markersRange = sheet.getRange(vezaxRange.markers);
     const endingMsgsRange = sheet.getRange(vezaxRange.endingMsgs);
+
+    const teleport = getTeleportId(teleportRange.getCell(1, 1).getValue());
 
     const bossTank = labelsRange.getCell(1, 1).getValue();
     labels.push({ label: "Boss Tank", value: [bossTank] });
@@ -2227,6 +2390,7 @@ function vezax(sheet, vezaxRange) {
     const endingMsgs = parseEndingMsgs(endingMsgsRange);
 
     return {
+        teleport,
         labels,
         soulstones,
         markers,
@@ -2239,6 +2403,7 @@ function vezax(sheet, vezaxRange) {
 
 function yogg(sheet, yoggRange) {
     const labels = [];
+    const teleportRange = sheet.getRange(yoggRange.teleport);
     const labelsRange = sheet.getRange(yoggRange.labels);
     const portalsRange = sheet.getRange(yoggRange.portals);
     const bopsRange = sheet.getRange(yoggRange.bops);
@@ -2246,6 +2411,8 @@ function yogg(sheet, yoggRange) {
     const markersRange = sheet.getRange(yoggRange.markers);
     const deafeningRoarRange = sheet.getRange(yoggRange.deafeningRoar);
     const endingMsgsRange = sheet.getRange(yoggRange.endingMsgs);
+
+    const teleport = getTeleportId(teleportRange.getCell(1, 1).getValue());
 
     const tank = labelsRange.getCell(1, 1).getValue();
     labels.push({ label: "Tank", value: [tank] });
@@ -2342,6 +2509,7 @@ function yogg(sheet, yoggRange) {
     const endingMsgs = parseEndingMsgs(endingMsgsRange);
 
     return {
+        teleport,
         labels,
         soulstones,
         markers,
@@ -2355,9 +2523,12 @@ function yogg(sheet, yoggRange) {
 
 function algalon(sheet, algalonRange) {
     const labels = [];
+    const teleportRange = sheet.getRange(algalonRange.teleport);
     const labelsRange = sheet.getRange(algalonRange.labels);
     const markersRange = sheet.getRange(algalonRange.markers);
     const endingMsgsRange = sheet.getRange(algalonRange.endingMsgs);
+
+    const teleport = getTeleportId(teleportRange.getCell(1, 1).getValue());
 
     const firstTank = labelsRange.getCell(1, 1).getValue();
     labels.push({ label: "1st Tank", value: [firstTank] });
@@ -2405,6 +2576,7 @@ function algalon(sheet, algalonRange) {
     const endingMsgs = parseEndingMsgs(endingMsgsRange);
 
     return {
+        teleport,
         labels,
         soulstones,
         markers,
