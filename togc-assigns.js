@@ -1,0 +1,1038 @@
+const discordUrl =
+    "https://discord.com/api/webhooks/1078949454499024946/ChI3lh-dFDx7T_LoPAAoTVQKIiuevjiTTOO1UC4EXa3RCvDQl1hLblriIEhAGxbHYzbe";
+
+const ranges = {
+    // Northrend Beasts
+    [629]: {
+        base: {
+            letter: "B",
+            number: 8,
+        },
+        firstTank: {
+            startLetter: 1,
+            startNumber: 2,
+            endLetter: 1,
+            endNumber: 2,
+        },
+        secondTank: {
+            startLetter: 3,
+            startNumber: 2,
+            endLetter: 3,
+            endNumber: 2,
+        },
+        tauntStacks: {
+            startLetter: 5,
+            startNumber: 2,
+            endLetter: 5,
+            endNumber: 2,
+        },
+        stomp: {
+            startLetter: 0,
+            startNumber: 4,
+            endLetter: 5,
+            endNumber: 5,
+        },
+        impale: {
+            startLetter: 0,
+            startNumber: 7,
+            endLetter: 5,
+            endNumber: 10,
+        },
+        p2Transition: {
+            startLetter: 0,
+            startNumber: 12,
+            endLetter: 5,
+            endNumber: 12,
+        },
+        acidmawTank: {
+            startLetter: 2,
+            startNumber: 14,
+            endLetter: 2,
+            endNumber: 14,
+        },
+        dreadscaleTank: {
+            startLetter: 5,
+            startNumber: 14,
+            endLetter: 5,
+            endNumber: 14,
+        },
+        acidmawTankCd: {
+            startLetter: 1,
+            startNumber: 15,
+            endLetter: 2,
+            endNumber: 15,
+        },
+        dreadscaleTankCd: {
+            startLetter: 4,
+            startNumber: 15,
+            endLetter: 5,
+            endNumber: 15,
+        },
+        p2Spray: {
+            startLetter: 0,
+            startNumber: 17,
+            endLetter: 5,
+            endNumber: 18,
+        },
+        p2Enrage: {
+            startLetter: 0,
+            startNumber: 20,
+            endLetter: 5,
+            endNumber: 20,
+        },
+        p3TankToDI: {
+            startLetter: 2,
+            startNumber: 22,
+            endLetter: 2,
+            endNumber: 22,
+        },
+        p3PaladinUsingDI: {
+            startLetter: 5,
+            startNumber: 22,
+            endLetter: 5,
+            endNumber: 22,
+        },
+        p3IcehowlTank: {
+            startLetter: 2,
+            startNumber: 24,
+            endLetter: 2,
+            endNumber: 24,
+        },
+        p3IcehowlTankCD: {
+            startLetter: 4,
+            startNumber: 24,
+            endLetter: 5,
+            endNumber: 24,
+        },
+        p3ArcticBreath: {
+            startLetter: 0,
+            startNumber: 26,
+            endLetter: 5,
+            endNumber: 27,
+        },
+        p3MassiveCrash: {
+            startLetter: 0,
+            startNumber: 29,
+            endLetter: 5,
+            endNumber: 30,
+        },
+        p3MassiveCrashTankCD: {
+            startLetter: 0,
+            startNumber: 32,
+            endLetter: 5,
+            endNumber: 32,
+        },
+        markers: {
+            startLetter: 0,
+            startNumber: 34,
+            endLetter: 5,
+            endNumber: 35,
+        },
+        soulstones: {
+            startLetter: 0,
+            startNumber: 37,
+            endLetter: 5,
+            endNumber: 40,
+        },
+        endingMsgs: {
+            startLetter: 0,
+            startNumber: 42,
+            endLetter: 5,
+            endNumber: 44,
+        },
+    },
+    // Lord Jaraxxus
+    [633]: {
+        base: {
+            letter: "B",
+            number: 54,
+        },
+        tank: {
+            startLetter: 1,
+            startNumber: 2,
+            endLetter: 1,
+            endNumber: 2,
+        },
+        spinningPainSpike: {
+            startLetter: 0,
+            startNumber: 4,
+            endLetter: 5,
+            endNumber: 5,
+        },
+        netherPower: {
+            startLetter: 0,
+            startNumber: 7,
+            endLetter: 5,
+            endNumber: 8,
+        },
+        infernalGrips: {
+            startLetter: 0,
+            startNumber: 10,
+            endLetter: 5,
+            endNumber: 11,
+        },
+        felInferno: {
+            startLetter: 0,
+            startNumber: 13,
+            endLetter: 5,
+            endNumber: 14,
+        },
+        markers: {
+            startLetter: 0,
+            startNumber: 19,
+            endLetter: 5,
+            endNumber: 20,
+        },
+        soulstones: {
+            startLetter: 0,
+            startNumber: 22,
+            endLetter: 5,
+            endNumber: 25,
+        },
+        endingMsgs: {
+            startLetter: 0,
+            startNumber: 27,
+            endLetter: 5,
+            endNumber: 29,
+        },
+    },
+    // Faction Champions
+    [637]: {
+        base: {
+            letter: "J",
+            number: 8,
+        },
+        killOrder: {
+            startLetter: 0,
+            startNumber: 2,
+            endLetter: 5,
+            endNumber: 5,
+        },
+        onPullConcAMs: {
+            startLetter: 0,
+            startNumber: 7,
+            endLetter: 5,
+            endNumber: 8,
+        },
+        petHitter: {
+            startLetter: 2,
+            startNumber: 10,
+            endLetter: 2,
+            endNumber: 10,
+        },
+        petGrip: {
+            startLetter: 5,
+            startNumber: 10,
+            endLetter: 5,
+            endNumber: 10,
+        },
+        killTargetGrip: {
+            startLetter: 1,
+            startNumber: 12,
+            endLetter: 5,
+            endNumber: 12,
+        },
+        nextTargetGrip: {
+            startLetter: 1,
+            startNumber: 13,
+            endLetter: 5,
+            endNumber: 13,
+        },
+        thirdTargetGrip: {
+            startLetter: 1,
+            startNumber: 14,
+            endLetter: 5,
+            endNumber: 14,
+        },
+        cotAssigns: {
+            startLetter: 0,
+            startNumber: 16,
+            endLetter: 5,
+            endNumber: 17,
+        },
+        dsacs: {
+            startLetter: 0,
+            startNumber: 19,
+            endLetter: 5,
+            endNumber: 20,
+        },
+        markers: {
+            startLetter: 0,
+            startNumber: 22,
+            endLetter: 5,
+            endNumber: 23,
+        },
+        soulstones: {
+            startLetter: 0,
+            startNumber: 25,
+            endLetter: 5,
+            endNumber: 28,
+        },
+        endingMsgs: {
+            startLetter: 0,
+            startNumber: 30,
+            endLetter: 5,
+            endNumber: 32,
+        },
+    },
+    // Twin Valk'yrs
+    [641]: {
+        base: {
+            letter: "J",
+            number: 42,
+        },
+        tank: {
+            startLetter: 1,
+            startNumber: 2,
+            endLetter: 1,
+            endNumber: 2,
+        },
+        startingColor: {
+            startLetter: 3,
+            startNumber: 2,
+            endLetter: 3,
+            endNumber: 2,
+        },
+        soakerColor: {
+            startLetter: 5,
+            startNumber: 2,
+            endLetter: 5,
+            endNumber: 2,
+        },
+        starSoaker: {
+            startLetter: 1,
+            startNumber: 4,
+            endLetter: 1,
+            endNumber: 4,
+        },
+        circleSoaker: {
+            startLetter: 3,
+            startNumber: 4,
+            endLetter: 3,
+            endNumber: 4,
+        },
+        moonSoaker: {
+            startLetter: 5,
+            startNumber: 4,
+            endLetter: 5,
+            endNumber: 4,
+        },
+        starSoakerRotation: {
+            startLetter: 0,
+            startNumber: 6,
+            endLetter: 5,
+            endNumber: 6,
+        },
+        circleSoakerRotation: {
+            startLetter: 0,
+            startNumber: 8,
+            endLetter: 5,
+            endNumber: 8,
+        },
+        moonSoakerRotation: {
+            startLetter: 0,
+            startNumber: 10,
+            endLetter: 5,
+            endNumber: 10,
+        },
+        diffVortexRotation: {
+            startLetter: 0,
+            startNumber: 12,
+            endLetter: 5,
+            endNumber: 13,
+        },
+        diffShieldRotation: {
+            startLetter: 0,
+            startNumber: 15,
+            endLetter: 5,
+            endNumber: 16,
+        },
+        markers: {
+            startLetter: 0,
+            startNumber: 18,
+            endLetter: 5,
+            endNumber: 19,
+        },
+        soulstones: {
+            startLetter: 0,
+            startNumber: 21,
+            endLetter: 5,
+            endNumber: 24,
+        },
+        endingMsgs: {
+            startLetter: 0,
+            startNumber: 26,
+            endLetter: 5,
+            endNumber: 28,
+        },
+    },
+    // Anub'arak
+    [645]: {
+        base: {
+            letter: "R",
+            number: 8,
+        },
+        anubTank: {
+            startLetter: 1,
+            startNumber: 2,
+            endLetter: 1,
+            endNumber: 2,
+        },
+        p2OrbKiller: {
+            startLetter: 3,
+            startNumber: 2,
+            endLetter: 3,
+            endNumber: 2,
+        },
+        mortalStrike: {
+            startLetter: 5,
+            startNumber: 2,
+            endLetter: 5,
+            endNumber: 2,
+        },
+        nrTotem: {
+            startLetter: 1,
+            startNumber: 3,
+            endLetter: 1,
+            endNumber: 3,
+        },
+        moonTriangleTank: {
+            startLetter: 2,
+            startNumber: 5,
+            endLetter: 2,
+            endNumber: 5,
+        },
+        moonTriangleHealer: {
+            startLetter: 2,
+            startNumber: 6,
+            endLetter: 2,
+            endNumber: 6,
+        },
+        triangleMD: {
+            startLetter: 2,
+            startNumber: 7,
+            endLetter: 2,
+            endNumber: 7,
+        },
+        moonMD: {
+            startLetter: 2,
+            startNumber: 8,
+            endLetter: 2,
+            endNumber: 8,
+        },
+        squareGrip: {
+            startLetter: 2,
+            startNumber: 9,
+            endLetter: 2,
+            endNumber: 9,
+        },
+        starCircleTank: {
+            startLetter: 5,
+            startNumber: 5,
+            endLetter: 5,
+            endNumber: 5,
+        },
+        starCircleHealer: {
+            startLetter: 5,
+            startNumber: 6,
+            endLetter: 5,
+            endNumber: 6,
+        },
+        starMD: {
+            startLetter: 5,
+            startNumber: 7,
+            endLetter: 5,
+            endNumber: 7,
+        },
+        circleMD: {
+            startLetter: 5,
+            startNumber: 8,
+            endLetter: 5,
+            endNumber: 8,
+        },
+        diamondGrip: {
+            startLetter: 5,
+            startNumber: 9,
+            endLetter: 5,
+            endNumber: 9,
+        },
+        p2Bops: {
+            startLetter: 0,
+            startNumber: 11,
+            endLetter: 5,
+            endNumber: 12,
+        },
+        moonTriangleTankAddCDs: {
+            startLetter: 0,
+            startNumber: 14,
+            endLetter: 5,
+            endNumber: 16,
+        },
+        starCircleTankAddCDs: {
+            startLetter: 0,
+            startNumber: 18,
+            endLetter: 5,
+            endNumber: 20,
+        },
+        p3FrozenSlash: {
+            startLetter: 0,
+            startNumber: 22,
+            endLetter: 5,
+            endNumber: 23,
+        },
+        p3PenetratingCold: {
+            startLetter: 0,
+            startNumber: 25,
+            endLetter: 5,
+            endNumber: 28,
+        },
+        markers: {
+            startLetter: 0,
+            startNumber: 30,
+            endLetter: 5,
+            endNumber: 31,
+        },
+        soulstones: {
+            startLetter: 0,
+            startNumber: 33,
+            endLetter: 5,
+            endNumber: 36,
+        },
+        endingMsgs: {
+            startLetter: 0,
+            startNumber: 38,
+            endLetter: 5,
+            endNumber: 40,
+        },
+    },
+};
+
+function addLetter(baseLetter, offset) {
+    const baseCode = baseLetter.charCodeAt(0);
+    const newCode = baseCode + offset;
+    return String.fromCharCode(newCode);
+}
+
+function parseRange(data) {
+    const base = data.base;
+    const range = {};
+    for (const property in data) {
+        if (property !== "base") {
+            const currentData = data[property];
+            const startRange = `${addLetter(
+                base.letter,
+                currentData.startLetter
+            )}${base.number + currentData.startNumber}`;
+            let endRange = null;
+
+            if (
+                currentData.endLetter !== null &&
+                currentData.endNumber !== null
+            ) {
+                endRange = `${addLetter(base.letter, currentData.endLetter)}${
+                    base.number + currentData.endNumber
+                }`;
+            }
+
+            if (endRange !== null) {
+                range[property] = `${startRange}:${endRange}`;
+            } else {
+                range[property] = startRange;
+            }
+        }
+    }
+    return range;
+}
+
+async function exportTogcAssigns() {
+    const data = {};
+    const sheet = SpreadsheetApp.getActiveSheet();
+
+    console.log("Starting TOGC Processing");
+
+    console.log("Building General");
+    const generalData = general(sheet);
+
+    console.log("Starting Northrend Beasts Processing");
+    const northrendBeastsEId = 629;
+    const northrendBeastsRange = parseRange(ranges[northrendBeastsEId]);
+    const northrendBeastsData = northrendBeasts(sheet, northrendBeastsRange);
+    data[northrendBeastsEId] = northrendBeastsData;
+    console.log("Finished Northrend Beasts Processing");
+
+    console.log("Starting Lord Jaraxxus Processing");
+    const lordJaraxxusEId = 633;
+    const lordJaraxxusRange = parseRange(ranges[lordJaraxxusEId]);
+    const lordJaraxxusData = lordJaraxxus(sheet, lordJaraxxusRange);
+    data[lordJaraxxusEId] = lordJaraxxusData;
+    console.log("Finished Lord Jaraxxus Processing");
+
+    console.log("Starting Faction Champions Processing");
+    const factionChampionsEId = 637;
+    const factionChampionsRange = parseRange(ranges[factionChampionsEId]);
+    const factionChampionsData = factionChampions(sheet, factionChampionsRange);
+    data[factionChampionsEId] = factionChampionsData;
+    console.log("Finished Faction Champions Processing");
+
+    console.log("Starting Twin Valkyrs Processing");
+    const twinValkyrsEId = 641;
+    const twinValkyrsRange = parseRange(ranges[twinValkyrsEId]);
+    const twinValkyrsData = factionChampions(sheet, twinValkyrsRange);
+    data[twinValkyrsEId] = twinValkyrsData;
+    console.log("Finished Twin Valkyrs Processing");
+
+    console.log("Starting Anub'arak Processing");
+    const anubArakEId = 645;
+    const anubArakRange = parseRange(ranges[anubArakEId]);
+    const anubArakData = factionChampions(sheet, anubArakRange);
+    data[anubArakEId] = anubArakData;
+    console.log("Finished Anub'arak Processing");
+
+    console.log("Starting General Data Processing");
+    for (const property in data) {
+        data[property] = { ...data[property], general: generalData };
+    }
+    console.log("Finished General Data Processing");
+
+    console.log("Stringify Data");
+    const dataStr = JSON.stringify(data);
+    console.log("Post To Paste-C");
+    const response = await postToPastebin(dataStr);
+    if (response !== null) {
+        console.log("Post To Discord");
+        postMessageToDiscord(response);
+    }
+}
+
+async function postToPastebin(message) {
+    message = message || "Hello World!";
+
+    var pastebinUrl = "https://paste.c-net.org/";
+
+    var params = {
+        headers: {},
+        method: "POST",
+        payload: message,
+        muteHttpExceptions: true,
+    };
+
+    var response = await UrlFetchApp.fetch(pastebinUrl, params);
+
+    if (response.getResponseCode() == 200) {
+        const text = response.getContentText();
+        const regex = /[:a-zA-Z/.-]*(?=<)/g;
+        const urlArray = text.match(regex);
+        const url = urlArray.find((a) => a !== "");
+        return url;
+    } else {
+        return null;
+    }
+}
+
+function postMessageToDiscord(message) {
+    message = message || "Hello World!";
+    var params = {
+        method: "POST",
+        payload: { content: message },
+    };
+
+    var response = UrlFetchApp.fetch(discordUrl, params);
+}
+
+const cooldownsMap = {
+    ["Fire AM"]: 48947,
+    ["Shad AM"]: 48943,
+    ["Conc AM"]: 19746,
+    ["Devo AM"]: 48942,
+    ["DSac"]: 64205,
+    ["PSupp"]: 33206,
+    ["Wall"]: 498,
+    ["Kick"]: 1766,
+    ["Fear Ward"]: 6346,
+    ["LStand"]: 12975,
+    ["SWall"]: 871,
+    ["HymnHope"]: 64901,
+    ["HOJ"]: 10308,
+};
+
+const markersMap = {
+    ["Star"]: 1,
+    ["Circle"]: 2,
+    ["Diamond"]: 3,
+    ["Triangle"]: 4,
+    ["Moon"]: 5,
+    ["Square"]: 6,
+    ["Cross"]: 7,
+    ["Skull"]: 8,
+};
+
+function addLabelIfPresent(label, content, labels) {
+    const value = content.filter((v) => v !== null && v !== "");
+    if (value.length > 0) {
+        labels.push({ label, value });
+    }
+}
+
+function getCooldownId(id) {
+    const cd = cooldownsMap[id];
+    if (typeof cd === "undefined") {
+        return 0;
+    }
+
+    return cd;
+}
+
+function getMarkerId(id) {
+    for (const property in markersMap) {
+        if (id.includes(property)) {
+            return markersMap[property];
+        }
+    }
+
+    return 0;
+}
+
+function getValuesFromRange(range) {
+    const arr = [];
+    for (let i = 1; i <= range.getNumRows(); i++) {
+        for (let j = 1; j <= range.getNumColumns(); j++) {
+            const v = range.getCell(i, j).getValue();
+            if (typeof v == "string" && v != "") {
+                arr.push(v);
+            }
+        }
+    }
+
+    return arr;
+}
+
+function parseAbility(range, index) {
+    const abilityArr = [];
+    const abilityCount = {};
+    index.forEach((ind, i) => {
+        const cell = range.getCell(ind.row, ind.column);
+        const value = cell.getValue();
+        const numberStr = value.replace("#", "");
+        const number = parseInt(numberStr);
+        const numberFloat = parseFloat(numberStr);
+
+        if (typeof abilityCount[number] !== "undefined") {
+            abilityCount[number].count++;
+            abilityCount[number].indexs.push(i);
+
+            if (number < numberFloat) {
+                abilityCount[number].type = "CONSECUTIVE";
+            } else {
+                abilityCount[number].type = "CONCURRENT";
+            }
+        } else {
+            abilityCount[number] = {
+                count: 1,
+                number: number,
+                indexs: [i],
+                type: "SINGLE",
+            };
+        }
+    });
+
+    for (const property in abilityCount) {
+        const abilityProp = abilityCount[property];
+        const assign = {
+            number: abilityProp.number,
+            count: abilityProp.count,
+            type: abilityProp.type,
+            cooldowns: [],
+            phrase: "",
+        };
+
+        abilityProp.indexs.forEach((ind) => {
+            const cellPointer = index[ind];
+            const player = range
+                .getCell(cellPointer.row, cellPointer.column + 1)
+                .getValue();
+            const cooldown = range
+                .getCell(cellPointer.row, cellPointer.column + 2)
+                .getValue();
+
+            if (player == "SKIP" || player == "AVOID") {
+                assign.phrase = player;
+            } else {
+                const cooldownId = getCooldownId(cooldown);
+                assign.cooldowns.push({ player: player, cooldown: cooldownId });
+            }
+        });
+
+        abilityArr.push(assign);
+    }
+
+    return abilityArr;
+}
+
+function parseMarkers(range, indexs) {
+    const markers = {
+        ["1"]: "",
+        ["2"]: "",
+        ["3"]: "",
+        ["4"]: "",
+        ["5"]: "",
+        ["6"]: "",
+        ["7"]: "",
+        ["8"]: "",
+    };
+
+    indexs.forEach((ind) => {
+        const markerIndex = ind.marker;
+        const playerIndex = ind.player;
+
+        const markerValue = range
+            .getCell(markerIndex.row, markerIndex.column)
+            .getValue();
+        const marker = getMarkerId(markerValue);
+        const player = range
+            .getCell(playerIndex.row, playerIndex.column)
+            .getValue();
+
+        markers[marker] = player;
+    });
+
+    return markers;
+}
+
+function parseSoulstones(ssRange) {
+    const soulstones = [];
+
+    for (let i = 1; i <= ssRange.getNumRows(); i++) {
+        const warlock = ssRange.getCell(i, 2).getValue();
+        const target = ssRange.getCell(i, 3).getValue();
+
+        if (warlock != "" && target != "") {
+            soulstones.push({ warlock, target });
+        } else {
+            break;
+        }
+    }
+
+    for (let i = 1; i <= ssRange.getNumRows(); i++) {
+        const warlock = ssRange.getCell(i, 5).getValue();
+        const target = ssRange.getCell(i, 6).getValue();
+
+        if (warlock != "" && target != "") {
+            soulstones.push({ warlock, target });
+        } else {
+            break;
+        }
+    }
+
+    return soulstones;
+}
+
+function parseEndingMsgs(range) {
+    const parseMsg = function (target, icon, msg) {
+        if (target !== "" && icon !== "" && msg !== "") {
+            return {
+                target,
+                icon,
+                msg,
+            };
+        } else {
+            return null;
+        }
+    };
+
+    const endingMsgs = [];
+    for (i = 1; i <= range.getNumRows(); i++) {
+        endingMsgs.push(
+            parseMsg(
+                range.getCell(i, 1).getValue(),
+                range.getCell(i, 2).getValue(),
+                range.getCell(i, 3).getValue()
+            )
+        );
+        endingMsgs.push(
+            parseMsg(
+                range.getCell(i, 4).getValue(),
+                range.getCell(i, 5).getValue(),
+                range.getCell(i, 6).getValue()
+            )
+        );
+    }
+    return endingMsgs.filter((endingMsg) => endingMsg !== null);
+}
+
+function general(sheet) {
+    const automatorRange = sheet.getRange("AB2");
+    const groupSwapRange = sheet.getRange("AB3");
+
+    const automator = automatorRange.getCell(1, 1).getValue();
+    const groupSwap = groupSwapRange.getCell(1, 1).getValue();
+
+    return {
+        automator,
+        groupSwap,
+    };
+}
+
+function northrendBeasts(sheet, northrendBeastsRange) {
+    const labels = [];
+    const specifics = {};
+    const abilities = {};
+
+    const markersRange = sheet.getRange(northrendBeastsRange.markers);
+    const soulstonesRange = sheet.getRange(northrendBeastsRange.soulstones);
+    const endingMsgsRange = sheet.getRange(northrendBeastsRange.endingMsgs);
+
+    const markersIndex = [
+        { marker: { row: 1, column: 1 }, player: { row: 1, column: 2 } },
+        { marker: { row: 2, column: 1 }, player: { row: 2, column: 2 } },
+        { marker: { row: 1, column: 3 }, player: { row: 1, column: 4 } },
+        { marker: { row: 2, column: 3 }, player: { row: 2, column: 4 } },
+        { marker: { row: 1, column: 5 }, player: { row: 1, column: 6 } },
+        { marker: { row: 2, column: 5 }, player: { row: 2, column: 6 } },
+    ];
+
+    const markers = parseMarkers(markersRange, markersIndex);
+
+    const soulstones = parseSoulstones(soulstonesRange);
+    const endingMsgs = parseEndingMsgs(endingMsgsRange);
+
+    return {
+        labels,
+        specifics,
+        abilities,
+        markers,
+        soulstones,
+        endingMsgs,
+    };
+}
+
+function lordJaraxxus(sheet, lordJaraxxusRange) {
+    const labels = [];
+    const specifics = {};
+    const abilities = {};
+
+    const markersRange = sheet.getRange(lordJaraxxusRange.markers);
+    const soulstonesRange = sheet.getRange(lordJaraxxusRange.soulstones);
+    const endingMsgsRange = sheet.getRange(lordJaraxxusRange.endingMsgs);
+
+    const markersIndex = [
+        { marker: { row: 1, column: 1 }, player: { row: 1, column: 2 } },
+        { marker: { row: 2, column: 1 }, player: { row: 2, column: 2 } },
+        { marker: { row: 1, column: 3 }, player: { row: 1, column: 4 } },
+        { marker: { row: 2, column: 3 }, player: { row: 2, column: 4 } },
+        { marker: { row: 1, column: 5 }, player: { row: 1, column: 6 } },
+        { marker: { row: 2, column: 5 }, player: { row: 2, column: 6 } },
+    ];
+
+    const markers = parseMarkers(markersRange, markersIndex);
+
+    const soulstones = parseSoulstones(soulstonesRange);
+    const endingMsgs = parseEndingMsgs(endingMsgsRange);
+
+    return {
+        labels,
+        specifics,
+        abilities,
+        markers,
+        soulstones,
+        endingMsgs,
+    };
+}
+
+function factionChampions(sheet, factionChampionsRange) {
+    const labels = [];
+    const specifics = {};
+    const abilities = {};
+
+    const markersRange = sheet.getRange(factionChampionsRange.markers);
+    const soulstonesRange = sheet.getRange(factionChampionsRange.soulstones);
+    const endingMsgsRange = sheet.getRange(factionChampionsRange.endingMsgs);
+
+    const markersIndex = [
+        { marker: { row: 1, column: 1 }, player: { row: 1, column: 2 } },
+        { marker: { row: 2, column: 1 }, player: { row: 2, column: 2 } },
+        { marker: { row: 1, column: 3 }, player: { row: 1, column: 4 } },
+        { marker: { row: 2, column: 3 }, player: { row: 2, column: 4 } },
+        { marker: { row: 1, column: 5 }, player: { row: 1, column: 6 } },
+        { marker: { row: 2, column: 5 }, player: { row: 2, column: 6 } },
+    ];
+
+    const markers = parseMarkers(markersRange, markersIndex);
+
+    const soulstones = parseSoulstones(soulstonesRange);
+    const endingMsgs = parseEndingMsgs(endingMsgsRange);
+
+    return {
+        labels,
+        specifics,
+        abilities,
+        markers,
+        soulstones,
+        endingMsgs,
+    };
+}
+
+function twinValkyrs(sheet, twinValkyrsRange) {
+    const labels = [];
+    const specifics = {};
+    const abilities = {};
+
+    const markersRange = sheet.getRange(twinValkyrsRange.markers);
+    const soulstonesRange = sheet.getRange(twinValkyrsRange.soulstones);
+    const endingMsgsRange = sheet.getRange(twinValkyrsRange.endingMsgs);
+
+    const markersIndex = [
+        { marker: { row: 1, column: 1 }, player: { row: 1, column: 2 } },
+        { marker: { row: 2, column: 1 }, player: { row: 2, column: 2 } },
+        { marker: { row: 1, column: 3 }, player: { row: 1, column: 4 } },
+        { marker: { row: 2, column: 3 }, player: { row: 2, column: 4 } },
+        { marker: { row: 1, column: 5 }, player: { row: 1, column: 6 } },
+        { marker: { row: 2, column: 5 }, player: { row: 2, column: 6 } },
+    ];
+
+    const markers = parseMarkers(markersRange, markersIndex);
+
+    const soulstones = parseSoulstones(soulstonesRange);
+    const endingMsgs = parseEndingMsgs(endingMsgsRange);
+
+    return {
+        labels,
+        specifics,
+        abilities,
+        markers,
+        soulstones,
+        endingMsgs,
+    };
+}
+
+function anubArak(sheet, anubArakRange) {
+    const labels = [];
+    const specifics = {};
+    const abilities = {};
+
+    const markersRange = sheet.getRange(anubArakRange.markers);
+    const soulstonesRange = sheet.getRange(anubArakRange.soulstones);
+    const endingMsgsRange = sheet.getRange(anubArakRange.endingMsgs);
+
+    const markersIndex = [
+        { marker: { row: 1, column: 1 }, player: { row: 1, column: 2 } },
+        { marker: { row: 2, column: 1 }, player: { row: 2, column: 2 } },
+        { marker: { row: 1, column: 3 }, player: { row: 1, column: 4 } },
+        { marker: { row: 2, column: 3 }, player: { row: 2, column: 4 } },
+        { marker: { row: 1, column: 5 }, player: { row: 1, column: 6 } },
+        { marker: { row: 2, column: 5 }, player: { row: 2, column: 6 } },
+    ];
+
+    const markers = parseMarkers(markersRange, markersIndex);
+
+    const soulstones = parseSoulstones(soulstonesRange);
+    const endingMsgs = parseEndingMsgs(endingMsgsRange);
+
+    return {
+        labels,
+        specifics,
+        abilities,
+        markers,
+        soulstones,
+        endingMsgs,
+    };
+}
