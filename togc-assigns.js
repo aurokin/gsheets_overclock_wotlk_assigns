@@ -159,11 +159,11 @@ const ranges = {
             endLetter: 5,
             endNumber: 5,
         },
-        netherPower: {
+        mistressKiss: {
             startLetter: 0,
-            startNumber: 7,
+            startNumber: 10,
             endLetter: 5,
-            endNumber: 8,
+            endNumber: 11,
         },
         infernalGrips: {
             startLetter: 0,
@@ -226,21 +226,9 @@ const ranges = {
             endLetter: 5,
             endNumber: 10,
         },
-        killTargetGrip: {
-            startLetter: 1,
+        deathGrips: {
+            startLetter: 0,
             startNumber: 12,
-            endLetter: 5,
-            endNumber: 12,
-        },
-        nextTargetGrip: {
-            startLetter: 1,
-            startNumber: 13,
-            endLetter: 5,
-            endNumber: 13,
-        },
-        thirdTargetGrip: {
-            startLetter: 1,
-            startNumber: 14,
             endLetter: 5,
             endNumber: 14,
         },
@@ -335,13 +323,13 @@ const ranges = {
             endLetter: 5,
             endNumber: 10,
         },
-        diffVortexRotation: {
+        dsacRotation: {
             startLetter: 0,
             startNumber: 12,
             endLetter: 5,
             endNumber: 13,
         },
-        diffShieldRotation: {
+        amRotation: {
             startLetter: 0,
             startNumber: 15,
             endLetter: 5,
@@ -577,14 +565,14 @@ async function exportTogcAssigns() {
     console.log("Starting Twin Valkyrs Processing");
     const twinValkyrsEId = 641;
     const twinValkyrsRange = parseRange(ranges[twinValkyrsEId]);
-    const twinValkyrsData = factionChampions(sheet, twinValkyrsRange);
+    const twinValkyrsData = twinValkyrs(sheet, twinValkyrsRange);
     data[twinValkyrsEId] = twinValkyrsData;
     console.log("Finished Twin Valkyrs Processing");
 
     console.log("Starting Anub'arak Processing");
     const anubArakEId = 645;
     const anubArakRange = parseRange(ranges[anubArakEId]);
-    const anubArakData = factionChampions(sheet, anubArakRange);
+    const anubArakData = anubArak(sheet, anubArakRange);
     data[anubArakEId] = anubArakData;
     console.log("Finished Anub'arak Processing");
 
@@ -644,6 +632,8 @@ const cooldownsMap = {
     ["Shad AM"]: 48943,
     ["Conc AM"]: 19746,
     ["Devo AM"]: 48942,
+    ["Frost AM"]: 48945,
+    ["AM"]: 31821,
     ["DSac"]: 64205,
     ["PSupp"]: 33206,
     ["Wall"]: 498,
@@ -653,6 +643,11 @@ const cooldownsMap = {
     ["SWall"]: 871,
     ["HymnHope"]: 64901,
     ["HOJ"]: 10308,
+    ["Barkskin"]: 22812,
+    ["SI"]: 61336,
+    ["HSac"]: 6940,
+    ["BOP"]: 10278,
+    ["DGrip"]: 49576,
 };
 
 const markersMap = {
@@ -877,6 +872,13 @@ function northrendBeasts(sheet, northrendBeastsRange) {
     const specifics = {};
     const abilities = {};
 
+    const stompRange = sheet.getRange(northrendBeastsRange.stomp);
+    const impaleRange = sheet.getRange(northrendBeastsRange.impale);
+    const sprayRange = sheet.getRange(northrendBeastsRange.p2Spray);
+    const arcticBreathRange = sheet.getRange(
+        northrendBeastsRange.p3ArcticBreath
+    );
+
     const markersRange = sheet.getRange(northrendBeastsRange.markers);
     const soulstonesRange = sheet.getRange(northrendBeastsRange.soulstones);
     const endingMsgsRange = sheet.getRange(northrendBeastsRange.endingMsgs);
@@ -890,8 +892,51 @@ function northrendBeasts(sheet, northrendBeastsRange) {
         { marker: { row: 2, column: 5 }, player: { row: 2, column: 6 } },
     ];
 
-    const markers = parseMarkers(markersRange, markersIndex);
+    const stompId = 66330;
+    const stompIndex = [
+        { row: 1, column: 1 },
+        { row: 2, column: 1 },
+        { row: 1, column: 4 },
+        { row: 2, column: 4 },
+    ];
+    const stompArr = parseAbility(stompRange, stompIndex);
+    abilities[stompId] = stompArr;
 
+    const impaleId = 66331;
+    const impaleIndex = [
+        { row: 1, column: 1 },
+        { row: 2, column: 1 },
+        { row: 3, column: 1 },
+        { row: 4, column: 1 },
+        { row: 1, column: 4 },
+        { row: 2, column: 4 },
+        { row: 3, column: 4 },
+        { row: 4, column: 4 },
+    ];
+    const impaleArr = parseAbility(impaleRange, impaleIndex);
+    abilities[impaleId] = impaleArr;
+
+    const sprayId = 66901;
+    const sprayIndex = [
+        { row: 1, column: 1 },
+        { row: 2, column: 1 },
+        { row: 1, column: 4 },
+        { row: 2, column: 4 },
+    ];
+    const sprayArr = parseAbility(sprayRange, sprayIndex);
+    abilities[sprayId] = sprayArr;
+
+    const arcticBreathId = 66689;
+    const arcticBreathIndex = [
+        { row: 1, column: 1 },
+        { row: 2, column: 1 },
+        { row: 1, column: 4 },
+        { row: 2, column: 4 },
+    ];
+    const arcticBreathArr = parseAbility(arcticBreathRange, arcticBreathIndex);
+    abilities[arcticBreathId] = arcticBreathArr;
+
+    const markers = parseMarkers(markersRange, markersIndex);
     const soulstones = parseSoulstones(soulstonesRange);
     const endingMsgs = parseEndingMsgs(endingMsgsRange);
 
@@ -910,9 +955,37 @@ function lordJaraxxus(sheet, lordJaraxxusRange) {
     const specifics = {};
     const abilities = {};
 
+    const mistressKissRange = sheet.getRange(lordJaraxxusRange.mistressKiss);
+    const spinningPainSpikeRange = sheet.getRange(
+        lordJaraxxusRange.spinningPainSpike
+    );
+
     const markersRange = sheet.getRange(lordJaraxxusRange.markers);
     const soulstonesRange = sheet.getRange(lordJaraxxusRange.soulstones);
     const endingMsgsRange = sheet.getRange(lordJaraxxusRange.endingMsgs);
+
+    const mistressKissId = 66334;
+    const mistressKissIndex = [
+        { row: 1, column: 1 },
+        { row: 2, column: 1 },
+        { row: 1, column: 4 },
+        { row: 2, column: 4 },
+    ];
+    const mistressKissData = parseAbility(mistressKissRange, mistressKissIndex);
+    abilities[mistressKissId] = mistressKissData;
+
+    const spinningPainSpikeId = 66283;
+    const spinningPainSpikeIndex = [
+        { row: 1, column: 1 },
+        { row: 2, column: 1 },
+        { row: 1, column: 4 },
+        { row: 2, column: 4 },
+    ];
+    const spinningPainSpikeData = parseAbility(
+        spinningPainSpikeRange,
+        spinningPainSpikeIndex
+    );
+    abilities[spinningPainSpikeId] = spinningPainSpikeData;
 
     const markersIndex = [
         { marker: { row: 1, column: 1 }, player: { row: 1, column: 2 } },
@@ -943,9 +1016,23 @@ function factionChampions(sheet, factionChampionsRange) {
     const specifics = {};
     const abilities = {};
 
+    const deathGripRange = sheet.getRange(factionChampionsRange.deathGrips);
+
     const markersRange = sheet.getRange(factionChampionsRange.markers);
     const soulstonesRange = sheet.getRange(factionChampionsRange.soulstones);
     const endingMsgsRange = sheet.getRange(factionChampionsRange.endingMsgs);
+
+    const deathGripId = 49576;
+    const deathGripIndex = [
+        { row: 1, column: 1 },
+        { row: 2, column: 1 },
+        { row: 3, column: 1 },
+        { row: 1, column: 4 },
+        { row: 2, column: 4 },
+        { row: 3, column: 4 },
+    ];
+    const deathGripData = parseAbility(deathGripRange, deathGripIndex);
+    abilities[deathGripId] = deathGripData;
 
     const markersIndex = [
         { marker: { row: 1, column: 1 }, player: { row: 1, column: 2 } },
@@ -957,7 +1044,6 @@ function factionChampions(sheet, factionChampionsRange) {
     ];
 
     const markers = parseMarkers(markersRange, markersIndex);
-
     const soulstones = parseSoulstones(soulstonesRange);
     const endingMsgs = parseEndingMsgs(endingMsgsRange);
 
@@ -975,6 +1061,29 @@ function twinValkyrs(sheet, twinValkyrsRange) {
     const labels = [];
     const specifics = {};
     const abilities = {};
+
+    const dsacRange = sheet.getRange(twinValkyrsRange.dsacRotation);
+    const amRange = sheet.getRange(twinValkyrsRange.amRotation);
+
+    const dsacId = 64205;
+    const dsacIndex = [
+        { row: 1, column: 1 },
+        { row: 2, column: 1 },
+        { row: 1, column: 4 },
+        { row: 2, column: 4 },
+    ];
+    const dsacData = parseAbility(dsacRange, dsacIndex);
+    abilities[dsacId] = dsacData;
+
+    const amId = 31821;
+    const amIndex = [
+        { row: 1, column: 1 },
+        { row: 2, column: 1 },
+        { row: 1, column: 4 },
+        { row: 2, column: 4 },
+    ];
+    const amData = parseAbility(amRange, amIndex);
+    abilities[amId] = amData;
 
     const markersRange = sheet.getRange(twinValkyrsRange.markers);
     const soulstonesRange = sheet.getRange(twinValkyrsRange.soulstones);
@@ -1009,9 +1118,45 @@ function anubArak(sheet, anubArakRange) {
     const specifics = {};
     const abilities = {};
 
+    const pursuedRange = sheet.getRange(anubArakRange.p2Bops);
+    const frozenSlashRange = sheet.getRange(anubArakRange.p3FrozenSlash);
+    const penColdRange = sheet.getRange(anubArakRange.p3PenetratingCold);
+
     const markersRange = sheet.getRange(anubArakRange.markers);
     const soulstonesRange = sheet.getRange(anubArakRange.soulstones);
     const endingMsgsRange = sheet.getRange(anubArakRange.endingMsgs);
+
+    const pursuedId = 67574;
+    const pursuedIndex = [
+        { row: 1, column: 1 },
+        { row: 2, column: 1 },
+        { row: 1, column: 4 },
+        { row: 2, column: 4 },
+    ];
+    const pursuedData = parseAbility(pursuedRange, pursuedIndex);
+    abilities[pursuedId] = pursuedData;
+
+    const frozenSlashId = 66012;
+    const frozenSlashIndex = [
+        { row: 1, column: 1 },
+        { row: 2, column: 1 },
+        { row: 1, column: 4 },
+        { row: 2, column: 4 },
+    ];
+    const frozenSlashData = parseAbility(frozenSlashRange, frozenSlashIndex);
+    abilities[frozenSlashId] = frozenSlashData;
+
+    const penColdId = 66013;
+    const penColdIndex = [
+        { row: 1, column: 1 },
+        { row: 2, column: 1 },
+        { row: 3, column: 1 },
+        { row: 4, column: 1 },
+        { row: 1, column: 4 },
+        { row: 2, column: 4 },
+    ];
+    const penColdData = parseAbility(penColdRange, penColdIndex);
+    abilities[penColdId] = penColdData;
 
     const markersIndex = [
         { marker: { row: 1, column: 1 }, player: { row: 1, column: 2 } },
@@ -1023,7 +1168,6 @@ function anubArak(sheet, anubArakRange) {
     ];
 
     const markers = parseMarkers(markersRange, markersIndex);
-
     const soulstones = parseSoulstones(soulstonesRange);
     const endingMsgs = parseEndingMsgs(endingMsgsRange);
 
