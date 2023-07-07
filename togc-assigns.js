@@ -288,70 +288,82 @@ const ranges = {
             endNumber: 2,
         },
         starSoaker: {
-            startLetter: 1,
+            startLetter: 2,
             startNumber: 4,
-            endLetter: 1,
+            endLetter: 2,
             endNumber: 4,
         },
         circleSoaker: {
-            startLetter: 3,
-            startNumber: 4,
-            endLetter: 3,
-            endNumber: 4,
+            startLetter: 2,
+            startNumber: 5,
+            endLetter: 2,
+            endNumber: 5,
         },
-        moonSoaker: {
+        diamondSoaker: {
             startLetter: 5,
             startNumber: 4,
             endLetter: 5,
             endNumber: 4,
         },
+        moonSoaker: {
+            startLetter: 5,
+            startNumber: 5,
+            endLetter: 5,
+            endNumber: 5,
+        },
         starSoakerRotation: {
             startLetter: 0,
-            startNumber: 6,
+            startNumber: 7,
             endLetter: 5,
-            endNumber: 6,
+            endNumber: 7,
         },
         circleSoakerRotation: {
             startLetter: 0,
-            startNumber: 8,
+            startNumber: 9,
             endLetter: 5,
-            endNumber: 8,
+            endNumber: 9,
+        },
+        diamondSoakerRotation: {
+            startLetter: 0,
+            startNumber: 11,
+            endLetter: 5,
+            endNumber: 11,
         },
         moonSoakerRotation: {
             startLetter: 0,
-            startNumber: 10,
-            endLetter: 5,
-            endNumber: 10,
-        },
-        dsacRotation: {
-            startLetter: 0,
-            startNumber: 12,
+            startNumber: 13,
             endLetter: 5,
             endNumber: 13,
         },
-        amRotation: {
+        dsacRotation: {
             startLetter: 0,
             startNumber: 15,
             endLetter: 5,
             endNumber: 16,
         },
-        markers: {
+        amRotation: {
             startLetter: 0,
             startNumber: 18,
             endLetter: 5,
             endNumber: 19,
         },
-        soulstones: {
+        markers: {
             startLetter: 0,
             startNumber: 21,
             endLetter: 5,
-            endNumber: 24,
+            endNumber: 22,
+        },
+        soulstones: {
+            startLetter: 0,
+            startNumber: 24,
+            endLetter: 5,
+            endNumber: 27,
         },
         endingMsgs: {
             startLetter: 0,
-            startNumber: 26,
+            startNumber: 29,
             endLetter: 5,
-            endNumber: 28,
+            endNumber: 31,
         },
     },
     // Anub'arak
@@ -585,6 +597,7 @@ async function exportTogcAssigns() {
     console.log("Stringify Data");
     const dataStr = JSON.stringify(data);
     console.log("Post To Paste-C");
+    console.log(dataStr);
     const response = await postToPastebin(dataStr);
     if (response !== null) {
         console.log("Post To Discord");
@@ -648,6 +661,12 @@ const cooldownsMap = {
     ["HSac"]: 6940,
     ["BOP"]: 10278,
     ["DGrip"]: 49576,
+    ["Deterrence"]: 19263,
+    ["Dispersion"]: 47585,
+    ["IBlock"]: 45438,
+    ["IBF"]: 48792,
+    ["VB"]: 55233,
+    ["AMS"]: 48707,
 };
 
 const markersMap = {
@@ -854,6 +873,17 @@ function parseEndingMsgs(range) {
     return endingMsgs.filter((endingMsg) => endingMsg !== null);
 }
 
+function parseSpecificCd(specifics, key, source, target, cooldown) {
+    const cooldownId = getCooldownId(cooldown);
+    if (source && target && cooldownId) {
+        specifics[key] = {
+            source,
+            target,
+            cooldown: cooldownId,
+        };
+    }
+}
+
 function general(sheet) {
     const automatorRange = sheet.getRange("AB2");
     const groupSwapRange = sheet.getRange("AB3");
@@ -871,6 +901,13 @@ function northrendBeasts(sheet, northrendBeastsRange) {
     const labels = [];
     const specifics = {};
     const abilities = {};
+
+    const dreadscaleTankRange = sheet.getRange(
+        northrendBeastsRange.dreadscaleTank
+    );
+    const dreadscaleTankCdRange = sheet.getRange(
+        northrendBeastsRange.dreadscaleTankCd
+    );
 
     const stompRange = sheet.getRange(northrendBeastsRange.stomp);
     const impaleRange = sheet.getRange(northrendBeastsRange.impale);
@@ -891,6 +928,21 @@ function northrendBeasts(sheet, northrendBeastsRange) {
         { marker: { row: 1, column: 5 }, player: { row: 1, column: 6 } },
         { marker: { row: 2, column: 5 }, player: { row: 2, column: 6 } },
     ];
+
+    const dreadscaleTank = dreadscaleTankRange.getCell(1, 1).getValue();
+    const dreadscaleTankCdSource = dreadscaleTankCdRange
+        .getCell(1, 1)
+        .getValue();
+    const dreadscaleTankCdCooldown = dreadscaleTankCdRange
+        .getCell(1, 2)
+        .getValue();
+    parseSpecificCd(
+        specifics,
+        "dreadscaleTank",
+        dreadscaleTankCdSource,
+        dreadscaleTank,
+        dreadscaleTankCdCooldown
+    );
 
     const stompId = 66330;
     const stompIndex = [
@@ -1118,6 +1170,8 @@ function anubArak(sheet, anubArakRange) {
     const specifics = {};
     const abilities = {};
 
+    const anubTankRange = sheet.getRange(anubArakRange.anubTank);
+    const mortalStrikeRange = sheet.getRange(anubArakRange.mortalStrike);
     const pursuedRange = sheet.getRange(anubArakRange.p2Bops);
     const frozenSlashRange = sheet.getRange(anubArakRange.p3FrozenSlash);
     const penColdRange = sheet.getRange(anubArakRange.p3PenetratingCold);
@@ -1125,6 +1179,9 @@ function anubArak(sheet, anubArakRange) {
     const markersRange = sheet.getRange(anubArakRange.markers);
     const soulstonesRange = sheet.getRange(anubArakRange.soulstones);
     const endingMsgsRange = sheet.getRange(anubArakRange.endingMsgs);
+
+    specifics["anubTank"] = anubTankRange.getCell(1, 1).getValue();
+    specifics["mortalStrike"] = mortalStrikeRange.getCell(1, 1).getValue();
 
     const pursuedId = 67574;
     const pursuedIndex = [

@@ -1000,6 +1000,8 @@ const cooldownsMap = {
     ["Shad AM"]: 48943,
     ["Conc AM"]: 19746,
     ["Devo AM"]: 48942,
+    ["Frost AM"]: 48945,
+    ["AM"]: 31821,
     ["DSac"]: 64205,
     ["PSupp"]: 33206,
     ["Wall"]: 498,
@@ -1009,6 +1011,17 @@ const cooldownsMap = {
     ["SWall"]: 871,
     ["HymnHope"]: 64901,
     ["HOJ"]: 10308,
+    ["Barkskin"]: 22812,
+    ["SI"]: 61336,
+    ["HSac"]: 6940,
+    ["BOP"]: 10278,
+    ["DGrip"]: 49576,
+    ["Deterrence"]: 19263,
+    ["Dispersion"]: 47585,
+    ["IBlock"]: 45438,
+    ["IBF"]: 48792,
+    ["VB"]: 55233,
+    ["AMS"]: 48707,
 };
 
 const markersMap = {
