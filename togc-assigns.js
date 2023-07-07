@@ -887,13 +887,33 @@ function parseSpecificCd(specifics, key, source, target, cooldown) {
 function general(sheet) {
     const automatorRange = sheet.getRange("AB2");
     const groupSwapRange = sheet.getRange("AB3");
+    const dsacRange = sheet.getRange("X2:X4");
+    const amRange = sheet.getRange("Z2:Z4");
 
     const automator = automatorRange.getCell(1, 1).getValue();
     const groupSwap = groupSwapRange.getCell(1, 1).getValue();
 
+    const dsacRotation = [];
+    for (let i = 1; i <= dsacRange.getNumRows(); i++) {
+        const paladin = dsacRange.getCell(i, 1).getValue();
+        if (paladin !== "") {
+            dsacRotation.push(paladin);
+        }
+    }
+
+    const amRotation = [];
+    for (let i = 1; i <= amRange.getNumRows(); i++) {
+        const paladin = amRange.getCell(i, 1).getValue();
+        if (paladin !== "") {
+            amRotation.push(paladin);
+        }
+    }
+
     return {
         automator,
         groupSwap,
+        dsacRotation,
+        amRotation,
     };
 }
 
@@ -1236,4 +1256,24 @@ function anubArak(sheet, anubArakRange) {
         soulstones,
         endingMsgs,
     };
+}
+
+function exportRaidMRT() {
+    const sheet = SpreadsheetApp.getActiveSheet();
+
+    const range = sheet.getRange("B2:G6");
+
+    const mrt = [];
+    for (let i = 1; i <= range.getNumRows(); i++) {
+        for (let j = 1; j <= range.getNumColumns(); j++) {
+            const name = range.getCell(i, j).getValue();
+            mrt.push(`${name} `);
+        }
+        mrt.push("\n");
+    }
+
+    const mrtStr = mrt.join("");
+
+    const outputRange = sheet.getRange("Z19");
+    outputRange.setValue(mrtStr);
 }
