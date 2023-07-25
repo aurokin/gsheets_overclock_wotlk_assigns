@@ -150,25 +150,33 @@ function organizeLoot() {
 }
 
 function splitOne() {
-    analyzeLoot(["D16:G18", "D20:G30"], "A40:Z200", "B66:D225");
+    analyzeLoot(["D16:G18", "D20:G30"], "A40:Z200", "B120:D195");
 }
 
 function splitTwo() {
-    analyzeLoot(["K16:N18", "K20:N30"], "A40:Z200", "I66:K225");
+    analyzeLoot(["K16:N18", "K20:N30"], "A40:Z200", "I120:K195");
 }
 
 function splitThree() {
-    analyzeLoot(["R16:N18", "R20:U30"], "A40:Z200", "P66:R225");
+    analyzeLoot(["R16:N18", "R20:U30"], "A40:Z200", "P120:R195");
 }
 
 function splitFour() {
-    analyzeLoot(["Y16:AB18", "Y20:AB30"], "A40:Z200", "W66:Y225");
+    analyzeLoot(["D45:G47", "D49:G59"], "A40:Z200", "B198:D300");
+}
+
+function splitFive() {
+    analyzeLoot(["K45:N47", "K49:N59"], "A40:Z200", "I198:K300");
+}
+
+function splitSix() {
+    analyzeLoot(["R45:N47", "R49:U59"], "A40:Z200", "P198:R300");
 }
 
 function analyzeLoot(rosterRangesRaw, lootRangeRaw, outputRangeRaw) {
     const activeSs = SpreadsheetApp.getActiveSpreadsheet();
 
-    const inputSheetRaw = "7/4 Roster";
+    const inputSheetRaw = "7/18 Roster";
     const inputSheet = activeSs.getSheetByName(inputSheetRaw);
 
     const lootSheetRaw = "TOGC Loot";

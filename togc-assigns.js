@@ -1,5 +1,7 @@
-const discordUrl =
-    "https://discord.com/api/webhooks/1078949454499024946/ChI3lh-dFDx7T_LoPAAoTVQKIiuevjiTTOO1UC4EXa3RCvDQl1hLblriIEhAGxbHYzbe";
+const isOverclock = true;
+const discordUrl = isOverclock
+    ? "https://discord.com/api/webhooks/1078949454499024946/ChI3lh-dFDx7T_LoPAAoTVQKIiuevjiTTOO1UC4EXa3RCvDQl1hLblriIEhAGxbHYzbe"
+    : "https://discord.com/api/webhooks/1078815980437901333/-5AD0V3CFu7x4hwvPzUR85cZ8SPfA9iVyx1nu5M8GEvd5AwygngkBl1yZzckpLneoXwV";
 
 const ranges = {
     // Northrend Beasts
@@ -32,120 +34,102 @@ const ranges = {
             endLetter: 5,
             endNumber: 5,
         },
-        impale: {
-            startLetter: 0,
-            startNumber: 7,
-            endLetter: 5,
-            endNumber: 10,
-        },
-        p2Transition: {
-            startLetter: 0,
-            startNumber: 12,
-            endLetter: 5,
-            endNumber: 12,
-        },
         acidmawTank: {
             startLetter: 2,
-            startNumber: 14,
+            startNumber: 7,
             endLetter: 2,
-            endNumber: 14,
+            endNumber: 7,
         },
         dreadscaleTank: {
             startLetter: 5,
-            startNumber: 14,
+            startNumber: 8,
             endLetter: 5,
-            endNumber: 14,
-        },
-        acidmawTankCd: {
-            startLetter: 1,
-            startNumber: 15,
-            endLetter: 2,
-            endNumber: 15,
+            endNumber: 8,
         },
         dreadscaleTankCd: {
             startLetter: 4,
+            startNumber: 8,
+            endLetter: 5,
+            endNumber: 8,
+        },
+        p2Spray: {
+            startLetter: 0,
+            startNumber: 10,
+            endLetter: 5,
+            endNumber: 11,
+        },
+        p2Enrage: {
+            startLetter: 0,
+            startNumber: 13,
+            endLetter: 5,
+            endNumber: 13,
+        },
+        p3TankToDI: {
+            startLetter: 2,
+            startNumber: 15,
+            endLetter: 2,
+            endNumber: 15,
+        },
+        p3PaladinUsingDI: {
+            startLetter: 5,
             startNumber: 15,
             endLetter: 5,
             endNumber: 15,
         },
-        p2Spray: {
-            startLetter: 0,
-            startNumber: 17,
-            endLetter: 5,
-            endNumber: 18,
-        },
-        p2Enrage: {
-            startLetter: 0,
-            startNumber: 20,
-            endLetter: 5,
-            endNumber: 20,
-        },
-        p3TankToDI: {
-            startLetter: 2,
-            startNumber: 22,
-            endLetter: 2,
-            endNumber: 22,
-        },
-        p3PaladinUsingDI: {
-            startLetter: 5,
-            startNumber: 22,
-            endLetter: 5,
-            endNumber: 22,
-        },
         p3IcehowlTank: {
             startLetter: 2,
-            startNumber: 24,
+            startNumber: 17,
             endLetter: 2,
-            endNumber: 24,
+            endNumber: 17,
         },
         p3IcehowlTankCD: {
             startLetter: 4,
-            startNumber: 24,
+            startNumber: 17,
             endLetter: 5,
-            endNumber: 24,
+            endNumber: 17,
         },
         p3ArcticBreath: {
             startLetter: 0,
-            startNumber: 26,
+            startNumber: 19,
             endLetter: 5,
-            endNumber: 27,
+            endNumber: 20,
         },
         p3MassiveCrash: {
             startLetter: 0,
-            startNumber: 29,
+            startNumber: 22,
             endLetter: 5,
-            endNumber: 30,
+            endNumber: 23,
         },
         p3MassiveCrashTankCD: {
             startLetter: 0,
-            startNumber: 32,
+            startNumber: 25,
             endLetter: 5,
-            endNumber: 32,
+            endNumber: 25,
         },
         markers: {
             startLetter: 0,
-            startNumber: 34,
+            startNumber: 27,
             endLetter: 5,
-            endNumber: 35,
+            endNumber: 28,
         },
         soulstones: {
             startLetter: 0,
-            startNumber: 37,
+            startNumber: 30,
             endLetter: 5,
-            endNumber: 40,
+            endNumber: 33,
         },
         endingMsgs: {
             startLetter: 0,
-            startNumber: 42,
+            startNumber: 35,
             endLetter: 5,
-            endNumber: 44,
+            endNumber: 37,
         },
     },
     // Lord Jaraxxus
     [633]: {
         base: {
             letter: "B",
-            number: 54,
+            number: 47,
         },
         tank: {
             startLetter: 1,
@@ -930,7 +914,6 @@ function northrendBeasts(sheet, northrendBeastsRange) {
     );
 
     const stompRange = sheet.getRange(northrendBeastsRange.stomp);
-    const impaleRange = sheet.getRange(northrendBeastsRange.impale);
     const sprayRange = sheet.getRange(northrendBeastsRange.p2Spray);
     const arcticBreathRange = sheet.getRange(
         northrendBeastsRange.p3ArcticBreath
@@ -948,6 +931,31 @@ function northrendBeasts(sheet, northrendBeastsRange) {
         { marker: { row: 1, column: 5 }, player: { row: 1, column: 6 } },
         { marker: { row: 2, column: 5 }, player: { row: 2, column: 6 } },
     ];
+
+    /*     const wingBuffetLabels = [
+        { row: 1, column: 2 },
+        { row: 2, column: 2 },
+        { row: 3, column: 2 },
+        { row: 1, column: 5 },
+        { row: 2, column: 5 },
+        { row: 3, column: 5 },
+    ]
+        .map((coord, i) => {
+            const paladin = wingBuffetRange
+                .getCell(coord.row, coord.column)
+                .getValue();
+            const target = wingBuffetRange
+                .getCell(coord.row, coord.column + 1)
+                .getValue();
+
+            if (paladin !== "" && target !== "") {
+                return { label: `BOP #${i + 1}`, value: [paladin, target] };
+            } else {
+                return null;
+            }
+        })
+        .filter((label) => label !== null);
+    wingBuffetLabels.forEach((label) => labels.push(label)); */
 
     const dreadscaleTank = dreadscaleTankRange.getCell(1, 1).getValue();
     const dreadscaleTankCdSource = dreadscaleTankCdRange
@@ -973,20 +981,6 @@ function northrendBeasts(sheet, northrendBeastsRange) {
     ];
     const stompArr = parseAbility(stompRange, stompIndex);
     abilities[stompId] = stompArr;
-
-    const impaleId = 66331;
-    const impaleIndex = [
-        { row: 1, column: 1 },
-        { row: 2, column: 1 },
-        { row: 3, column: 1 },
-        { row: 4, column: 1 },
-        { row: 1, column: 4 },
-        { row: 2, column: 4 },
-        { row: 3, column: 4 },
-        { row: 4, column: 4 },
-    ];
-    const impaleArr = parseAbility(impaleRange, impaleIndex);
-    abilities[impaleId] = impaleArr;
 
     const sprayId = 66901;
     const sprayIndex = [
@@ -1261,7 +1255,7 @@ function anubArak(sheet, anubArakRange) {
 function exportRaidMRT() {
     const sheet = SpreadsheetApp.getActiveSheet();
 
-    const range = sheet.getRange("B2:G6");
+    const range = sheet.getRange("B2:F6");
 
     const mrt = [];
     for (let i = 1; i <= range.getNumRows(); i++) {

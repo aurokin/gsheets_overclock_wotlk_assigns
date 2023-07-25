@@ -2770,3 +2770,23 @@ function algalon(sheet, algalonRange) {
         endingMsgs,
     };
 }
+
+function exportRaidMRT() {
+    const sheet = SpreadsheetApp.getActiveSheet();
+
+    const range = sheet.getRange("B2:F6");
+
+    const mrt = [];
+    for (let i = 1; i <= range.getNumRows(); i++) {
+        for (let j = 1; j <= range.getNumColumns(); j++) {
+            const name = range.getCell(i, j).getValue();
+            mrt.push(`${name} `);
+        }
+        mrt.push("\n");
+    }
+
+    const mrtStr = mrt.join("");
+
+    const outputRange = sheet.getRange("Z51");
+    outputRange.setValue(mrtStr);
+}
