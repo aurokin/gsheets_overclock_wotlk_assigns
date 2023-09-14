@@ -2787,6 +2787,6 @@ function exportRaidMRT() {
 
     const mrtStr = mrt.join("");
 
-    const outputRange = sheet.getRange("Z51");
+    const outputRange = sheet.getRange("Z50");
     outputRange.setValue(mrtStr);
 }

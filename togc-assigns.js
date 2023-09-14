@@ -1,6 +1,6 @@
 const isOverclock = true;
 const discordUrl = isOverclock
-    ? "https://discord.com/api/webhooks/1078949454499024946/ChI3lh-dFDx7T_LoPAAoTVQKIiuevjiTTOO1UC4EXa3RCvDQl1hLblriIEhAGxbHYzbe"
+    ? "https://discord.com/api/webhooks/1148030255215431770/B73V-3bWaV3-QCUzRcMopLfx3PMNX8sYhUQBLAMmM82GiFG_ba34Ji3H7d3-I8Kdj4RW"
     : "https://discord.com/api/webhooks/1078815980437901333/-5AD0V3CFu7x4hwvPzUR85cZ8SPfA9iVyx1nu5M8GEvd5AwygngkBl1yZzckpLneoXwV";
 
 const ranges = {
