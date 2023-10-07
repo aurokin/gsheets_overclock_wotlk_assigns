@@ -162,21 +162,21 @@ function splitThree() {
 }
 
 function splitFour() {
-    analyzeLoot(["D45:G47", "D49:G59"], "A40:Z200", "B198:D300");
+    analyzeLoot(["D45:G47", "D49:G59"], "A40:Z200", "B199:D300");
 }
 
 function splitFive() {
-    analyzeLoot(["K45:N47", "K49:N59"], "A40:Z200", "I198:K300");
+    analyzeLoot(["K45:N47", "K49:N59"], "A40:Z200", "I199:K300");
 }
 
 function splitSix() {
-    analyzeLoot(["R45:N47", "R49:U59"], "A40:Z200", "P198:R300");
+    analyzeLoot(["R45:N47", "R49:U59"], "A40:Z200", "P199:R300");
 }
 
 function analyzeLoot(rosterRangesRaw, lootRangeRaw, outputRangeRaw) {
     const activeSs = SpreadsheetApp.getActiveSpreadsheet();
 
-    const inputSheetRaw = "7/18 Roster";
+    const inputSheetRaw = "8/15 Roster";
     const inputSheet = activeSs.getSheetByName(inputSheetRaw);
 
     const lootSheetRaw = "TOGC Loot";
@@ -275,4 +275,147 @@ function scanForLoot(rosterRanges, lootRange, lootPrefixes, outputRange) {
     outputRange.clearContent();
     outputRange.clearFormat();
     outputRange.setValues(newLoot);
+}
+
+// Survey
+function nameOverride(name) {
+    const nameMap = {
+        ["Bigdumbdkk"]: "Goldzz",
+        ["Owlcapwns/Kidzbopp"]: "Kidzbopp",
+        ["toughf"]: "Toughfclass",
+    };
+
+    return typeof nameMap[name] === "string" ? nameMap[name] : name;
+}
+
+function analyzeSurvey() {
+    const activeSs = SpreadsheetApp.getActiveSpreadsheet();
+
+    const lootSheetRaw = "Final ICC PTR Week";
+    const sheet = activeSs.getSheetByName(lootSheetRaw);
+    const surveyrange = sheet.getRange("A2:H52");
+
+    const data = {};
+
+    for (let row = 1; row <= surveyrange.getNumRows(); row++) {
+        const timestamp = surveyrange.getCell(row, 1).getValue();
+        const player = surveyrange.getCell(row, 2).getValue();
+        if (player != "" && timestamp != "") {
+            const name = nameOverride(player);
+            const mainSurvey = surveyrange.getCell(row, 3).getValue();
+            const ptrNotes = surveyrange.getCell(row, 4).getValue();
+            const splitNotes = surveyrange.getCell(row, 5).getValue();
+            const tuesNotes = surveyrange.getCell(row, 6).getValue();
+            const wedsNotes = surveyrange.getCell(row, 7).getValue();
+            const thursNotes = surveyrange.getCell(row, 8).getValue();
+
+            const playerObj = {
+                name,
+                timestamp,
+                player,
+                mainSurvey,
+                ptrNotes,
+                splitNotes,
+                tuesNotes,
+                wedsNotes,
+                thursNotes,
+            };
+
+            if (typeof data[name] === "object") {
+                // Do Timestamp Comparison
+                data[name] = playerObj;
+            } else {
+                data[name] = playerObj;
+            }
+        }
+    }
+    const dataArr = Object.values(data);
+    console.log(data);
+
+    const determineDay = (dayKey, mainSurvey, dayNotes) => {
+        const available = mainSurvey.includes(dayKey);
+
+        if (available) {
+            if (dayNotes.includes("Absent")) {
+                return "Conflict";
+            } else if (dayNotes.includes("5:00 PM")) {
+                return "5:00 PM - 2:00 AM";
+            } else if (dayNotes.includes("6:00 PM")) {
+                return "6:00 PM - 2:00 AM";
+            } else if (dayNotes.includes("7:00 PM")) {
+                return "7:00 PM - 2:00 AM";
+            } else {
+                return "8:00 PM - 2:00 AM";
+            }
+        } else if (!dayNotes.includes("Absent")) {
+            return "Conflict";
+        } else {
+            return "Absent";
+        }
+    };
+
+    const finalDataArr = dataArr
+        .map((player) => ({
+            ...player,
+            tuesFinal: determineDay(
+                "PTR - Tuesday, Sept 26th  (8:00 PM - 2:00 AM)",
+                player.mainSurvey,
+                player.tuesNotes
+            ),
+            wedsFinal: determineDay(
+                "PTR - Wednesday, Sept 27th  (8:00 PM - 2:00 AM)",
+                player.mainSurvey,
+                player.wedsNotes
+            ),
+            thursFinal: determineDay(
+                "PTR - Thursday, Sept 28th  (8:00 PM - 2:00 AM)",
+                player.mainSurvey,
+                player.thursNotes
+            ),
+            friFinal: player.mainSurvey.includes("Friday") ? "Yes" : "No",
+            satFinal: player.mainSurvey.includes("Saturday") ? "Yes" : "No",
+            sunFinal: player.mainSurvey.includes("Sunday") ? "Yes" : "No",
+        }))
+        .sort((a, b) => {
+            if (a.name !== b.name) {
+                if (a.name > b.name) {
+                    return 1;
+                } else {
+                    return -1;
+                }
+            }
+            return 0;
+        });
+    console.log(finalDataArr);
+
+    const viewSheetRaw = "Final ICC PTR View";
+    const viewSheet = activeSs.getSheetByName(viewSheetRaw);
+    const viewRange = viewSheet.getRange("A2:H52");
+
+    viewRange.clearContent();
+
+    const offset = 2;
+    finalDataArr.forEach((player, playerIndex) => {
+        const playerData = [
+            [
+                player.name,
+                player.tuesFinal,
+                player.wedsFinal,
+                player.thursFinal,
+                player.friFinal,
+                player.satFinal,
+                player.sunFinal,
+            ],
+        ];
+        const playerOffset = playerIndex + offset;
+
+        const baseCode = "A".charCodeAt(0);
+        const newCode = baseCode + playerData[0].length - 1;
+        const offsetLetter = String.fromCharCode(newCode);
+
+        const writeRangeRef = `A${playerOffset}:${offsetLetter}${playerOffset}`;
+        const writeRange = viewSheet.getRange(writeRangeRef);
+        console.log(writeRangeRef, playerData);
+        writeRange.setValues(playerData);
+    });
 }

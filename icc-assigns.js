@@ -28,18 +28,48 @@ const ranges = {
             endLetter: 5,
             endNumber: 16,
         },
-        endingMsgs: {
+        tanksComp: {
             startLetter: 0,
             startNumber: 18,
             endLetter: 5,
-            endNumber: 20,
+            endNumber: 18,
+        },
+        healersComp: {
+            startLetter: 0,
+            startNumber: 20,
+            endLetter: 5,
+            endNumber: 21,
+        },
+        meleeComp: {
+            startLetter: 0,
+            startNumber: 23,
+            endLetter: 5,
+            endNumber: 24,
+        },
+        rangedComp: {
+            startLetter: 0,
+            startNumber: 26,
+            endLetter: 5,
+            endNumber: 27,
+        },
+        endingMsgs: {
+            startLetter: 0,
+            startNumber: 29,
+            endLetter: 5,
+            endNumber: 31,
         },
     },
     // Lady Deathwhisprer
     [846]: {
         base: {
-            letter: "J",
+            letter: "I",
             number: 8,
+        },
+        mindControls: {
+            startLetter: 0,
+            startNumber: 6,
+            endLetter: 5,
+            endNumber: 8,
         },
         frostboltVolley: {
             startLetter: 0,
@@ -61,15 +91,15 @@ const ranges = {
         },
         endingMsgs: {
             startLetter: 0,
-            startNumber: 26,
+            startNumber: 37,
             endLetter: 5,
-            endNumber: 28,
+            endNumber: 39,
         },
     },
     // Gunship
     [847]: {
         base: {
-            letter: "R",
+            letter: "P",
             number: 8,
         },
         markers: {
@@ -86,91 +116,126 @@ const ranges = {
         },
         endingMsgs: {
             startLetter: 0,
-            startNumber: 19,
+            startNumber: 30,
             endLetter: 5,
-            endNumber: 21,
+            endNumber: 32,
         },
     },
     // Saurfang
     [848]: {
         base: {
             letter: "B",
-            number: 45,
+            number: 50,
         },
-        markers: {
+        tanks: {
             startLetter: 0,
-            startNumber: 21,
+            startNumber: 2,
             endLetter: 5,
-            endNumber: 22,
+            endNumber: 2,
         },
-        soulstones: {
+        bloodBeasts: {
             startLetter: 0,
-            startNumber: 24,
+            startNumber: 4,
             endLetter: 5,
-            endNumber: 27,
+            endNumber: 8,
         },
-        endingMsgs: {
-            startLetter: 0,
-            startNumber: 29,
-            endLetter: 5,
-            endNumber: 31,
-        },
-    },
-    // Festergut
-    [849]: {
-        base: {
-            letter: "J",
-            number: 45,
-        },
-        markers: {
-            startLetter: 0,
-            startNumber: 17,
-            endLetter: 5,
-            endNumber: 18,
-        },
-        soulstones: {
-            startLetter: 0,
-            startNumber: 20,
-            endLetter: 5,
-            endNumber: 23,
-        },
-        endingMsgs: {
-            startLetter: 0,
-            startNumber: 25,
-            endLetter: 5,
-            endNumber: 27,
-        },
-    },
-    // Rotface
-    [850]: {
-        base: {
-            letter: "R",
-            number: 45,
-        },
-        markers: {
+        bloodBeastCCs: {
             startLetter: 0,
             startNumber: 10,
             endLetter: 5,
             endNumber: 11,
         },
-        soulstones: {
+        bloodBeastStarfalls: {
             startLetter: 0,
             startNumber: 13,
             endLetter: 5,
-            endNumber: 16,
+            endNumber: 13,
         },
-        endingMsgs: {
+        markHealing: {
             startLetter: 0,
-            startNumber: 18,
+            startNumber: 15,
+            endLetter: 5,
+            endNumber: 17,
+        },
+        innervates: {
+            startLetter: 0,
+            startNumber: 19,
             endLetter: 5,
             endNumber: 20,
         },
+        markers: {
+            startLetter: 0,
+            startNumber: 28,
+            endLetter: 5,
+            endNumber: 29,
+        },
+        soulstones: {
+            startLetter: 0,
+            startNumber: 31,
+            endLetter: 5,
+            endNumber: 34,
+        },
+        endingMsgs: {
+            startLetter: 0,
+            startNumber: 47,
+            endLetter: 5,
+            endNumber: 49,
+        },
     },
-    // Putricide
-    [851]: {
+    // Festergut
+    [849]: {
         base: {
-            letter: "B",
-            number: 90,
+            letter: "I",
+            number: 50,
+        },
+        pungentBlight: {
+            startLetter: 0,
+            startNumber: 9,
+            endLetter: 5,
+            endNumber: 10,
+        },
+        markers: {
+            startLetter: 0,
+            startNumber: 12,
+            endLetter: 5,
+            endNumber: 13,
+        },
+        soulstones: {
+            startLetter: 0,
+            startNumber: 15,
+            endLetter: 5,
+            endNumber: 18,
+        },
+        endingMsgs: {
+            startLetter: 0,
+            startNumber: 31,
+            endLetter: 5,
+            endNumber: 33,
+        },
+    },
+    // Rotface
+    [850]: {
+        base: {
+            letter: "P",
+            number: 50,
+        },
+        starSoakers: {
+            startLetter: 1,
+            startNumber: 4,
+            endLetter: 5,
+            endNumber: 5,
+        },
+        circleSoakers: {
+            startLetter: 1,
+            startNumber: 6,
+            endLetter: 5,
+            endNumber: 7,
+        },
+        slimeSpray: {
+            startLetter: 0,
+            startNumber: 9,
+            endLetter: 5,
+            endNumber: 13,
         },
         markers: {
             startLetter: 0,
@@ -182,107 +247,7 @@ const ranges = {
             startLetter: 0,
             startNumber: 18,
             endLetter: 5,
-            endNumber: 20,
-        },
-        endingMsgs: {
-            startLetter: 0,
-            startNumber: 22,
-            endLetter: 5,
-            endNumber: 24,
-        },
-    },
-    // Council
-    [852]: {
-        base: {
-            letter: "J",
-            number: 90,
-        },
-        markers: {
-            startLetter: 0,
-            startNumber: 23,
-            endLetter: 5,
-            endNumber: 24,
-        },
-        soulstones: {
-            startLetter: 0,
-            startNumber: 26,
-            endLetter: 5,
-            endNumber: 29,
-        },
-        endingMsgs: {
-            startLetter: 0,
-            startNumber: 31,
-            endLetter: 5,
-            endNumber: 33,
-        },
-    },
-    // Blood Queen Lana'thel
-    [853]: {
-        base: {
-            letter: "R",
-            number: 90,
-        },
-        markers: {
-            startLetter: 0,
-            startNumber: 37,
-            endLetter: 5,
-            endNumber: 38,
-        },
-        soulstones: {
-            startLetter: 0,
-            startNumber: 40,
-            endLetter: 5,
-            endNumber: 43,
-        },
-        endingMsgs: {
-            startLetter: 0,
-            startNumber: 45,
-            endLetter: 5,
-            endNumber: 47,
-        },
-    },
-    // Dreamwalker
-    [854]: {
-        base: {
-            letter: "B",
-            number: 147,
-        },
-        markers: {
-            startLetter: 0,
-            startNumber: 11,
-            endLetter: 5,
-            endNumber: 12,
-        },
-        soulstones: {
-            startLetter: 0,
-            startNumber: 14,
-            endLetter: 5,
-            endNumber: 17,
-        },
-        endingMsgs: {
-            startLetter: 0,
-            startNumber: 19,
-            endLetter: 5,
             endNumber: 21,
-        },
-    },
-    // Sindragosa
-    [855]: {
-        base: {
-            letter: "J",
-            number: 147,
-        },
-        markers: {
-            startLetter: 0,
-            startNumber: 26,
-            endLetter: 5,
-            endNumber: 27,
-        },
-        soulstones: {
-            startLetter: 0,
-            startNumber: 29,
-            endLetter: 5,
-            endNumber: 32,
         },
         endingMsgs: {
             startLetter: 0,
@@ -291,29 +256,310 @@ const ranges = {
             endNumber: 36,
         },
     },
-    // Lich King
-    [856]: {
+    // Putricide
+    [851]: {
         base: {
-            letter: "R",
-            number: 147,
+            letter: "B",
+            number: 101,
+        },
+        assigns: {
+            startLetter: 0,
+            startNumber: 2,
+            endLetter: 5,
+            endNumber: 3,
+        },
+        ooze: {
+            startLetter: 0,
+            startNumber: 5,
+            endLetter: 5,
+            endNumber: 6,
+        },
+        mutatedPlague: {
+            startLetter: 0,
+            startNumber: 8,
+            endLetter: 5,
+            endNumber: 11,
         },
         markers: {
+            startLetter: 0,
+            startNumber: 18,
+            endLetter: 5,
+            endNumber: 19,
+        },
+        soulstones: {
+            startLetter: 0,
+            startNumber: 25,
+            endLetter: 5,
+            endNumber: 28,
+        },
+        endingMsgs: {
+            startLetter: 0,
+            startNumber: 31,
+            endLetter: 5,
+            endNumber: 33,
+        },
+    },
+    // Council
+    [852]: {
+        base: {
+            letter: "I",
+            number: 101,
+        },
+        tanks: {
+            startLetter: 0,
+            startNumber: 2,
+            endLetter: 5,
+            endNumber: 2,
+        },
+        topLeft: {
+            startLetter: 2,
+            startNumber: 4,
+            endLetter: 5,
+            endNumber: 4,
+        },
+        topRight: {
+            startLetter: 2,
+            startNumber: 5,
+            endLetter: 5,
+            endNumber: 5,
+        },
+        bottomLeft: {
+            startLetter: 2,
+            startNumber: 6,
+            endLetter: 5,
+            endNumber: 6,
+        },
+        bottomRight: {
+            startLetter: 2,
+            startNumber: 7,
+            endLetter: 5,
+            endNumber: 7,
+        },
+        empoweredShockVortex: {
+            startLetter: 0,
+            startNumber: 23,
+            endLetter: 5,
+            endNumber: 26,
+        },
+        markers: {
+            startLetter: 0,
+            startNumber: 28,
+            endLetter: 5,
+            endNumber: 29,
+        },
+        soulstones: {
+            startLetter: 0,
+            startNumber: 31,
+            endLetter: 5,
+            endNumber: 34,
+        },
+        endingMsgs: {
+            startLetter: 0,
+            startNumber: 47,
+            endLetter: 5,
+            endNumber: 49,
+        },
+    },
+    // Blood Queen Lana'thel
+    [853]: {
+        base: {
+            letter: "P",
+            number: 101,
+        },
+        tanks: {
+            startLetter: 0,
+            startNumber: 2,
+            endLetter: 5,
+            endNumber: 2,
+        },
+        meleeStar: {
+            startLetter: 0,
+            startNumber: 4,
+            endLetter: 5,
+            endNumber: 5,
+        },
+        meleeTriangle: {
+            startLetter: 0,
+            startNumber: 6,
+            endLetter: 5,
+            endNumber: 7,
+        },
+        spots: {
+            startLetter: 0,
+            startNumber: 9,
+            endLetter: 5,
+            endNumber: 17,
+        },
+        bites: {
+            startLetter: 0,
+            startNumber: 18,
+            endLetter: 5,
+            endNumber: 26,
+        },
+        pact: {
+            startLetter: 0,
+            startNumber: 28,
+            endLetter: 5,
+            endNumber: 32,
+        },
+        whirl: {
             startLetter: 0,
             startNumber: 35,
             endLetter: 5,
             endNumber: 36,
         },
-        soulstones: {
+        markers: {
             startLetter: 0,
             startNumber: 38,
             endLetter: 5,
-            endNumber: 41,
+            endNumber: 39,
+        },
+        soulstones: {
+            startLetter: 0,
+            startNumber: 41,
+            endLetter: 5,
+            endNumber: 44,
         },
         endingMsgs: {
             startLetter: 0,
-            startNumber: 43,
+            startNumber: 56,
             endLetter: 5,
-            endNumber: 45,
+            endNumber: 58,
+        },
+    },
+    // Dreamwalker
+    [854]: {
+        base: {
+            letter: "B",
+            number: 161,
+        },
+        assigns: {
+            startLetter: 0,
+            startNumber: 2,
+            endLetter: 5,
+            endNumber: 2,
+        },
+        portals: {
+            startLetter: 0,
+            startNumber: 4,
+            endLetter: 5,
+            endNumber: 6,
+        },
+        markers: {
+            startLetter: 0,
+            startNumber: 8,
+            endLetter: 5,
+            endNumber: 9,
+        },
+        soulstones: {
+            startLetter: 0,
+            startNumber: 11,
+            endLetter: 5,
+            endNumber: 14,
+        },
+        endingMsgs: {
+            startLetter: 0,
+            startNumber: 27,
+            endLetter: 5,
+            endNumber: 29,
+        },
+    },
+    // Sindragosa
+    [855]: {
+        base: {
+            letter: "I",
+            number: 161,
+        },
+        airPhase: {
+            startLetter: 0,
+            startNumber: 2,
+            endLetter: 5,
+            endNumber: 3,
+        },
+        icyGrip: {
+            startLetter: 0,
+            startNumber: 5,
+            endLetter: 5,
+            endNumber: 5,
+        },
+        p3FrostBeacons: {
+            startLetter: 0,
+            startNumber: 7,
+            endLetter: 5,
+            endNumber: 10,
+        },
+        markers: {
+            startLetter: 0,
+            startNumber: 12,
+            endLetter: 5,
+            endNumber: 13,
+        },
+        soulstones: {
+            startLetter: 0,
+            startNumber: 15,
+            endLetter: 5,
+            endNumber: 18,
+        },
+        endingMsgs: {
+            startLetter: 0,
+            startNumber: 31,
+            endLetter: 5,
+            endNumber: 33,
+        },
+    },
+    // Lich King
+    [856]: {
+        base: {
+            letter: "P",
+            number: 161,
+        },
+        tanks: {
+            startLetter: 0,
+            startNumber: 2,
+            endLetter: 5,
+            endNumber: 2,
+        },
+        p1Assigns: {
+            startLetter: 0,
+            startNumber: 4,
+            endLetter: 5,
+            endNumber: 5,
+        },
+        infest: {
+            startLetter: 0,
+            startNumber: 7,
+            endLetter: 5,
+            endNumber: 9,
+        },
+        valkCcs: {
+            startLetter: 0,
+            startNumber: 25,
+            endLetter: 5,
+            endNumber: 27,
+        },
+        soulReaper: {
+            startLetter: 0,
+            startNumber: 32,
+            endLetter: 5,
+            endNumber: 38,
+        },
+        markers: {
+            startLetter: 0,
+            startNumber: 49,
+            endLetter: 5,
+            endNumber: 50,
+        },
+        soulstones: {
+            startLetter: 0,
+            startNumber: 52,
+            endLetter: 5,
+            endNumber: 55,
+        },
+        endingMsgs: {
+            startLetter: 0,
+            startNumber: 57,
+            endLetter: 5,
+            endNumber: 59,
         },
     },
 };
@@ -385,68 +631,68 @@ async function exportICCAssigns() {
     data[gunshipEId] = gunshipData;
     console.log("Finished Gunship Processing");
 
-    // console.log("Starting Saurfang Processing");
-    // const saurfangEId = 848;
-    // const saurfangRange = parseRange(ranges[saurfangEId]);
-    // const saurfangData = saurfang(sheet, saurfangRange);
-    // data[saurfangEId] = saurfangData;
-    // console.log("Finished Saurfang Processing");
+    console.log("Starting Saurfang Processing");
+    const saurfangEId = 848;
+    const saurfangRange = parseRange(ranges[saurfangEId]);
+    const saurfangData = saurfang(sheet, saurfangRange);
+    data[saurfangEId] = saurfangData;
+    console.log("Finished Saurfang Processing");
 
-    // console.log("Starting Festergut Processing");
-    // const festergutEId = 849;
-    // const festergutRange = parseRange(ranges[festergutEId]);
-    // const festergutData = festergut(sheet, festergutRange);
-    // data[festergutEId] = festergutData;
-    // console.log("Finished Festergut Processing");
+    console.log("Starting Festergut Processing");
+    const festergutEId = 849;
+    const festergutRange = parseRange(ranges[festergutEId]);
+    const festergutData = festergut(sheet, festergutRange);
+    data[festergutEId] = festergutData;
+    console.log("Finished Festergut Processing");
 
-    // console.log("Starting Rotface Processing");
-    // const rotfaceEId = 850;
-    // const rotfaceRange = parseRange(ranges[rotfaceEId]);
-    // const rotfaceData = rotface(sheet, rotfaceRange);
-    // data[rotfaceEId] = rotfaceData;
-    // console.log("Finished Rotface Processing");
+    console.log("Starting Rotface Processing");
+    const rotfaceEId = 850;
+    const rotfaceRange = parseRange(ranges[rotfaceEId]);
+    const rotfaceData = rotface(sheet, rotfaceRange);
+    data[rotfaceEId] = rotfaceData;
+    console.log("Finished Rotface Processing");
 
-    // console.log("Starting Professor Putricide Processing");
-    // const putricideEId = 851;
-    // const putricideRange = parseRange(ranges[putricideEId]);
-    // const putricideData = putricide(sheet, putricideRange);
-    // data[putricideEId] = putricideData;
-    // console.log("Finished Professor Putricide Processing");
+    console.log("Starting Professor Putricide Processing");
+    const putricideEId = 851;
+    const putricideRange = parseRange(ranges[putricideEId]);
+    const putricideData = putricide(sheet, putricideRange);
+    data[putricideEId] = putricideData;
+    console.log("Finished Professor Putricide Processing");
 
-    // console.log("Starting Blood Council Processing");
-    // const councilEId = 852;
-    // const councilRange = parseRange(ranges[councilEId]);
-    // const councilData = council(sheet, councilRange);
-    // data[councilEId] = councilData;
-    // console.log("Finished Blood Council Processing");
+    console.log("Starting Blood Council Processing");
+    const councilEId = 852;
+    const councilRange = parseRange(ranges[councilEId]);
+    const councilData = council(sheet, councilRange);
+    data[councilEId] = councilData;
+    console.log("Finished Blood Council Processing");
 
-    // console.log("Starting Lana'thel Processing");
-    // const lanathelEId = 853;
-    // const lanathelRange = parseRange(ranges[lanathelEId]);
-    // const lanathelData = lanathel(sheet, lanathelRange);
-    // data[lanathelEId] = lanathelData;
-    // console.log("Finished Lana'thel Processing");
+    console.log("Starting Lana'thel Processing");
+    const lanathelEId = 853;
+    const lanathelRange = parseRange(ranges[lanathelEId]);
+    const lanathelData = lanathel(sheet, lanathelRange);
+    data[lanathelEId] = lanathelData;
+    console.log("Finished Lana'thel Processing");
 
-    // console.log("Starting Dreamwalker Processing");
-    // const dreamwalkerEId = 854;
-    // const dreamwalkerRange = parseRange(ranges[dreamwalkerEId]);
-    // const dreamwalkerData = dreamwalker(sheet, dreamwalkerRange);
-    // data[dreamwalkerEId] = dreamwalkerData;
-    // console.log("Finished Dreamwalker Processing");
+    console.log("Starting Dreamwalker Processing");
+    const dreamwalkerEId = 854;
+    const dreamwalkerRange = parseRange(ranges[dreamwalkerEId]);
+    const dreamwalkerData = dreamwalker(sheet, dreamwalkerRange);
+    data[dreamwalkerEId] = dreamwalkerData;
+    console.log("Finished Dreamwalker Processing");
 
-    // console.log("Starting Sindragosa Processing");
-    // const sindragosaEId = 855;
-    // const sindragosaRange = parseRange(ranges[sindragosaEId]);
-    // const sindragosaData = sindragosa(sheet, sindragosaRange);
-    // data[sindragosaEId] = sindragosaData;
-    // console.log("Finished Sindragosa Processing");
+    console.log("Starting Sindragosa Processing");
+    const sindragosaEId = 855;
+    const sindragosaRange = parseRange(ranges[sindragosaEId]);
+    const sindragosaData = sindragosa(sheet, sindragosaRange);
+    data[sindragosaEId] = sindragosaData;
+    console.log("Finished Sindragosa Processing");
 
-    // console.log("Starting Lich King Processing");
-    // const lichKingEId = 856;
-    // const lichKingRange = parseRange(ranges[lichKingEId]);
-    // const lichKingData = lichKing(sheet, lichKingRange);
-    // data[lichKingEId] = lichKingData;
-    // console.log("Finished Lich King Processing");
+    console.log("Starting Lich King Processing");
+    const lichKingEId = 856;
+    const lichKingRange = parseRange(ranges[lichKingEId]);
+    const lichKingData = lichKing(sheet, lichKingRange);
+    data[lichKingEId] = lichKingData;
+    console.log("Finished Lich King Processing");
 
     console.log("Starting General Data Processing");
     for (const property in data) {
@@ -528,6 +774,9 @@ const cooldownsMap = {
     ["IBF"]: 48792,
     ["VB"]: 55233,
     ["AMS"]: 48707,
+    ["Starfall"]: 53201,
+    ["Typhoon"]: 61384,
+    ["Shockwave"]: 46968,
 };
 
 const markersMap = {
@@ -835,6 +1084,7 @@ function deathwhisprer(sheet, deathwhisprerRange) {
     const soulstonesRange = sheet.getRange(deathwhisprerRange.soulstones);
     const endingMsgsRange = sheet.getRange(deathwhisprerRange.endingMsgs);
 
+    const mindControlsRange = sheet.getRange(deathwhisprerRange.mindControls);
     const frostboltVolleyRange = sheet.getRange(
         deathwhisprerRange.frostboltVolley
     );
@@ -862,6 +1112,10 @@ function deathwhisprer(sheet, deathwhisprerRange) {
         frostboltVolleyIndex
     );
     abilities[frostboltVolleyId] = frostboltVolleyArr;
+
+    specifics["star"] = mindControlsRange.getCell(1, 2).getValue();
+    specifics["circle"] = mindControlsRange.getCell(2, 2).getValue();
+    specifics["triangle"] = mindControlsRange.getCell(3, 2).getValue();
 
     const markers = parseMarkers(markersRange, markersIndex);
     const soulstones = parseSoulstones(soulstonesRange);
@@ -920,6 +1174,11 @@ function saurfang(sheet, saurfangRange) {
     const soulstonesRange = sheet.getRange(saurfangRange.soulstones);
     const endingMsgsRange = sheet.getRange(saurfangRange.endingMsgs);
 
+    const tanksRange = sheet.getRange(saurfangRange.tanks);
+    const bloodBeastStarfallRange = sheet.getRange(
+        saurfangRange.bloodBeastStarfalls
+    );
+
     const markersIndex = [
         { marker: { row: 1, column: 1 }, player: { row: 1, column: 2 } },
         { marker: { row: 2, column: 1 }, player: { row: 2, column: 2 } },
@@ -928,6 +1187,25 @@ function saurfang(sheet, saurfangRange) {
         { marker: { row: 1, column: 5 }, player: { row: 1, column: 6 } },
         { marker: { row: 2, column: 5 }, player: { row: 2, column: 6 } },
     ];
+
+    // CCs
+    // Starfalls
+    const bloodBeastStarfallId = 72172;
+    const bloodBeastStarfallIndex = [
+        { row: 1, column: 1 },
+        { row: 1, column: 4 },
+    ];
+    const bloodBeastStarfallArr = parseAbility(
+        bloodBeastStarfallRange,
+        bloodBeastStarfallIndex
+    );
+    abilities[bloodBeastStarfallId] = bloodBeastStarfallArr;
+
+    // Tanks
+    specifics["tankOne"] = tanksRange.getCell(1, 2).getValue();
+    specifics["tankTwo"] = tanksRange.getCell(1, 4).getValue();
+    // BOPs
+    // Labels
 
     const markers = parseMarkers(markersRange, markersIndex);
     const soulstones = parseSoulstones(soulstonesRange);
@@ -952,6 +1230,22 @@ function festergut(sheet, festergutRange) {
     const markersRange = sheet.getRange(festergutRange.markers);
     const soulstonesRange = sheet.getRange(festergutRange.soulstones);
     const endingMsgsRange = sheet.getRange(festergutRange.endingMsgs);
+
+    const pungentBlightRange = sheet.getRange(festergutRange.pungentBlight);
+
+    // 69195 - Pugent Blight
+    const pungentBlightId = 72905;
+    const pungentBlightIndex = [
+        { row: 1, column: 1 },
+        { row: 2, column: 1 },
+        { row: 1, column: 4 },
+        { row: 2, column: 4 },
+    ];
+    const pungentBlightArr = parseAbility(
+        pungentBlightRange,
+        pungentBlightIndex
+    );
+    abilities[pungentBlightId] = pungentBlightArr;
 
     const markersIndex = [
         { marker: { row: 1, column: 1 }, player: { row: 1, column: 2 } },
@@ -986,6 +1280,25 @@ function rotface(sheet, rotfaceRange) {
     const soulstonesRange = sheet.getRange(rotfaceRange.soulstones);
     const endingMsgsRange = sheet.getRange(rotfaceRange.endingMsgs);
 
+    const slimeSprayRange = sheet.getRange(rotfaceRange.slimeSpray);
+
+    // 69508 - Slime Spray
+    const slimeSprayId = 69508;
+    const slimeSprayIndex = [
+        { row: 1, column: 1 },
+        { row: 2, column: 1 },
+        { row: 3, column: 1 },
+        { row: 4, column: 1 },
+        { row: 5, column: 1 },
+        { row: 1, column: 4 },
+        { row: 2, column: 4 },
+        { row: 3, column: 4 },
+        { row: 4, column: 4 },
+        { row: 5, column: 4 },
+    ];
+    const slimeSprayArr = parseAbility(slimeSprayRange, slimeSprayIndex);
+    abilities[slimeSprayId] = slimeSprayArr;
+
     const markersIndex = [
         { marker: { row: 1, column: 1 }, player: { row: 1, column: 2 } },
         { marker: { row: 2, column: 1 }, player: { row: 2, column: 2 } },
@@ -1019,6 +1332,9 @@ function putricide(sheet, putricideRange) {
     const soulstonesRange = sheet.getRange(putricideRange.soulstones);
     const endingMsgsRange = sheet.getRange(putricideRange.endingMsgs);
 
+    const assignsRange = sheet.getRange(putricideRange.assigns);
+    const mutatedPlagueRange = sheet.getRange(putricideRange.mutatedPlague);
+
     const markersIndex = [
         { marker: { row: 1, column: 1 }, player: { row: 1, column: 2 } },
         { marker: { row: 2, column: 1 }, player: { row: 2, column: 2 } },
@@ -1027,6 +1343,26 @@ function putricide(sheet, putricideRange) {
         { marker: { row: 1, column: 5 }, player: { row: 1, column: 6 } },
         { marker: { row: 2, column: 5 }, player: { row: 2, column: 6 } },
     ];
+
+    // 72451 - Mutated Plague
+    const mutatedPlagueId = 72451;
+    const mutatedPlagueIndex = [
+        { row: 1, column: 1 },
+        { row: 2, column: 1 },
+        { row: 3, column: 1 },
+        { row: 4, column: 1 },
+        { row: 1, column: 4 },
+        { row: 2, column: 4 },
+        { row: 3, column: 4 },
+        { row: 4, column: 4 },
+    ];
+    const mutatedPlagueArr = parseAbility(
+        mutatedPlagueRange,
+        mutatedPlagueIndex
+    );
+    abilities[mutatedPlagueId] = mutatedPlagueArr;
+
+    specifics["plagueSoak"] = assignsRange.getCell(2, 2).getValue();
 
     const markers = parseMarkers(markersRange, markersIndex);
     const soulstones = parseSoulstones(soulstonesRange);
@@ -1052,6 +1388,10 @@ function council(sheet, councilRange) {
     const soulstonesRange = sheet.getRange(councilRange.soulstones);
     const endingMsgsRange = sheet.getRange(councilRange.endingMsgs);
 
+    const empoweredShockVortexRange = sheet.getRange(
+        councilRange.empoweredShockVortex
+    );
+
     const markersIndex = [
         { marker: { row: 1, column: 1 }, player: { row: 1, column: 2 } },
         { marker: { row: 2, column: 1 }, player: { row: 2, column: 2 } },
@@ -1060,6 +1400,24 @@ function council(sheet, councilRange) {
         { marker: { row: 1, column: 5 }, player: { row: 1, column: 6 } },
         { marker: { row: 2, column: 5 }, player: { row: 2, column: 6 } },
     ];
+
+    // 72039 - Empowered Shock Vortex
+    const empoweredShockVortexId = 72039;
+    const empoweredShockVortexIndex = [
+        { row: 1, column: 1 },
+        { row: 2, column: 1 },
+        { row: 3, column: 1 },
+        { row: 4, column: 1 },
+        { row: 1, column: 4 },
+        { row: 2, column: 4 },
+        { row: 3, column: 4 },
+        { row: 4, column: 4 },
+    ];
+    const empoweredShockVortexArr = parseAbility(
+        empoweredShockVortexRange,
+        empoweredShockVortexIndex
+    );
+    abilities[empoweredShockVortexId] = empoweredShockVortexArr;
 
     const markers = parseMarkers(markersRange, markersIndex);
     const soulstones = parseSoulstones(soulstonesRange);
@@ -1085,6 +1443,10 @@ function lanathel(sheet, lanathelRange) {
     const soulstonesRange = sheet.getRange(lanathelRange.soulstones);
     const endingMsgsRange = sheet.getRange(lanathelRange.endingMsgs);
 
+    const bitesRange = sheet.getRange(lanathelRange.bites);
+    const pactRange = sheet.getRange(lanathelRange.pact);
+    const whirlRange = sheet.getRange(lanathelRange.whirl);
+
     const markersIndex = [
         { marker: { row: 1, column: 1 }, player: { row: 1, column: 2 } },
         { marker: { row: 2, column: 1 }, player: { row: 2, column: 2 } },
@@ -1093,6 +1455,72 @@ function lanathel(sheet, lanathelRange) {
         { marker: { row: 1, column: 5 }, player: { row: 1, column: 6 } },
         { marker: { row: 2, column: 5 }, player: { row: 2, column: 6 } },
     ];
+
+    // Bites
+    const bitesId = "bites";
+    const bitesIndex = [
+        { row: 1, column: 2 },
+        { row: 2, column: 2 },
+        { row: 3, column: 2 },
+        { row: 4, column: 2 },
+        { row: 4, column: 2 },
+        { row: 5, column: 2 },
+        { row: 6, column: 2 },
+        { row: 7, column: 2 },
+        { row: 8, column: 2 },
+        { row: 9, column: 2 },
+        { row: 1, column: 4 },
+        { row: 2, column: 4 },
+        { row: 3, column: 4 },
+        { row: 4, column: 4 },
+        { row: 5, column: 4 },
+        { row: 6, column: 4 },
+        { row: 7, column: 4 },
+        { row: 8, column: 4 },
+        { row: 9, column: 4 },
+        { row: 1, column: 6 },
+        { row: 2, column: 6 },
+        { row: 3, column: 6 },
+        { row: 4, column: 6 },
+        { row: 5, column: 6 },
+        { row: 6, column: 6 },
+        { row: 7, column: 6 },
+    ];
+    const bitesArr = bitesIndex.map((index) =>
+        bitesRange.getCell(index.row, index.column).getValue()
+    );
+    specifics[bitesId] = bitesArr;
+
+    // 71336 - Pact of the Darkfallen
+    const pactOfTheDarkfallenId = 71336;
+    const pactOfTheDarkfallenIndex = [
+        { row: 1, column: 1 },
+        { row: 2, column: 1 },
+        { row: 3, column: 1 },
+        { row: 4, column: 1 },
+        { row: 5, column: 1 },
+        { row: 1, column: 4 },
+        { row: 2, column: 4 },
+        { row: 3, column: 4 },
+        { row: 4, column: 4 },
+        { row: 5, column: 4 },
+    ];
+    const pactOfTheDarkfallenArr = parseAbility(
+        pactRange,
+        pactOfTheDarkfallenIndex
+    );
+    abilities[pactOfTheDarkfallenId] = pactOfTheDarkfallenArr;
+
+    // 71772 - Bloodbolt Whirl
+    const bloodboltWhirlId = 71772;
+    const bloodboltWhirlIndex = [
+        { row: 1, column: 1 },
+        { row: 2, column: 1 },
+        { row: 1, column: 4 },
+        { row: 2, column: 4 },
+    ];
+    const bloodboltWhirlArr = parseAbility(whirlRange, bloodboltWhirlIndex);
+    abilities[bloodboltWhirlId] = bloodboltWhirlArr;
 
     const markers = parseMarkers(markersRange, markersIndex);
     const soulstones = parseSoulstones(soulstonesRange);
@@ -1118,6 +1546,8 @@ function dreamwalker(sheet, dreamwalkerRange) {
     const soulstonesRange = sheet.getRange(dreamwalkerRange.soulstones);
     const endingMsgsRange = sheet.getRange(dreamwalkerRange.endingMsgs);
 
+    const assignsRange = sheet.getRange(dreamwalkerRange.assigns);
+
     const markersIndex = [
         { marker: { row: 1, column: 1 }, player: { row: 1, column: 2 } },
         { marker: { row: 2, column: 1 }, player: { row: 2, column: 2 } },
@@ -1126,6 +1556,8 @@ function dreamwalker(sheet, dreamwalkerRange) {
         { marker: { row: 1, column: 5 }, player: { row: 1, column: 6 } },
         { marker: { row: 2, column: 5 }, player: { row: 2, column: 6 } },
     ];
+
+    specifics["gsOne"] = assignsRange.getCell(1, 2).getValue();
 
     const markers = parseMarkers(markersRange, markersIndex);
     const soulstones = parseSoulstones(soulstonesRange);
@@ -1150,6 +1582,45 @@ function sindragosa(sheet, sindragosaRange) {
     const markersRange = sheet.getRange(sindragosaRange.markers);
     const soulstonesRange = sheet.getRange(sindragosaRange.soulstones);
     const endingMsgsRange = sheet.getRange(sindragosaRange.endingMsgs);
+
+    const airPhaseRange = sheet.getRange(sindragosaRange.airPhase);
+    const icyGripRange = sheet.getRange(sindragosaRange.icyGrip);
+    const frostBeaconRange = sheet.getRange(sindragosaRange.p3FrostBeacons);
+
+    // 12345 - Air Phase (Fake ID)
+    const airPhaseId = 12345;
+    const airPhaseIndex = [
+        { row: 1, column: 1 },
+        { row: 2, column: 1 },
+        { row: 1, column: 4 },
+        { row: 2, column: 4 },
+    ];
+    const airPhaseArr = parseAbility(airPhaseRange, airPhaseIndex);
+    abilities[airPhaseId] = airPhaseArr;
+
+    // 70117 - Icy Grip
+    const icyGripId = 70117;
+    const icyGripIndex = [
+        { row: 1, column: 1 },
+        { row: 1, column: 4 },
+    ];
+    const icyGripArr = parseAbility(icyGripRange, icyGripIndex);
+    abilities[icyGripId] = icyGripArr;
+
+    // 69712 - Frost Beacon
+    const frostBeaconId = 69712;
+    const frostBeaconIndex = [
+        { row: 1, column: 1 },
+        { row: 2, column: 1 },
+        { row: 3, column: 1 },
+        { row: 4, column: 1 },
+        { row: 1, column: 4 },
+        { row: 2, column: 4 },
+        { row: 3, column: 4 },
+        { row: 4, column: 4 },
+    ];
+    const frostBeaconArr = parseAbility(frostBeaconRange, frostBeaconIndex);
+    abilities[frostBeaconId] = frostBeaconArr;
 
     const markersIndex = [
         { marker: { row: 1, column: 1 }, player: { row: 1, column: 2 } },
@@ -1184,6 +1655,11 @@ function lichKing(sheet, lichKingRange) {
     const soulstonesRange = sheet.getRange(lichKingRange.soulstones);
     const endingMsgsRange = sheet.getRange(lichKingRange.endingMsgs);
 
+    const p1AssignsRange = sheet.getRange(lichKingRange.p1Assigns);
+    const valkCcsRange = sheet.getRange(lichKingRange.valkCcs);
+    const infestRange = sheet.getRange(lichKingRange.infest);
+    const soulReaperRange = sheet.getRange(lichKingRange.soulReaper);
+
     const markersIndex = [
         { marker: { row: 1, column: 1 }, player: { row: 1, column: 2 } },
         { marker: { row: 2, column: 1 }, player: { row: 2, column: 2 } },
@@ -1192,6 +1668,87 @@ function lichKing(sheet, lichKingRange) {
         { marker: { row: 1, column: 5 }, player: { row: 1, column: 6 } },
         { marker: { row: 2, column: 5 }, player: { row: 2, column: 6 } },
     ];
+
+    specifics["p2Leader"] = p1AssignsRange.getCell(2, 2).getValue();
+    specifics["discPriest"] = p1AssignsRange.getCell(2, 4).getValue();
+
+    // 70541 - Infest
+    const infestId = 70541;
+    const infestIndex = [
+        { row: 1, column: 1 },
+        { row: 2, column: 1 },
+        { row: 3, column: 1 },
+        { row: 1, column: 4 },
+        { row: 2, column: 4 },
+        { row: 3, column: 4 },
+    ];
+    const infestArr = parseAbility(infestRange, infestIndex);
+    abilities[infestId] = infestArr;
+
+    // 70541 - Soul Reaper
+    const soulReaperId = 69409;
+    const soulReaperIndex = [
+        { row: 1, column: 1 },
+        { row: 2, column: 1 },
+        { row: 3, column: 1 },
+        { row: 4, column: 1 },
+        { row: 5, column: 1 },
+        { row: 6, column: 1 },
+        { row: 7, column: 1 },
+        { row: 1, column: 4 },
+        { row: 2, column: 4 },
+        { row: 3, column: 4 },
+        { row: 4, column: 4 },
+        { row: 5, column: 4 },
+        { row: 6, column: 4 },
+        { row: 7, column: 4 },
+    ];
+    const soulReaperArr = parseAbility(soulReaperRange, soulReaperIndex);
+    abilities[soulReaperId] = soulReaperArr;
+
+    specifics["star"] = [
+        valkCcsRange.getCell(1, 2).getValue(),
+        valkCcsRange.getCell(1, 3).getValue(),
+    ];
+    specifics["circle"] = [
+        valkCcsRange.getCell(2, 2).getValue(),
+        valkCcsRange.getCell(2, 3).getValue(),
+    ];
+    specifics["triangle"] = [
+        valkCcsRange.getCell(3, 2).getValue(),
+        valkCcsRange.getCell(3, 3).getValue(),
+    ];
+
+    addLabelIfPresent(
+        "Star 1st Stun",
+        [valkCcsRange.getCell(1, 2).getValue()],
+        labels
+    );
+    addLabelIfPresent(
+        "Star 2nd Stun",
+        [valkCcsRange.getCell(1, 3).getValue()],
+        labels
+    );
+    addLabelIfPresent(
+        "Circle 1st Stun",
+        [valkCcsRange.getCell(2, 2).getValue()],
+        labels
+    );
+    addLabelIfPresent(
+        "Circle 2nd Stun",
+        [valkCcsRange.getCell(2, 3).getValue()],
+        labels
+    );
+    addLabelIfPresent(
+        "Triangle 1st Stun",
+        [valkCcsRange.getCell(3, 2).getValue()],
+        labels
+    );
+    addLabelIfPresent(
+        "Triangle 2nd Stun",
+        [valkCcsRange.getCell(3, 3).getValue()],
+        labels
+    );
 
     const markers = parseMarkers(markersRange, markersIndex);
     const soulstones = parseSoulstones(soulstonesRange);
