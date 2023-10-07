@@ -419,3 +419,119 @@ function analyzeSurvey() {
         writeRange.setValues(playerData);
     });
 }
+
+function analyzeDay1Survey() {
+    const activeSs = SpreadsheetApp.getActiveSpreadsheet();
+
+    const day1SheetRaw = "ICC Week Availability";
+    const sheet = activeSs.getSheetByName(day1SheetRaw);
+    const surveyrange = sheet.getRange("A2:H52");
+
+    const data = {};
+
+    for (let row = 1; row <= surveyrange.getNumRows(); row++) {
+        const timestamp = surveyrange.getCell(row, 1).getValue();
+        const player = surveyrange.getCell(row, 2).getValue();
+        if (player != "" && timestamp != "") {
+            const name = nameOverride(player);
+            const mainSurvey = surveyrange.getCell(row, 3).getValue();
+            const dayOneStart = surveyrange.getCell(row, 4).getValue();
+
+            const playerObj = {
+                name,
+                timestamp,
+                player,
+                mainSurvey,
+                dayOneStart,
+            };
+
+            if (typeof data[name] === "object") {
+                // Do Timestamp Comparison
+                data[name] = playerObj;
+            } else {
+                data[name] = playerObj;
+            }
+        }
+    }
+    const dataArr = Object.values(data);
+    console.log(data);
+
+    const availableForDay = (mainSurvey, key) => {
+        return mainSurvey.includes(key) ? "Yes" : "No";
+    };
+
+    const dayOneCheck = (mainSurvey, key, dayOneStart) => {
+        if (mainSurvey.includes(key)) {
+            if (dayOneStart.includes("3:00")) {
+                return "3:00";
+            } else if (dayOneStart.includes("4:00")) {
+                return "4:00";
+            } else if (dayOneStart.includes("5:00")) {
+                return "5:00";
+            } else if (dayOneStart.includes("6:00")) {
+                return "6:00";
+            } else if (dayOneStart.includes("7:00")) {
+                return "7:00";
+            } else if (dayOneStart.includes("8:00")) {
+                return "8:00";
+            }
+        } else {
+            return "Absent";
+        }
+    };
+
+    const finalDataArr = dataArr
+        .map((player) => ({
+            ...player,
+            tuesFinal: availableForDay(player.mainSurvey, "Tuesday"),
+            wedsFinal: availableForDay(player.mainSurvey, "Wednesday"),
+            thursFinal: dayOneCheck(
+                player.mainSurvey,
+                "Thursday",
+                player.dayOneStart
+            ),
+            friFinal: availableForDay(player.mainSurvey, "Friday"),
+            monFinal: availableForDay(player.mainSurvey, "Monday"),
+        }))
+        .sort((a, b) => {
+            if (a.name !== b.name) {
+                if (a.name > b.name) {
+                    return 1;
+                } else {
+                    return -1;
+                }
+            }
+            return 0;
+        });
+    console.log(finalDataArr);
+
+    const viewSheetRaw = "ICC Week One View";
+    const viewSheet = activeSs.getSheetByName(viewSheetRaw);
+    const viewRange = viewSheet.getRange("A2:H52");
+
+    viewRange.clearContent();
+
+    const offset = 2;
+    finalDataArr.forEach((player, playerIndex) => {
+        const playerData = [
+            [
+                player.name,
+                player.tuesFinal,
+                player.wedsFinal,
+                player.thursFinal,
+                player.friFinal,
+                player.monFinal,
+            ],
+        ];
+        const playerOffset = playerIndex + offset;
+
+        const baseCode = "A".charCodeAt(0);
+        const newCode = baseCode + playerData[0].length - 1;
+        const offsetLetter = String.fromCharCode(newCode);
+
+        const writeRangeRef = `A${playerOffset}:${offsetLetter}${playerOffset}`;
+        const writeRange = viewSheet.getRange(writeRangeRef);
+        console.log(writeRangeRef, playerData);
+        writeRange.setValues(playerData);
+    });
+}
