@@ -535,3 +535,100 @@ function analyzeDay1Survey() {
         writeRange.setValues(playerData);
     });
 }
+
+function analyzeClassRepData() {
+    const activeSs = SpreadsheetApp.getActiveSpreadsheet();
+    const day1SheetRaw = "Class Rep Data ICC";
+    const sheet = activeSs.getSheetByName(day1SheetRaw);
+    const dataRange = sheet.getRange("A2:H361");
+
+    const data = {};
+    for (let row = 1; row <= dataRange.getNumRows(); row++) {
+        const itemName = dataRange.getCell(row, 5).getValue().trim();
+        const dpsGainStr = dataRange.getCell(row, 6).getValue();
+        const spec = dataRange.getCell(row, 7).getValue();
+
+        const dpsGain = Number.parseInt(dpsGainStr);
+
+        const item = {
+            itemName,
+            dpsGain,
+            spec,
+        };
+
+        if (typeof data[itemName] === "undefined") {
+            data[itemName] = item;
+        } else if (data[itemName].dpsGain < dpsGain) {
+            data[itemName] = item;
+        }
+    }
+
+    console.log(data);
+    const dataArr = [];
+    for (const [key, value] of Object.entries(data)) {
+        dataArr.push(value);
+    }
+    const finalDataArr = dataArr.sort((a, b) => {
+        if (a.itemName !== b.itemName) {
+            if (a.itemName > b.itemName) {
+                return 1;
+            } else {
+                return -1;
+            }
+        }
+        return 0;
+    });
+
+    const viewSheetRaw = "Optimized Class Rep Data";
+    const viewSheet = activeSs.getSheetByName(viewSheetRaw);
+    const viewRange = viewSheet.getRange("A2:C361");
+
+    viewRange.clearContent();
+
+    const offset = 2;
+    finalDataArr.forEach((item, itemIndex) => {
+        const itemData = [[item.itemName, item.dpsGain, item.spec]];
+        const itemOffset = itemIndex + offset;
+
+        const baseCode = "A".charCodeAt(0);
+        const newCode = baseCode + itemData[0].length - 1;
+        const offsetLetter = String.fromCharCode(newCode);
+
+        const writeRangeRef = `A${itemOffset}:${offsetLetter}${itemOffset}`;
+        const writeRange = viewSheet.getRange(writeRangeRef);
+        console.log(writeRangeRef, itemData);
+        writeRange.setValues(itemData);
+    });
+}
+
+function duplicateChecker() {
+    const activeSs = SpreadsheetApp.getActiveSpreadsheet();
+    const day1SheetRaw = "12/5 Rosters";
+    const sheet = activeSs.getSheetByName(day1SheetRaw);
+
+    const names = {};
+    const values = ["D16:G30", "K16:N30", "R16:U30", "D45:G59", "K45:N59"]
+        .map((range) => sheet.getRange(range))
+        .forEach((range) => {
+            for (let row = 1; row <= range.getNumRows(); row++) {
+                for (let col = 1; col <= range.getNumColumns(); col++) {
+                    const name = range.getCell(row, col).getValue().trim();
+
+                    if (name && name.length > 0) {
+                        if (typeof names[name] !== "undefined") {
+                            names[name]++;
+                        } else {
+                            names[name] = 1;
+                        }
+                    }
+                }
+            }
+        });
+
+    const exclusions = ["Physical DPS", "Caster DPS", "Stormyeyes"];
+    for (const [key, value] of Object.entries(names)) {
+        if (value > 1 && !exclusions.includes(key)) {
+            console.log(`${key}: ${value}`);
+        }
+    }
+}

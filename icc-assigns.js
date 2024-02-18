@@ -71,6 +71,12 @@ const ranges = {
             endLetter: 5,
             endNumber: 8,
         },
+        grips: {
+            startLetter: 0,
+            startNumber: 10,
+            endLetter: 5,
+            endNumber: 12,
+        },
         frostboltVolley: {
             startLetter: 0,
             startNumber: 14,
@@ -101,6 +107,12 @@ const ranges = {
         base: {
             letter: "P",
             number: 8,
+        },
+        cannons: {
+            startLetter: 0,
+            startNumber: 2,
+            endLetter: 5,
+            endNumber: 3,
         },
         markers: {
             startLetter: 0,
@@ -133,53 +145,47 @@ const ranges = {
             endLetter: 5,
             endNumber: 2,
         },
-        bloodBeasts: {
+        bloodBeastsCCs: {
             startLetter: 0,
             startNumber: 4,
             endLetter: 5,
-            endNumber: 8,
-        },
-        bloodBeastCCs: {
-            startLetter: 0,
-            startNumber: 10,
-            endLetter: 5,
-            endNumber: 11,
+            endNumber: 5,
         },
         bloodBeastStarfalls: {
             startLetter: 0,
-            startNumber: 13,
+            startNumber: 7,
             endLetter: 5,
-            endNumber: 13,
+            endNumber: 7,
         },
         markHealing: {
             startLetter: 0,
-            startNumber: 15,
+            startNumber: 9,
             endLetter: 5,
-            endNumber: 17,
+            endNumber: 11,
         },
         innervates: {
             startLetter: 0,
-            startNumber: 19,
+            startNumber: 13,
             endLetter: 5,
-            endNumber: 20,
+            endNumber: 14,
         },
         markers: {
             startLetter: 0,
-            startNumber: 28,
+            startNumber: 22,
             endLetter: 5,
-            endNumber: 29,
+            endNumber: 23,
         },
         soulstones: {
             startLetter: 0,
-            startNumber: 31,
+            startNumber: 25,
             endLetter: 5,
-            endNumber: 34,
+            endNumber: 28,
         },
         endingMsgs: {
             startLetter: 0,
-            startNumber: 47,
+            startNumber: 41,
             endLetter: 5,
-            endNumber: 49,
+            endNumber: 43,
         },
     },
     // Festergut
@@ -192,25 +198,31 @@ const ranges = {
             startLetter: 0,
             startNumber: 9,
             endLetter: 5,
-            endNumber: 10,
+            endNumber: 9,
         },
-        markers: {
+        sporeExplosion: {
             startLetter: 0,
-            startNumber: 12,
+            startNumber: 11,
             endLetter: 5,
             endNumber: 13,
         },
-        soulstones: {
+        markers: {
             startLetter: 0,
             startNumber: 15,
             endLetter: 5,
-            endNumber: 18,
+            endNumber: 16,
+        },
+        soulstones: {
+            startLetter: 0,
+            startNumber: 18,
+            endLetter: 5,
+            endNumber: 21,
         },
         endingMsgs: {
             startLetter: 0,
-            startNumber: 31,
+            startNumber: 34,
             endLetter: 5,
-            endNumber: 33,
+            endNumber: 36,
         },
     },
     // Rotface
@@ -280,23 +292,29 @@ const ranges = {
             endLetter: 5,
             endNumber: 11,
         },
+        mutatedPlagueTanks: {
+            startLetter: 0,
+            startNumber: 13,
+            endLetter: 5,
+            endNumber: 17,
+        },
         markers: {
             startLetter: 0,
-            startNumber: 18,
+            startNumber: 19,
             endLetter: 5,
-            endNumber: 19,
+            endNumber: 20,
         },
         soulstones: {
             startLetter: 0,
-            startNumber: 25,
+            startNumber: 22,
             endLetter: 5,
-            endNumber: 28,
+            endNumber: 25,
         },
         endingMsgs: {
             startLetter: 0,
-            startNumber: 31,
+            startNumber: 38,
             endLetter: 5,
-            endNumber: 33,
+            endNumber: 40,
         },
     },
     // Council
@@ -311,53 +329,29 @@ const ranges = {
             endLetter: 5,
             endNumber: 2,
         },
-        topLeft: {
-            startLetter: 2,
-            startNumber: 4,
-            endLetter: 5,
-            endNumber: 4,
-        },
-        topRight: {
-            startLetter: 2,
-            startNumber: 5,
-            endLetter: 5,
-            endNumber: 5,
-        },
-        bottomLeft: {
-            startLetter: 2,
-            startNumber: 6,
-            endLetter: 5,
-            endNumber: 6,
-        },
-        bottomRight: {
-            startLetter: 2,
-            startNumber: 7,
-            endLetter: 5,
-            endNumber: 7,
-        },
         empoweredShockVortex: {
             startLetter: 0,
-            startNumber: 23,
+            startNumber: 19,
             endLetter: 5,
-            endNumber: 26,
+            endNumber: 22,
         },
         markers: {
             startLetter: 0,
-            startNumber: 28,
+            startNumber: 24,
             endLetter: 5,
-            endNumber: 29,
+            endNumber: 25,
         },
         soulstones: {
             startLetter: 0,
-            startNumber: 31,
+            startNumber: 27,
             endLetter: 5,
-            endNumber: 34,
+            endNumber: 30,
         },
         endingMsgs: {
             startLetter: 0,
-            startNumber: 47,
+            startNumber: 33,
             endLetter: 5,
-            endNumber: 49,
+            endNumber: 35,
         },
     },
     // Blood Queen Lana'thel
@@ -404,21 +398,21 @@ const ranges = {
         },
         whirl: {
             startLetter: 0,
-            startNumber: 35,
+            startNumber: 34,
             endLetter: 5,
-            endNumber: 36,
+            endNumber: 35,
         },
         markers: {
             startLetter: 0,
-            startNumber: 38,
+            startNumber: 37,
             endLetter: 5,
-            endNumber: 39,
+            endNumber: 38,
         },
         soulstones: {
             startLetter: 0,
-            startNumber: 41,
+            startNumber: 40,
             endLetter: 5,
-            endNumber: 44,
+            endNumber: 43,
         },
         endingMsgs: {
             startLetter: 0,
@@ -557,9 +551,9 @@ const ranges = {
         },
         endingMsgs: {
             startLetter: 0,
-            startNumber: 57,
+            startNumber: 68,
             endLetter: 5,
-            endNumber: 59,
+            endNumber: 70,
         },
     },
 };
@@ -1085,6 +1079,7 @@ function deathwhisprer(sheet, deathwhisprerRange) {
     const endingMsgsRange = sheet.getRange(deathwhisprerRange.endingMsgs);
 
     const mindControlsRange = sheet.getRange(deathwhisprerRange.mindControls);
+    const gripsRange = sheet.getRange(deathwhisprerRange.grips);
     const frostboltVolleyRange = sheet.getRange(
         deathwhisprerRange.frostboltVolley
     );
@@ -1117,6 +1112,43 @@ function deathwhisprer(sheet, deathwhisprerRange) {
     specifics["circle"] = mindControlsRange.getCell(2, 2).getValue();
     specifics["triangle"] = mindControlsRange.getCell(3, 2).getValue();
 
+    addLabelIfPresent(
+        "{rt1} CC",
+        [mindControlsRange.getCell(1, 2).getValue()],
+        labels
+    );
+    addLabelIfPresent(
+        "{rt2} CC",
+        [mindControlsRange.getCell(2, 2).getValue()],
+        labels
+    );
+    addLabelIfPresent(
+        "{rt4} CC",
+        [mindControlsRange.getCell(3, 2).getValue()],
+        labels
+    );
+
+    addLabelIfPresent(
+        "Left Grip",
+        [gripsRange.getCell(1, 2).getValue()],
+        labels
+    );
+    addLabelIfPresent(
+        "Right Grip",
+        [gripsRange.getCell(2, 2).getValue()],
+        labels
+    );
+    addLabelIfPresent(
+        "Right Grip #2",
+        [gripsRange.getCell(3, 2).getValue()],
+        labels
+    );
+    addLabelIfPresent(
+        "Center Grip",
+        [gripsRange.getCell(1, 5).getValue()],
+        labels
+    );
+
     const markers = parseMarkers(markersRange, markersIndex);
     const soulstones = parseSoulstones(soulstonesRange);
     const endingMsgs = parseEndingMsgs(endingMsgsRange);
@@ -1141,6 +1173,8 @@ function gunship(sheet, gunshipRange) {
     const soulstonesRange = sheet.getRange(gunshipRange.soulstones);
     const endingMsgsRange = sheet.getRange(gunshipRange.endingMsgs);
 
+    const cannonsRange = sheet.getRange(gunshipRange.cannons);
+
     const markersIndex = [
         { marker: { row: 1, column: 1 }, player: { row: 1, column: 2 } },
         { marker: { row: 2, column: 1 }, player: { row: 2, column: 2 } },
@@ -1149,6 +1183,17 @@ function gunship(sheet, gunshipRange) {
         { marker: { row: 1, column: 5 }, player: { row: 1, column: 6 } },
         { marker: { row: 2, column: 5 }, player: { row: 2, column: 6 } },
     ];
+
+    addLabelIfPresent(
+        "Cannons",
+        [
+            cannonsRange.getCell(1, 2).getValue(),
+            cannonsRange.getCell(2, 2).getValue(),
+            cannonsRange.getCell(1, 5).getValue(),
+            cannonsRange.getCell(2, 5).getValue(),
+        ],
+        labels
+    );
 
     const markers = parseMarkers(markersRange, markersIndex);
     const soulstones = parseSoulstones(soulstonesRange);
@@ -1178,6 +1223,7 @@ function saurfang(sheet, saurfangRange) {
     const bloodBeastStarfallRange = sheet.getRange(
         saurfangRange.bloodBeastStarfalls
     );
+    const markHealingRange = sheet.getRange(saurfangRange.markHealing);
 
     const markersIndex = [
         { marker: { row: 1, column: 1 }, player: { row: 1, column: 2 } },
@@ -1206,6 +1252,36 @@ function saurfang(sheet, saurfangRange) {
     specifics["tankTwo"] = tanksRange.getCell(1, 4).getValue();
     // BOPs
     // Labels
+    addLabelIfPresent(
+        "Mark #1",
+        [markHealingRange.getCell(1, 2).getValue()],
+        labels
+    );
+    addLabelIfPresent(
+        "Mark #2",
+        [markHealingRange.getCell(2, 2).getValue()],
+        labels
+    );
+    addLabelIfPresent(
+        "Mark #3",
+        [markHealingRange.getCell(3, 2).getValue()],
+        labels
+    );
+    addLabelIfPresent(
+        "Mark #4",
+        [markHealingRange.getCell(1, 5).getValue()],
+        labels
+    );
+    addLabelIfPresent(
+        "Mark #5",
+        [markHealingRange.getCell(2, 5).getValue()],
+        labels
+    );
+    addLabelIfPresent(
+        "Mark #6",
+        [markHealingRange.getCell(3, 5).getValue()],
+        labels
+    );
 
     const markers = parseMarkers(markersRange, markersIndex);
     const soulstones = parseSoulstones(soulstonesRange);
@@ -1237,9 +1313,7 @@ function festergut(sheet, festergutRange) {
     const pungentBlightId = 72905;
     const pungentBlightIndex = [
         { row: 1, column: 1 },
-        { row: 2, column: 1 },
         { row: 1, column: 4 },
-        { row: 2, column: 4 },
     ];
     const pungentBlightArr = parseAbility(
         pungentBlightRange,
@@ -1334,6 +1408,9 @@ function putricide(sheet, putricideRange) {
 
     const assignsRange = sheet.getRange(putricideRange.assigns);
     const mutatedPlagueRange = sheet.getRange(putricideRange.mutatedPlague);
+    const mutatedPlagueTanksRange = sheet.getRange(
+        putricideRange.mutatedPlagueTanks
+    );
 
     const markersIndex = [
         { marker: { row: 1, column: 1 }, player: { row: 1, column: 2 } },
@@ -1367,6 +1444,71 @@ function putricide(sheet, putricideRange) {
     const markers = parseMarkers(markersRange, markersIndex);
     const soulstones = parseSoulstones(soulstonesRange);
     const endingMsgs = parseEndingMsgs(endingMsgsRange);
+
+    addLabelIfPresent(
+        "Mutated Plague #1",
+        [
+            mutatedPlagueTanksRange.getCell(1, 2).getValue(),
+            mutatedPlagueTanksRange.getCell(1, 3).getValue(),
+        ],
+        labels
+    );
+    addLabelIfPresent(
+        "Mutated Plague #2",
+        [
+            mutatedPlagueTanksRange.getCell(2, 2).getValue(),
+            mutatedPlagueTanksRange.getCell(2, 3).getValue(),
+        ],
+        labels
+    );
+    addLabelIfPresent(
+        "Mutated Plague #3",
+        [
+            mutatedPlagueTanksRange.getCell(3, 2).getValue(),
+            mutatedPlagueTanksRange.getCell(3, 3).getValue(),
+        ],
+        labels
+    );
+    addLabelIfPresent(
+        "Mutated Plague #4",
+        [
+            mutatedPlagueTanksRange.getCell(4, 2).getValue(),
+            mutatedPlagueTanksRange.getCell(4, 3).getValue(),
+        ],
+        labels
+    );
+    addLabelIfPresent(
+        "Mutated Plague #5",
+        [
+            mutatedPlagueTanksRange.getCell(5, 2).getValue(),
+            mutatedPlagueTanksRange.getCell(5, 3).getValue(),
+        ],
+        labels
+    );
+    addLabelIfPresent(
+        "Mutated Plague #6",
+        [
+            mutatedPlagueTanksRange.getCell(1, 5).getValue(),
+            mutatedPlagueTanksRange.getCell(1, 6).getValue(),
+        ],
+        labels
+    );
+    addLabelIfPresent(
+        "Mutated Plague #7",
+        [
+            mutatedPlagueTanksRange.getCell(2, 5).getValue(),
+            mutatedPlagueTanksRange.getCell(2, 6).getValue(),
+        ],
+        labels
+    );
+    addLabelIfPresent(
+        "Mutated Plague #8",
+        [
+            mutatedPlagueTanksRange.getCell(3, 5).getValue(),
+            mutatedPlagueTanksRange.getCell(3, 6).getValue(),
+        ],
+        labels
+    );
 
     return {
         labels,
@@ -1410,8 +1552,6 @@ function council(sheet, councilRange) {
         { row: 4, column: 1 },
         { row: 1, column: 4 },
         { row: 2, column: 4 },
-        { row: 3, column: 4 },
-        { row: 4, column: 4 },
     ];
     const empoweredShockVortexArr = parseAbility(
         empoweredShockVortexRange,
@@ -1720,32 +1860,32 @@ function lichKing(sheet, lichKingRange) {
     ];
 
     addLabelIfPresent(
-        "Star 1st Stun",
+        "{rt1} 1st Stun",
         [valkCcsRange.getCell(1, 2).getValue()],
         labels
     );
     addLabelIfPresent(
-        "Star 2nd Stun",
+        "{rt1} 2nd Stun",
         [valkCcsRange.getCell(1, 3).getValue()],
         labels
     );
     addLabelIfPresent(
-        "Circle 1st Stun",
+        "{rt2} 1st Stun",
         [valkCcsRange.getCell(2, 2).getValue()],
         labels
     );
     addLabelIfPresent(
-        "Circle 2nd Stun",
+        "{rt2} 2nd Stun",
         [valkCcsRange.getCell(2, 3).getValue()],
         labels
     );
     addLabelIfPresent(
-        "Triangle 1st Stun",
+        "{rt4} 1st Stun",
         [valkCcsRange.getCell(3, 2).getValue()],
         labels
     );
     addLabelIfPresent(
-        "Triangle 2nd Stun",
+        "{rt4} 2nd Stun",
         [valkCcsRange.getCell(3, 3).getValue()],
         labels
     );
